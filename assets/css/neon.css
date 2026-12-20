@@ -1,0 +1,44 @@
+[data-style="neon"] {
+    --glow-1: 0 0 0 1px rgb(var(--primary-rgb) / 0.28);
+    --glow-2: 0 0 14px -2px rgb(var(--primary-rgb) / 0.42);
+    --glow-3: 0 0 28px -6px rgb(var(--primary-rgb) / 0.55);
+    --glow-inset: inset 0 1px 0 0 rgb(var(--primary-rgb) / 0.16);
+    --neon-line: rgb(var(--primary-rgb) / 0.30);
+    --neon-grid: rgb(var(--primary-rgb) / 0.055);
+}
+
+[data-style="neon"] body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: linear-gradient(var(--neon-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--neon-grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 20%, transparent 78%);
+}
+
+[data-style="neon"] body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(680px circle at 78% -8%, rgb(var(--primary-rgb) / 0.16), transparent 62%),
+    radial-gradient(520px circle at 4% 104%, rgb(var(--primary-rgb) / 0.10), transparent 60%);
+}
+
+[data-style="neon"] .app,
+[data-style="neon"] .auth-shell,
+[data-style="neon"] .error-page {
+    position: relative;
+    z-index: 1;
+}
+
+[data-style="neon"][data-mode="dark"] {
+    --text-muted: #ACB4C3;
+    --text-subtle: var(--text-muted);
+    --scrollbar-thumb: rgb(var(--primary-rgb) / 0.30);
+}
