@@ -42,3 +42,39 @@
     --text-subtle: var(--text-muted);
     --scrollbar-thumb: rgb(var(--primary-rgb) / 0.30);
 }
+
+[data-style="neon"] .card,
+[data-style="neon"] .metric,
+[data-style="neon"] .app-frame,
+[data-style="neon"] .demo,
+[data-style="neon"] .auth-card,
+[data-style="neon"] .invoice-sheet,
+[data-style="neon"] .kanban-col {
+    border-color: var(--border);
+    box-shadow: var(--glow-inset);
+}
+
+[data-style="neon"][data-mode="dark"] .card,
+[data-style="neon"][data-mode="dark"] .metric,
+[data-style="neon"][data-mode="dark"] .app-frame,
+[data-style="neon"][data-mode="dark"] .demo,
+[data-style="neon"][data-mode="dark"] .auth-card,
+[data-style="neon"][data-mode="dark"] .invoice-sheet {
+    background: linear-gradient(180deg, rgb(var(--primary-rgb) / 0.045), transparent 42%), var(--surface);
+}
+
+[data-style="neon"]:not([data-mode="dark"]) .card,
+[data-style="neon"]:not([data-mode="dark"]) .metric,
+[data-style="neon"]:not([data-mode="dark"]) .app-frame,
+[data-style="neon"]:not([data-mode="dark"]) .demo,
+[data-style="neon"]:not([data-mode="dark"]) .auth-card {
+    box-shadow: 0 1px 2px rgb(var(--primary-rgb) / 0.07),
+    0 8px 24px -12px rgb(var(--primary-rgb) / 0.26);
+}
+
+[data-style="neon"] .card-hover:hover,
+[data-style="neon"] .file-tile:hover,
+[data-style="neon"] .kanban-card:hover {
+    border-color: var(--primary-edge);
+    box-shadow: var(--glow-2), var(--glow-inset);
+}
