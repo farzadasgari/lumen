@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NEXUS — charts.js
+   Lumen — charts.js
 
    Every chart is registered here rather than created ad-hoc, so that a single
    theme change can walk the registry and recolour all of them. Colours are
@@ -8,7 +8,7 @@
    therefore updates the charts along with everything else.
    ========================================================================== */
 
-window.NEXUS = window.NEXUS || {};
+window.LUMEN = window.LUMEN || {};
 
 (function (NX) {
   'use strict';
@@ -129,7 +129,7 @@ window.NEXUS = window.NEXUS || {};
      nothing when neon is off. */
 
   const neonGlow = {
-    id: 'nexusNeonGlow',
+    id: 'lumenNeonGlow',
     beforeDatasetDraw(chart, args) {
       if (document.documentElement.getAttribute('data-style') !== 'neon') return;
       const type = args.meta.type;
@@ -296,7 +296,7 @@ window.NEXUS = window.NEXUS || {};
     initSparklines();
 
     let pending = null;
-    document.addEventListener('nexus:themechange', () => {
+    document.addEventListener('lumen:themechange', () => {
       clearTimeout(pending);
       pending = setTimeout(refreshAll, 60);
     });
@@ -309,4 +309,4 @@ window.NEXUS = window.NEXUS || {};
   }
 
   NX.charts = { init, create, sparkline, seriesColors, axes, refreshAll, alpha, hexToRgba, areaFill };
-})(window.NEXUS);
+})(window.LUMEN);
