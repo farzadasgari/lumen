@@ -324,3 +324,219 @@ window.LUMEN = window.LUMEN || {};
 
     FA.palette = {init, COMMANDS};
 })(window.LUMEN);
+
+(function (FA) {
+    'use strict';
+
+    function init(rootEl) {
+        const table = rootEl.querySelector('table');
+        if (!table) return;
+
+        const tbody = table.querySelector('tbody');
+        const allRows = Array.from(tbody.querySelectorAll('tr')).filter(r => !r.classList.contains('row-detail'));
+        const search = rootEl.querySelector('[data-dt="search"]');
+        const pageSizeSel = rootEl.querySelector('[data-dt="page-size"]');
+        const pager = rootEl.querySelector('[data-dt="pager"]');
+        const info = rootEl.querySelector('[data-dt="info"]');
+        const bulk = rootEl.querySelector('.bulk-bar');
+        const bulkCount = rootEl.querySelector('[data-dt="bulk-count"]');
+        const checkAll = rootEl.querySelector('[data-dt="check-all"]');
+        const filters = Array.from(rootEl.querySelectorAll('[data-dt-filter]'));
+        const emptyState = rootEl.querySelector('[data-dt="empty"]');
+
+        let rows = allRows.slice();
+        let page = 1;
+        let pageSize = pageSizeSel ? parseInt(pageSizeSel.value, 10) : 10;
+        let sortCol = -1, sortDir = 1;
+
+        const cellText = (row, i) => {
+            const td = row.children[i];
+            if (!td) return '';
+            return (td.getAttribute('data-sort') || td.textContent || '').trim();
+        };
+
+        function applyFilters() {
+            const q = (search && search.value || '').trim().toLowerCase();
+            rows = allRows.filter((row) => {
+                if (q && !row.textContent.toLowerCase().includes(q)) return false;
+                for (const f of filters) {
+                    const val = f.value;
+                    if (!val) continue;
+                    const key = f.getAttribute('data-dt-filter');
+                    const cell = row.querySelector('[data-filter-' + key + ']');
+                    const rowVal = cell ? cell.getAttribute('data-filter-' + key) : row.getAttribute('data-' + key);
+                    if (rowVal !== val) return false;
+                }
+                return true;
+            });
+            page = 1;
+            draw();
+        }
+
+        function sortBy(i) {
+            if (sortCol === i) sortDir *= -1; else {
+                sortCol = i;
+                sortDir = 1;
+            }
+            rows.sort((a, b) => {
+                const x = cellText(a, i), y = cellText(b, i);
+                const nx = parseFloat(x.replace(/[^0-9.\-]/g, '')), ny = parseFloat(y.replace(/[^0-9.\-]/g, ''));
+                const bothNumeric = !isNaN(nx) && !isNaN(ny) && /[\d]/.test(x) && /[\d]/.test(y);
+                return (bothNumeric ? nx - ny : x.localeCompare(y, undefined, {numeric: true})) * sortDir;
+            });
+            table.querySelectorAll('th').forEach((th, n) => {
+                if (!th.classList.contains('th-sort')) return;
+                th.setAttribute('aria-sort', n === i ? (sortDir === 1 ? 'ascending' : 'descending') : 'none');
+            });
+            draw();
+        }
+
+        function draw() {
+            const total = rows.length;
+            const pages = Math.max(1, Math.ceil(total / pageSize));
+            page = Math.min(page, pages);
+            const start = (page - 1) * pageSize;
+            const slice = rows.slice(start, start + pageSize);
+
+            allRows.forEach((r) => {
+                r.hidden = true;
+                const det = r.nextElementSibling;
+                if (det && det.classList.contains('row-detail')) det.hidden = true;
+            });
+            slice.forEach((r) => {
+                r.hidden = false;
+                tbody.appendChild(r);
+                const det = r.nextElementSibling;
+                if (det && det.classList.contains('row-detail')) {
+                    det.hidden = false;
+                    tbody.appendChild(det);
+                }
+            });
+
+            if (emptyState) emptyState.hidden = total !== 0;
+            if (table.parentElement) table.parentElement.hidden = false;
+
+            if (info) {
+                info.textContent = total === 0
+                    ? 'No matching rows'
+                    : 'Showing ' + (start + 1) + '–' + Math.min(start + pageSize, total) + ' of ' + total;
+            }
+            if (pager) drawPager(pages);
+            updateBulk();
+        }
+
+        function drawPager(pages) {
+            let html = '<li class="page-item' + (page === 1 ? ' disabled' : '') + '">' +
+                '<button class="page-link" data-go="' + (page - 1) + '" aria-label="Previous page"><i class="bi bi-chevron-left"></i></button></li>';
+
+            const win = [];
+            for (let p = 1; p <= pages; p++) {
+                if (p === 1 || p === pages || Math.abs(p - page) <= 1) win.push(p);
+                else if (win[win.length - 1] !== '…') win.push('…');
+            }
+            win.forEach((p) => {
+                if (p === '…') {
+                    html += '<li class="page-item disabled pg-num"><span class="page-link">…</span></li>';
+                    return;
+                }
+                html += '<li class="page-item pg-num' + (p === page ? ' active pg-current' : '') + '">' +
+                    '<button class="page-link" data-go="' + p + '"' + (p === page ? ' aria-current="page"' : '') + '>' + p + '</button></li>';
+            });
+            html += '<li class="page-item' + (page === pages ? ' disabled' : '') + '">' +
+                '<button class="page-link" data-go="' + (page + 1) + '" aria-label="Next page"><i class="bi bi-chevron-right"></i></button></li>';
+            pager.innerHTML = html;
+        }
+
+        function updateBulk() {
+            if (!bulk) return;
+            const checks = Array.from(tbody.querySelectorAll('tr:not([hidden]) input[type="checkbox"][data-row-check]'));
+            const on = checks.filter((c) => c.checked);
+            bulk.hidden = on.length === 0;
+            if (bulkCount) bulkCount.textContent = on.length;
+            checks.forEach((c) => c.closest('tr').classList.toggle('is-selected', c.checked));
+            if (checkAll) {
+                checkAll.checked = checks.length > 0 && on.length === checks.length;
+                checkAll.indeterminate = on.length > 0 && on.length < checks.length;
+            }
+        }
+
+        table.querySelectorAll('th.th-sort').forEach((th, _, arr) => {
+            const i = Array.from(th.parentElement.children).indexOf(th);
+            th.setAttribute('aria-sort', 'none');
+            th.setAttribute('tabindex', '0');
+            th.setAttribute('role', 'columnheader');
+            const go = () => sortBy(i);
+            th.addEventListener('click', go);
+            th.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    go();
+                }
+            });
+        });
+
+        if (search) search.addEventListener('input', FA.util.debounce(applyFilters, 180));
+        filters.forEach((f) => f.addEventListener('change', applyFilters));
+        if (pageSizeSel) pageSizeSel.addEventListener('change', () => {
+            pageSize = parseInt(pageSizeSel.value, 10);
+            page = 1;
+            draw();
+        });
+        if (pager) pager.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-go]');
+            if (!b) return;
+            const p = parseInt(b.getAttribute('data-go'), 10);
+            if (p >= 1) {
+                page = p;
+                draw();
+                rootEl.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+            }
+        });
+
+        tbody.addEventListener('change', (e) => {
+            if (e.target.matches('[data-row-check]')) updateBulk();
+        });
+        if (checkAll) checkAll.addEventListener('change', () => {
+            tbody.querySelectorAll('tr:not([hidden]) [data-row-check]').forEach((c) => {
+                c.checked = checkAll.checked;
+            });
+            updateBulk();
+        });
+
+        rootEl.querySelectorAll('[data-col-toggle]').forEach((cb) => {
+            cb.addEventListener('change', () => {
+                const i = parseInt(cb.getAttribute('data-col-toggle'), 10);
+                table.querySelectorAll('tr').forEach((tr) => {
+                    const cell = tr.children[i];
+                    if (cell) cell.hidden = !cb.checked;
+                });
+            });
+        });
+
+        tbody.addEventListener('click', (e) => {
+            const t = e.target.closest('.row-toggle');
+            if (!t) return;
+            const tr = t.closest('tr');
+            const det = tr.nextElementSibling;
+            if (!det || !det.classList.contains('row-detail')) return;
+            const open = t.getAttribute('aria-expanded') === 'true';
+            t.setAttribute('aria-expanded', open ? 'false' : 'true');
+            det.hidden = open;
+        });
+
+        const scroller = rootEl.querySelector('.table-scroll');
+        if (scroller) {
+            scroller.addEventListener('scroll', FA.util.throttle(() => {
+                scroller.classList.toggle('is-scrolled', Math.abs(scroller.scrollLeft) > 4);
+            }, 80), {passive: true});
+        }
+
+        draw();
+    }
+
+    function initAll() {
+        document.querySelectorAll('[data-datatable]').forEach(init);
+    }
+
+    FA.table = {init, initAll};
+})(window.LUMEN);
