@@ -214,3 +214,45 @@
 [data-style="neon"] .kbd {
     border-color: rgb(var(--primary-rgb) / 0.35);
 }
+
+
+[data-style="neon"] .dropdown-menu,
+[data-style="neon"] .modal-content,
+[data-style="neon"] .offcanvas,
+[data-style="neon"] .palette,
+[data-style="neon"] .nx-toast,
+[data-style="neon"] .panel-menu {
+    border-color: rgb(var(--primary-rgb) / 0.26);
+    box-shadow: var(--shadow-xl), 0 0 42px -12px rgb(var(--primary-rgb) / 0.42), var(--glow-inset);
+}
+
+[data-style="neon"] .dropdown-item.active,
+[data-style="neon"] .palette-item.is-active,
+[data-style="neon"] .palette-item:hover {
+    background: rgb(var(--primary-rgb) / 0.16);
+    box-shadow: inset 0 0 0 1px rgb(var(--primary-rgb) / 0.24);
+}
+
+[data-style="neon"] .table thead th {
+    border-block-end-color: var(--neon-line);
+}
+
+[data-style="neon"] .table tbody tr.is-selected td {
+    box-shadow: inset 0 0 0 1px rgb(var(--primary-rgb) / 0.2);
+}
+
+[data-style="neon"] .bulk-bar {
+    box-shadow: inset 0 0 24px -12px rgb(var(--primary-rgb) / 0.9);
+}
+
+[data-style="neon"] .chat-msg.is-mine .chat-bubble {
+    box-shadow: var(--glow-2);
+}
+
+[data-style="neon"] .cal-cell.is-today .cal-date {
+    box-shadow: var(--glow-2);
+}
+
+[data-style="neon"] .error-code {
+    text-shadow: 0 0 44px rgb(var(--primary-rgb) / 0.7);
+}
