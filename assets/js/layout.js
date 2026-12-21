@@ -88,4 +88,30 @@ window.LUMEN = window.LUMEN || {};
             }
         });
     }
+
+    function initFullscreen() {
+        const btn = document.querySelector('[data-action="fullscreen"]');
+        if (!btn) return;
+        if (!document.documentElement.requestFullscreen) {
+            btn.hidden = true;
+            return;
+        }
+
+        btn.addEventListener('click', () => {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else document.documentElement.requestFullscreen().catch(() => {
+                NX.toast.show({
+                    type: 'warning',
+                    title: 'Fullscreen unavailable',
+                    text: 'Your browser turned down the request.'
+                });
+            });
+        });
+        document.addEventListener('fullscreenchange', () => {
+            const on = !!document.fullscreenElement;
+            const icon = btn.querySelector('i');
+            if (icon) icon.className = on ? 'bi bi-fullscreen-exit' : 'bi bi-arrows-fullscreen';
+            btn.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Enter fullscreen');
+        });
+    }
 })(window.LUMEN);
