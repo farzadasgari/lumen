@@ -73,4 +73,19 @@ window.LUMEN = window.LUMEN || {};
             cycleDesktop();
         }
     }
+
+
+    function initSubmenus() {
+        document.querySelectorAll('.nav-sub .nav-sub-link.active').forEach((link) => {
+            const sub = link.closest('.nav-sub');
+            const toggle = sub && document.querySelector('[data-bs-target="#' + sub.id + '"]');
+            if (!sub) return;
+            sub.classList.add('show');
+            if (toggle) {
+                toggle.setAttribute('aria-expanded', 'true');
+                toggle.classList.remove('collapsed');
+                toggle.classList.add('is-parent-active');
+            }
+        });
+    }
 })(window.LUMEN);
