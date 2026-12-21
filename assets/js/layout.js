@@ -59,4 +59,18 @@ window.LUMEN = window.LUMEN || {};
             b.setAttribute('aria-expanded', expanded ? 'true' : 'false');
         });
     }
+
+    function cycleDesktop() {
+        const current = NX.theme.get('sidebar');
+        NX.theme.set('sidebar', current === 'collapsed' ? 'fixed' : 'collapsed');
+    }
+
+    function onToggle(e) {
+        e.preventDefault();
+        if (isMobile()) {
+            sidebar.classList.contains('is-open') ? closeMobile() : openMobile();
+        } else {
+            cycleDesktop();
+        }
+    }
 })(window.LUMEN);
