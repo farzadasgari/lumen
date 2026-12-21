@@ -148,4 +148,179 @@ window.LUMEN = window.LUMEN || {};
 
     FA.toast = {show, stack};
 })(window.LUMEN);
-;
+
+(function (FA) {
+    'use strict';
+
+    let modal = null, input = null, list = null, items = [], active = -1;
+
+    const COMMANDS = [
+        {g: 'Dashboards', i: 'bi-graph-up-arrow', t: 'Analytics', u: 'index.html'},
+        {g: 'Dashboards', i: 'bi-bag', t: 'E-Commerce', u: 'pages/dashboards/ecommerce.html'},
+        {g: 'Dashboards', i: 'bi-people', t: 'CRM', u: 'pages/dashboards/crm.html'},
+        {g: 'Dashboards', i: 'bi-cash-stack', t: 'Finance', u: 'pages/dashboards/finance.html'},
+        {g: 'Dashboards', i: 'bi-kanban', t: 'Project Management', u: 'pages/dashboards/projects.html'},
+        {g: 'Dashboards', i: 'bi-cpu', t: 'AI / Machine Learning', u: 'pages/dashboards/ai.html'},
+
+        {g: 'Products', i: 'bi-box-seam', t: 'Products', u: 'pages/e-commerce/products.html'},
+        {g: 'Products', i: 'bi-plus-square', t: 'Add product', u: 'pages/e-commerce/product-edit.html'},
+        {g: 'Products', i: 'bi-boxes', t: 'Inventory', u: 'pages/e-commerce/inventory.html'},
+        {g: 'Products', i: 'bi-receipt', t: 'Orders', u: 'pages/e-commerce/orders.html'},
+
+        {g: 'People', i: 'bi-person-lines-fill', t: 'Users', u: 'pages/users/list.html'},
+        {g: 'People', i: 'bi-person-badge', t: 'Roles & permissions', u: 'pages/users/roles.html'},
+        {g: 'People', i: 'bi-people-fill', t: 'Teams', u: 'pages/users/teams.html'},
+        {g: 'People', i: 'bi-person-circle', t: 'My profile', u: 'pages/users/profile.html'},
+
+        {g: 'Applications', i: 'bi-envelope', t: 'Mail', u: 'pages/applications/mail.html'},
+        {g: 'Applications', i: 'bi-chat-dots', t: 'Chat', u: 'pages/applications/chat.html'},
+        {g: 'Applications', i: 'bi-folder2-open', t: 'File manager', u: 'pages/applications/file-manager.html'},
+        {g: 'Applications', i: 'bi-calendar3', t: 'Calendar', u: 'pages/applications/calendar.html'},
+        {g: 'Applications', i: 'bi-kanban', t: 'Kanban board', u: 'pages/applications/kanban.html'},
+
+        {g: 'Settings', i: 'bi-sliders', t: 'General settings', u: 'pages/settings/general.html'},
+        {g: 'Settings', i: 'bi-shield-lock', t: 'Security', u: 'pages/settings/security.html'},
+        {g: 'Settings', i: 'bi-credit-card', t: 'Billing', u: 'pages/settings/billing.html'},
+        {g: 'Settings', i: 'bi-key', t: 'API keys', u: 'pages/settings/api-keys.html'},
+
+        {g: 'Design system', i: 'bi-palette', t: 'Colour system', u: 'pages/utilities/colors.html'},
+        {g: 'Design system', i: 'bi-type', t: 'Typography', u: 'pages/utilities/typography.html'},
+        {g: 'Design system', i: 'bi-rulers', t: 'Spacing & radius', u: 'pages/utilities/spacing.html'},
+        {g: 'Design system', i: 'bi-phone', t: 'Responsive lab', u: 'pages/utilities/responsive-lab.html'},
+        {g: 'Design system', i: 'bi-emoji-smile', t: 'Icons', u: 'pages/components/icons.html'},
+
+        {
+            g: 'Actions',
+            i: 'bi-moon-stars',
+            t: 'Switch light / dark',
+            a: () => FA.theme.set('mode', FA.theme.resolvedMode() === 'dark' ? 'light' : 'dark')
+        },
+        {
+            g: 'Actions',
+            i: 'bi-lightning-charge',
+            t: 'Toggle neon style',
+            a: () => FA.theme.set('style', FA.theme.get('style') === 'neon' ? 'standard' : 'neon')
+        },
+        {
+            g: 'Actions',
+            i: 'bi-translate',
+            t: 'Switch LTR / RTL',
+            a: () => FA.theme.set('dir', FA.theme.get('dir') === 'rtl' ? 'ltr' : 'rtl')
+        },
+        {
+            g: 'Actions',
+            i: 'bi-arrows-collapse',
+            t: 'Toggle compact density',
+            a: () => FA.theme.set('density', FA.theme.get('density') === 'compact' ? 'comfortable' : 'compact')
+        },
+        {
+            g: 'Actions', i: 'bi-gear', t: 'Open the customizer', a: () => {
+                const el = document.getElementById('customizer');
+                if (el) bootstrap.Offcanvas.getOrCreateInstance(el).show();
+            }
+        }
+    ];
+
+    function base() {
+        return document.documentElement.getAttribute('data-root') || '';
+    }
+
+    function render(query) {
+        const q = (query || '').trim().toLowerCase();
+        const matches = q
+            ? COMMANDS.filter((c) => c.t.toLowerCase().includes(q) || c.g.toLowerCase().includes(q))
+            : COMMANDS.slice(0, 8);
+
+        if (!matches.length) {
+            list.innerHTML =
+                '<div class="empty" style="padding:32px 16px">' +
+                '<div class="empty-art" style="width:56px;height:56px;font-size:1.5rem"><i class="bi bi-search"></i></div>' +
+                '<h3>No matches</h3><p>Nothing here answers to “' + FA.util.escapeHtml(query) + '”. Try a shorter word.</p>' +
+                '</div>';
+            items = [];
+            active = -1;
+            return;
+        }
+
+        let html = '', group = null;
+        matches.forEach((c) => {
+            if (c.g !== group) {
+                group = c.g;
+                html += '<div class="palette-group-title">' + c.g + '</div>';
+            }
+            const isAction = !!c.a;
+            html += (isAction ? '<button type="button" class="palette-item"' : '<a class="palette-item" href="' + base() + c.u + '"') +
+                ' data-cmd="' + FA.util.escapeHtml(c.t) + '">' +
+                '<i class="bi ' + c.i + '" aria-hidden="true"></i>' +
+                '<span>' + FA.util.escapeHtml(c.t) + '</span>' +
+                '<span class="palette-item-meta">' + (isAction ? 'Action' : 'Page') + '</span>' +
+                (isAction ? '</button>' : '</a>');
+        });
+        list.innerHTML = html;
+
+        items = Array.from(list.querySelectorAll('.palette-item'));
+        items.forEach((el, i) => {
+            const cmd = matches[i];
+            el.addEventListener('mouseenter', () => setActive(i));
+            if (cmd && cmd.a) {
+                el.addEventListener('click', () => {
+                    bootstrap.Modal.getInstance(modal).hide();
+                    cmd.a();
+                });
+            }
+        });
+        setActive(0);
+    }
+
+    function setActive(i) {
+        if (!items.length) return;
+        active = Math.max(0, Math.min(i, items.length - 1));
+        items.forEach((el, n) => el.classList.toggle('is-active', n === active));
+        items[active].scrollIntoView({block: 'nearest'});
+    }
+
+    function onKey(e) {
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setActive(active + 1);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setActive(active - 1);
+        } else if (e.key === 'Enter') {
+            if (items[active]) {
+                e.preventDefault();
+                items[active].click();
+            }
+        }
+    }
+
+    function init() {
+        modal = document.getElementById('command-palette');
+        if (!modal) return;
+        input = modal.querySelector('.palette-input');
+        list = modal.querySelector('.palette-results');
+
+        input.addEventListener('input', () => render(input.value));
+        input.addEventListener('keydown', onKey);
+        modal.addEventListener('shown.bs.modal', () => {
+            input.value = '';
+            render('');
+            input.focus();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            const k = e.key.toLowerCase();
+            if ((e.metaKey || e.ctrlKey) && k === 'k') {
+                e.preventDefault();
+                bootstrap.Modal.getOrCreateInstance(modal).show();
+            }
+            if (k === '/' && !e.metaKey && !e.ctrlKey && !/^(input|textarea|select)$/i.test(document.activeElement.tagName)
+                && !document.activeElement.isContentEditable) {
+                e.preventDefault();
+                bootstrap.Modal.getOrCreateInstance(modal).show();
+            }
+        });
+    }
+
+    FA.palette = {init, COMMANDS};
+})(window.LUMEN);
