@@ -256,3 +256,20 @@
 [data-style="neon"] .error-code {
     text-shadow: 0 0 44px rgb(var(--primary-rgb) / 0.7);
 }
+
+.neon-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    display: none;
+}
+
+[data-style="neon"] .neon-canvas {
+    display: block;
+}
+
+[data-style="neon"]:not([data-mode="dark"]) .neon-canvas {
+    opacity: 0.35;
+}
