@@ -273,3 +273,34 @@
 [data-style="neon"]:not([data-mode="dark"]) .neon-canvas {
     opacity: 0.35;
 }
+
+@keyframes neon-ignite {
+    0% {
+        opacity: 0;
+    }
+    35% {
+        opacity: 0.9;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.neon-ignition {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 40%, rgb(var(--primary-rgb) / 0.5), transparent 62%);
+    animation: neon-ignite 620ms var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .neon-ignition {
+        display: none;
+    }
+
+    [data-style="neon"] body::before, [data-style="neon"] body::after {
+        animation: none;
+    }
+}
