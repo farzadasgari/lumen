@@ -10,7 +10,7 @@
 
 window.LUMEN = window.LUMEN || {};
 
-(function (NX) {
+(function (FA) {
   'use strict';
 
   const registry = [];      // { chart, kind, recolor(chart) }
@@ -18,7 +18,7 @@ window.LUMEN = window.LUMEN || {};
 
   /* ------------------------------------------------------------- palette */
 
-  function t(name, fallback) { return NX.theme.token(name, fallback); }
+  function t(name, fallback) { return FA.theme.token(name, fallback); }
 
   function primaryRGB() { return t('--primary-rgb', '124, 58, 237'); }
   function alpha(a) { return 'rgba(' + primaryRGB() + ', ' + a + ')'; }
@@ -301,12 +301,12 @@ window.LUMEN = window.LUMEN || {};
       pending = setTimeout(refreshAll, 60);
     });
 
-    window.addEventListener('resize', NX.util.debounce(() => {
+    window.addEventListener('resize', FA.util.debounce(() => {
       registry.forEach((e) => {
         if (e.el && e.el.isConnected && e.el.hasAttribute('data-spark')) e.rebuild();
       });
     }, 200));
   }
 
-  NX.charts = { init, create, sparkline, seriesColors, axes, refreshAll, alpha, hexToRgba, areaFill };
+  FA.charts = { init, create, sparkline, seriesColors, axes, refreshAll, alpha, hexToRgba, areaFill };
 })(window.LUMEN);

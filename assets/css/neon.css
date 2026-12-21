@@ -220,7 +220,7 @@
 [data-style="neon"] .modal-content,
 [data-style="neon"] .offcanvas,
 [data-style="neon"] .palette,
-[data-style="neon"] .nx-toast,
+[data-style="neon"] .fa-toast,
 [data-style="neon"] .panel-menu {
     border-color: rgb(var(--primary-rgb) / 0.26);
     box-shadow: var(--shadow-xl), 0 0 42px -12px rgb(var(--primary-rgb) / 0.42), var(--glow-inset);

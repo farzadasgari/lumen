@@ -1,6 +1,6 @@
 window.LUMEN = window.LUMEN || {};
 
-(function (NX) {
+(function (FA) {
     'use strict';
 
     const MOBILE = '(max-width: 991.98px)';
@@ -61,8 +61,8 @@ window.LUMEN = window.LUMEN || {};
     }
 
     function cycleDesktop() {
-        const current = NX.theme.get('sidebar');
-        NX.theme.set('sidebar', current === 'collapsed' ? 'fixed' : 'collapsed');
+        const current = FA.theme.get('sidebar');
+        FA.theme.set('sidebar', current === 'collapsed' ? 'fixed' : 'collapsed');
     }
 
     function onToggle(e) {
@@ -100,7 +100,7 @@ window.LUMEN = window.LUMEN || {};
         btn.addEventListener('click', () => {
             if (document.fullscreenElement) document.exitFullscreen();
             else document.documentElement.requestFullscreen().catch(() => {
-                NX.toast.show({
+                FA.toast.show({
                     type: 'warning',
                     title: 'Fullscreen unavailable',
                     text: 'Your browser turned down the request.'
@@ -114,4 +114,47 @@ window.LUMEN = window.LUMEN || {};
             btn.setAttribute('aria-label', on ? 'Exit fullscreen' : 'Enter fullscreen');
         });
     }
+
+    function hideLoader() {
+        const el = document.getElementById('page-loader');
+        if (el) window.setTimeout(() => el.classList.add('is-done'), 60);
+    }
+
+    function init() {
+        sidebar = document.getElementById('sidebar');
+        if (sidebar) {
+            backdrop = document.createElement('div');
+            backdrop.className = 'sidebar-backdrop';
+            backdrop.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(backdrop);
+            backdrop.addEventListener('click', closeMobile);
+
+            sidebar.addEventListener('click', (e) => {
+                const link = e.target.closest('a[href]:not([data-bs-toggle])');
+                if (link && isMobile()) closeMobile();
+            });
+        }
+
+        document.querySelectorAll('[data-action="toggle-sidebar"]').forEach((b) => {
+            b.addEventListener('click', onToggle);
+            b.setAttribute('aria-controls', 'sidebar');
+            b.setAttribute('aria-expanded', 'false');
+        });
+
+        window.matchMedia(MOBILE).addEventListener('change', (e) => {
+            if (!e.matches) {
+                sidebar && sidebar.classList.remove('is-open');
+                backdrop && backdrop.classList.remove('is-open');
+                document.body.style.overflow = '';
+                syncToggles(false);
+                sidebar && sidebar.setAttribute('aria-hidden', 'false');
+            }
+        });
+
+        initSubmenus();
+        initFullscreen();
+        hideLoader();
+    }
+
+    FA.layout = {init, openMobile, closeMobile, isMobile};
 })(window.LUMEN);
