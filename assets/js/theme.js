@@ -1,0 +1,35 @@
+window.LUMEN = window.LUMEN || {};
+
+(function (FA) {
+    'use strict';
+
+    const KEY = 'lumen.settings.v1';
+
+    const THEMES = [
+        {id: 'crimson', name: 'Crimson', hex: '#E53935'},
+        {id: 'purple', name: 'Purple', hex: '#7C3AED'},
+        {id: 'cyan', name: 'Cyan', hex: '#06B6D4'},
+        {id: 'navy', name: 'Navy', hex: '#2563EB'},
+        {id: 'emerald', name: 'Emerald', hex: '#10B981'},
+        {id: 'amber', name: 'Amber', hex: '#F59E0B'},
+        {id: 'rose', name: 'Rose', hex: '#E11D48'},
+        {id: 'indigo', name: 'Indigo', hex: '#6366F1'},
+        {id: 'teal', name: 'Teal', hex: '#14B8A6'},
+        {id: 'slate', name: 'Slate', hex: '#64748B'}
+    ];
+
+    const DEFAULTS = {
+        theme: 'purple',
+        mode: 'system',       // light | dark | system
+        style: 'standard',    // standard | neon
+        sidebar: 'fixed',     // fixed | collapsed | mini | hover
+        navbar: 'fixed',      // fixed | static | floating
+        layout: 'fluid',      // fluid | boxed | compact
+        dir: 'ltr',           // ltr | rtl
+        density: 'comfortable'
+    };
+
+    const root = document.documentElement;
+    let settings = Object.assign({}, DEFAULTS);
+    const listeners = [];
+})(window.LUMEN);
