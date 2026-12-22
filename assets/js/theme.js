@@ -51,4 +51,64 @@ window.LUMEN = window.LUMEN || {};
         } catch (e) {
         }
     }
+
+    function resolvedMode() {
+        if (settings.mode !== 'system') return settings.mode;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function apply(animate) {
+        const mode = resolvedMode();
+
+        if (animate) {
+            root.classList.add('theme-transition');
+            window.setTimeout(() => root.classList.remove('theme-transition'), 340);
+        }
+
+        root.setAttribute('data-theme', settings.theme);
+        root.setAttribute('data-mode', mode);
+        root.setAttribute('data-style', settings.style);
+        root.setAttribute('data-sidebar', settings.sidebar);
+        root.setAttribute('data-navbar', settings.navbar);
+        root.setAttribute('data-layout', settings.layout);
+        root.setAttribute('data-density', settings.density);
+        root.setAttribute('dir', settings.dir);
+        root.setAttribute('lang', root.getAttribute('lang') || 'en');
+
+        root.setAttribute('data-bs-theme', mode);
+
+        swapStylesheetForDirection();
+        updateMeta(mode);
+        syncControls();
+        FA.neon && FA.neon.sync();
+
+        listeners.forEach((fn) => {
+            try {
+                fn(settings, mode);
+            } catch (e) {
+                console.error(e);
+            }
+        });
+        document.dispatchEvent(new CustomEvent('lumen:themechange', {detail: {settings, mode}}));
+    }
+
+    function swapStylesheetForDirection() {
+        const link = document.getElementById('bs-css');
+        if (!link) return;
+        const want = settings.dir === 'rtl'
+            ? link.dataset.rtl
+            : link.dataset.ltr;
+        if (want && link.getAttribute('href') !== want) link.setAttribute('href', want);
+    }
+
+    function updateMeta(mode) {
+        let meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) {
+            meta = document.createElement('meta');
+            meta.name = 'theme-color';
+            document.head.appendChild(meta);
+        }
+        const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+        if (bg) meta.setAttribute('content', bg);
+    }
 })(window.LUMEN);
