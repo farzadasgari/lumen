@@ -741,3 +741,130 @@ window.LUMEN = window.LUMEN || {};
         }
     };
 })(window.LUMEN);
+
+(function (FA) {
+    'use strict';
+
+    function copyButtons() {
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-copy]');
+            if (!btn) return;
+            const sel = btn.getAttribute('data-copy');
+            const src = sel.startsWith('#') || sel.startsWith('.') ? document.querySelector(sel) : null;
+            const text = src ? (src.value !== undefined ? src.value : src.textContent) : sel;
+            FA.util.copy(String(text).trim()).then((ok) => {
+                FA.toast.show(ok
+                    ? {type: 'success', title: 'Copied', duration: 1800}
+                    : {type: 'error', title: 'Could not copy', text: 'Select the text and copy it manually.'});
+            });
+        });
+    }
+
+    function bootstrapComponents() {
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
+            new bootstrap.Tooltip(el, {container: 'body'});
+        });
+        document.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => {
+            new bootstrap.Popover(el, {container: 'body'});
+        });
+    }
+
+    function demoButtons() {
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-demo-toast]');
+            if (btn) {
+                const type = btn.getAttribute('data-demo-toast');
+                const copy = {
+                    success: ['Changes published', 'Your update is live for everyone on the team.'],
+                    error: ['Upload failed', 'The file exceeds the 25 MB limit. Try compressing it.'],
+                    warning: ['Storage almost full', 'You are using 92% of your plan allowance.'],
+                    info: ['New version available', 'Reload to pick up the latest build.'],
+                    neutral: ['Reminder', 'The weekly report is due on Friday.'],
+                    loading: ['Syncing inventory', 'This usually takes about a minute.']
+                }[type] || ['Notification', ''];
+                FA.toast.show({
+                    type, title: copy[0], text: copy[1],
+                    position: btn.getAttribute('data-demo-pos') || 'top-right',
+                    duration: type === 'loading' ? 3000 : 4200
+                });
+            }
+            const load = e.target.closest('[data-demo-loading]');
+            if (load && !load.classList.contains('is-loading')) {
+                load.classList.add('is-loading');
+                setTimeout(() => load.classList.remove('is-loading'), 1600);
+            }
+        });
+    }
+
+    function counters() {
+        const els = document.querySelectorAll('[data-count-to]');
+        if (!els.length) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            els.forEach((el) => {
+                el.textContent = el.getAttribute('data-count-to');
+            });
+            return;
+        }
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                io.unobserve(el);
+                const target = el.getAttribute('data-count-to');
+                const prefix = el.getAttribute('data-count-prefix') || '';
+                const suffix = el.getAttribute('data-count-suffix') || '';
+                const num = parseFloat(String(target).replace(/[^0-9.\-]/g, ''));
+                if (isNaN(num)) {
+                    el.textContent = target;
+                    return;
+                }
+                const decimals = (String(target).split('.')[1] || '').length;
+                const t0 = performance.now(), dur = 900;
+                (function step(now) {
+                    const p = Math.min(1, (now - t0) / dur);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    el.textContent = prefix + FA.util.fmt(num * eased, {
+                        minimumFractionDigits: decimals, maximumFractionDigits: decimals
+                    }) + suffix;
+                    if (p < 1) requestAnimationFrame(step);
+                })(t0);
+            });
+        }, {threshold: 0.2});
+        els.forEach((el) => io.observe(el));
+    }
+
+    function gauges() {
+        document.querySelectorAll('.gauge[data-value]').forEach((g) => {
+            const fill = g.querySelector('.gauge-fill');
+            if (!fill) return;
+            const r = fill.r.baseVal.value;
+            const c = 2 * Math.PI * r;
+            const pct = Math.max(0, Math.min(100, parseFloat(g.getAttribute('data-value')) || 0));
+            fill.style.strokeDasharray = c;
+            fill.style.strokeDashoffset = c;
+            requestAnimationFrame(() => {
+                fill.style.strokeDashoffset = c * (1 - pct / 100);
+            });
+        });
+    }
+
+    function printAction() {
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[data-action="print"]')) {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    }
+
+    FA.ui = {
+        init: () => {
+            copyButtons();
+            bootstrapComponents();
+            demoButtons();
+            counters();
+            gauges();
+            printAction();
+        }
+    };
+})(window.LUMEN);
