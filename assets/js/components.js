@@ -540,3 +540,204 @@ window.LUMEN = window.LUMEN || {};
 
     FA.table = {init, initAll};
 })(window.LUMEN);
+
+(function (FA) {
+    'use strict';
+
+    function validation() {
+        document.querySelectorAll('form[data-validate]').forEach((form) => {
+            const pw = form.querySelector('[data-pw]');
+            const confirm = form.querySelector('[data-pw-confirm]');
+            const check = () => {
+                if (!pw || !confirm) return;
+                confirm.setCustomValidity(confirm.value && confirm.value !== pw.value ? 'Passwords do not match' : '');
+            };
+            if (confirm) {
+                confirm.addEventListener('input', check);
+                pw.addEventListener('input', check);
+            }
+
+            form.addEventListener('submit', (e) => {
+                check();
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    form.classList.add('was-validated');
+                    const bad = form.querySelector(':invalid');
+                    if (bad) {
+                        bad.focus();
+                        bad.scrollIntoView({block: 'center', behavior: 'smooth'});
+                    }
+                    return;
+                }
+                e.preventDefault();
+                form.classList.add('was-validated');
+                const btn = form.querySelector('[type="submit"]');
+                if (btn) {
+                    btn.classList.add('is-loading');
+                    setTimeout(() => {
+                        btn.classList.remove('is-loading');
+                        FA.toast.show({type: 'success', title: 'Saved', text: 'Your changes are live.'});
+                    }, 900);
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-pw-strength]').forEach((input) => {
+            const out = document.querySelector(input.getAttribute('data-pw-strength'));
+            if (!out) return;
+            const bar = out.querySelector('.progress-bar');
+            const label = out.querySelector('[data-pw-label]');
+            input.addEventListener('input', () => {
+                const v = input.value;
+                let score = 0;
+                if (v.length >= 8) score++;
+                if (v.length >= 12) score++;
+                if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+                if (/\d/.test(v)) score++;
+                if (/[^\w\s]/.test(v)) score++;
+                const pct = (score / 5) * 100;
+                const words = ['Too short', 'Weak', 'Fair', 'Good', 'Strong', 'Excellent'];
+                if (bar) {
+                    bar.style.width = pct + '%';
+                    bar.style.background = score <= 1 ? 'var(--danger)' : score <= 3 ? 'var(--warning)' : 'var(--success)';
+                }
+                if (label) label.textContent = v ? words[score] : '';
+            });
+        });
+    }
+
+    function tags() {
+        document.querySelectorAll('.tag-field').forEach((field) => {
+            const input = field.querySelector('input');
+            if (!input) return;
+            const add = (text) => {
+                const v = text.trim().replace(/,$/, '');
+                if (!v) return;
+                const pill = document.createElement('span');
+                pill.className = 'tag-pill';
+                pill.innerHTML = FA.util.escapeHtml(v) +
+                    '<button type="button" aria-label="Remove ' + FA.util.escapeHtml(v) + '"><i class="bi bi-x"></i></button>';
+                field.insertBefore(pill, input);
+                input.value = '';
+            };
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    add(input.value);
+                } else if (e.key === 'Backspace' && !input.value) {
+                    const last = field.querySelector('.tag-pill:last-of-type');
+                    if (last) last.remove();
+                }
+            });
+            field.addEventListener('click', (e) => {
+                if (e.target.closest('.tag-pill button')) {
+                    e.target.closest('.tag-pill').remove();
+                    return;
+                }
+                if (e.target === field) input.focus();
+            });
+        });
+    }
+
+    function otp() {
+        document.querySelectorAll('.otp-group').forEach((group) => {
+            const inputs = Array.from(group.querySelectorAll('input'));
+            inputs.forEach((inp, i) => {
+                inp.setAttribute('inputmode', 'numeric');
+                inp.setAttribute('maxlength', '1');
+                inp.setAttribute('autocomplete', i === 0 ? 'one-time-code' : 'off');
+                if (!inp.hasAttribute('aria-label')) {
+                    inp.setAttribute('aria-label', 'Digit ' + (i + 1) + ' of ' + inputs.length);
+                }
+                inp.addEventListener('input', () => {
+                    inp.value = inp.value.replace(/\D/g, '').slice(0, 1);
+                    if (inp.value && inputs[i + 1]) inputs[i + 1].focus();
+                });
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !inp.value && inputs[i - 1]) inputs[i - 1].focus();
+                    if (e.key === 'ArrowLeft' && inputs[i - 1]) inputs[i - 1].focus();
+                    if (e.key === 'ArrowRight' && inputs[i + 1]) inputs[i + 1].focus();
+                });
+                inp.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const digits = (e.clipboardData.getData('text') || '').replace(/\D/g, '').split('');
+                    inputs.forEach((box, n) => {
+                        if (digits[n] !== undefined) box.value = digits[n];
+                    });
+                    const next = inputs[Math.min(digits.length, inputs.length - 1)];
+                    if (next) next.focus();
+                });
+            });
+        });
+    }
+
+    function passwordToggles() {
+        document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const input = document.querySelector(btn.getAttribute('data-toggle-password'));
+                if (!input) return;
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                const icon = btn.querySelector('i');
+                if (icon) icon.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+                btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            });
+        });
+    }
+
+    function ranges() {
+        document.querySelectorAll('input[type="range"][data-output]').forEach((r) => {
+            const out = document.querySelector(r.getAttribute('data-output'));
+            const sync = () => {
+                if (out) out.textContent = r.value;
+            };
+            r.addEventListener('input', sync);
+            sync();
+        });
+    }
+
+    function dropzones() {
+        document.querySelectorAll('.dropzone').forEach((zone) => {
+            const input = zone.querySelector('input[type="file"]');
+            ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, (e) => {
+                e.preventDefault();
+                zone.classList.add('is-over');
+            }));
+            ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, (e) => {
+                e.preventDefault();
+                zone.classList.remove('is-over');
+            }));
+            zone.addEventListener('drop', (e) => {
+                const n = e.dataTransfer.files.length;
+                FA.toast.show({
+                    type: 'success',
+                    title: n + (n === 1 ? ' file' : ' files') + ' ready',
+                    text: 'Upload starts when you save.'
+                });
+            });
+            if (!zone.matches('label')) {
+                zone.addEventListener('click', () => input && input.click());
+                zone.addEventListener('keydown', (e) => {
+                    if ((e.key === 'Enter' || e.key === ' ') && input) {
+                        e.preventDefault();
+                        input.click();
+                    }
+                });
+                zone.setAttribute('tabindex', '0');
+                zone.setAttribute('role', 'button');
+            }
+        });
+    }
+
+    FA.forms = {
+        init: () => {
+            validation();
+            tags();
+            otp();
+            passwordToggles();
+            ranges();
+            dropzones();
+        }
+    };
+})(window.LUMEN);
