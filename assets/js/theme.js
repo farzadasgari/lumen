@@ -158,4 +158,105 @@ window.LUMEN = window.LUMEN || {};
         const rgb = token(varName || '--primary-rgb', '124, 58, 237');
         return 'rgba(' + rgb.split(',').map(s => s.trim()).join(', ') + ', ' + alpha + ')';
     }
+
+
+    function syncControls() {
+        document.querySelectorAll('[data-set]').forEach((el) => {
+            const key = el.getAttribute('data-set');
+            const val = el.getAttribute('data-value');
+            const on = settings[key] === val;
+            el.setAttribute('aria-checked', on ? 'true' : 'false');
+            if (el.tagName === 'INPUT') el.checked = on;
+        });
+        document.querySelectorAll('[data-shows]').forEach((el) => {
+            el.textContent = String(settings[el.getAttribute('data-shows')] || '');
+        });
+    }
+
+    function buildSwatches() {
+        const host = document.getElementById('cz-swatches');
+        if (!host) return;
+        host.innerHTML = THEMES.map((t) => (
+            '<button type="button" class="swatch" role="radio" aria-checked="false" ' +
+            'data-set="theme" data-value="' + t.id + '" style="--sw:' + t.hex + '" ' +
+            'title="' + t.name + '"><span class="visually-hidden">' + t.name + '</span></button>'
+        )).join('');
+    }
+
+    function bindControls() {
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-set]');
+            if (btn) {
+                e.preventDefault();
+                set(btn.getAttribute('data-set'), btn.getAttribute('data-value'));
+                return;
+            }
+            if (e.target.closest('[data-action="reset-settings"]')) {
+                e.preventDefault();
+                reset();
+                return;
+            }
+            if (e.target.closest('[data-action="copy-settings"]')) {
+                e.preventDefault();
+                copyConfig();
+                return;
+            }
+            if (e.target.closest('[data-action="toggle-mode"]')) {
+                e.preventDefault();
+                set('mode', resolvedMode() === 'dark' ? 'light' : 'dark');
+                return;
+            }
+            if (e.target.closest('[data-action="toggle-style"]')) {
+                e.preventDefault();
+                set('style', settings.style === 'neon' ? 'standard' : 'neon');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+            const el = document.activeElement;
+            if (!el || !el.matches('[data-set]')) return;
+            const group = Array.from(el.parentElement.querySelectorAll('[data-set="' + el.getAttribute('data-set') + '"]'));
+            const i = group.indexOf(el);
+            if (i < 0) return;
+            e.preventDefault();
+            const fwd = (e.key === 'ArrowRight' || e.key === 'ArrowDown');
+            const next = group[(i + (fwd ? 1 : -1) + group.length) % group.length];
+            next.focus();
+            next.click();
+        });
+    }
+
+    function copyConfig() {
+        const text =
+            '<!-- LUMEN configuration -->\n' +
+            '<html lang="en" dir="' + settings.dir + '"\n' +
+            '      data-theme="' + settings.theme + '"\n' +
+            '      data-mode="' + resolvedMode() + '"\n' +
+            '      data-style="' + settings.style + '"\n' +
+            '      data-sidebar="' + settings.sidebar + '"\n' +
+            '      data-navbar="' + settings.navbar + '"\n' +
+            '      data-layout="' + settings.layout + '"\n' +
+            '      data-density="' + settings.density + '">\n\n' +
+            '// or set it at runtime:\n' +
+            'LUMEN.theme.load(' + JSON.stringify(settings, null, 2) + ');';
+
+        FA.util.copy(text).then((ok) => {
+            FA.toast.show(ok
+                ? {
+                    type: 'success',
+                    title: 'Configuration copied',
+                    text: 'Paste it into your page to lock in this look.'
+                }
+                : {type: 'error', title: 'Copy failed', text: 'Your browser blocked clipboard access.'});
+        });
+    }
+
+    function load(obj) {
+        Object.keys(DEFAULTS).forEach((k) => {
+            if (obj && k in obj) settings[k] = obj[k];
+        });
+        write();
+        apply(true);
+    }
 })(window.LUMEN);
