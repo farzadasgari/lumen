@@ -32,4 +32,23 @@ window.LUMEN = window.LUMEN || {};
     const root = document.documentElement;
     let settings = Object.assign({}, DEFAULTS);
     const listeners = [];
+
+
+    function read() {
+        try {
+            const raw = localStorage.getItem(KEY);
+            if (!raw) return {};
+            const parsed = JSON.parse(raw);
+            return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function write() {
+        try {
+            localStorage.setItem(KEY, JSON.stringify(settings));
+        } catch (e) {
+        }
+    }
 })(window.LUMEN);
