@@ -111,4 +111,51 @@ window.LUMEN = window.LUMEN || {};
         const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
         if (bg) meta.setAttribute('content', bg);
     }
+
+    function set(key, value, opts) {
+        if (!(key in DEFAULTS)) return;
+        if (settings[key] === value) return;
+        settings[key] = value;
+        write();
+        apply(!(opts && opts.silent));
+
+        if (key === 'style' && value === 'neon' && !prefersReducedMotion()) ignite();
+    }
+
+    function get(key) {
+        return key ? settings[key] : Object.assign({}, settings);
+    }
+
+    function reset() {
+        settings = Object.assign({}, DEFAULTS);
+        write();
+        apply(true);
+        FA.toast && FA.toast.show({type: 'success', title: 'Settings reset', text: 'Back to the default appearance.'});
+    }
+
+    function onChange(fn) {
+        listeners.push(fn);
+    }
+
+    function prefersReducedMotion() {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function ignite() {
+        const el = document.createElement('div');
+        el.className = 'neon-ignition';
+        document.body.appendChild(el);
+        window.setTimeout(() => el.remove(), 700);
+    }
+
+
+    function token(name, fallback) {
+        const v = getComputedStyle(root).getPropertyValue(name);
+        return (v && v.trim()) || fallback || '';
+    }
+
+    function rgba(varName, alpha) {
+        const rgb = token(varName || '--primary-rgb', '124, 58, 237');
+        return 'rgba(' + rgb.split(',').map(s => s.trim()).join(', ') + ', ' + alpha + ')';
+    }
 })(window.LUMEN);
