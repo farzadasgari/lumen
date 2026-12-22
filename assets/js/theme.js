@@ -259,4 +259,135 @@ window.LUMEN = window.LUMEN || {};
         write();
         apply(true);
     }
+
+    const neon = (function () {
+        let canvas = null, ctx = null, raf = null, nodes = [], w = 0, h = 0, dpr = 1;
+
+        function eligible() {
+            if (settings.style !== 'neon') return false;
+            if (prefersReducedMotion()) return false;
+            if (window.innerWidth < 992) return false;
+            if ((navigator.hardwareConcurrency || 4) < 4) return false;
+            if (navigator.connection && navigator.connection.saveData) return false;
+            return true;
+        }
+
+        function build() {
+            if (!canvas) {
+                canvas = document.createElement('canvas');
+                canvas.className = 'neon-canvas';
+                canvas.setAttribute('aria-hidden', 'true');
+                document.body.appendChild(canvas);
+                ctx = canvas.getContext('2d');
+            }
+            resize();
+            const count = Math.min(46, Math.round(w * h / 42000));
+            nodes = Array.from({length: count}, () => ({
+                x: Math.random() * w, y: Math.random() * h,
+                vx: (Math.random() - 0.5) * 0.16,
+                vy: (Math.random() - 0.5) * 0.16,
+                r: Math.random() * 1.5 + 0.7
+            }));
+        }
+
+        function resize() {
+            if (!canvas) return;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function frame() {
+            if (!ctx) return;
+            const rgb = token('--primary-rgb', '124, 58, 237').split(',').map(s => s.trim()).join(', ');
+            ctx.clearRect(0, 0, w, h);
+
+            for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                a.x += a.vx;
+                a.y += a.vy;
+                if (a.x < 0 || a.x > w) a.vx *= -1;
+                if (a.y < 0 || a.y > h) a.vy *= -1;
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const b = nodes[j];
+                    const dx = a.x - b.x, dy = a.y - b.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < 26000) {
+                        const o = (1 - d2 / 26000) * 0.22;
+                        ctx.strokeStyle = 'rgba(' + rgb + ', ' + o.toFixed(3) + ')';
+                        ctx.lineWidth = 0.6;
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.stroke();
+                    }
+                }
+                ctx.fillStyle = 'rgba(' + rgb + ', 0.5)';
+                ctx.beginPath();
+                ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            raf = requestAnimationFrame(frame);
+        }
+
+        function start() {
+            if (!raf) {
+                build();
+                raf = requestAnimationFrame(frame);
+            }
+        }
+
+        function stop() {
+            if (raf) {
+                cancelAnimationFrame(raf);
+                raf = null;
+            }
+            if (canvas) {
+                canvas.remove();
+                canvas = null;
+                ctx = null;
+                nodes = [];
+            }
+        }
+
+        function sync() {
+            eligible() ? start() : stop();
+        }
+
+        window.addEventListener('resize', FA.util ? FA.util.debounce(() => {
+            if (raf) build();
+        }, 200) : () => {
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (raf) {
+                    cancelAnimationFrame(raf);
+                    raf = null;
+                }
+            } else sync();
+        });
+
+        return {sync: sync, stop: stop};
+    })();
+
+    function init() {
+        settings = Object.assign({}, DEFAULTS, read());
+        buildSwatches();
+        bindControls();
+        apply(false);
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (settings.mode === 'system') apply(true);
+        });
+        window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => neon.sync());
+    }
+
+    FA.theme = {init, set, get, reset, load, onChange, token, rgba, resolvedMode, THEMES, DEFAULTS};
+    FA.neon = neon;
 })(window.LUMEN);
