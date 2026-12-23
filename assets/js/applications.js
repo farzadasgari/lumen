@@ -229,3 +229,119 @@ window.LUMEN = window.LUMEN || {};
 
     FA.files = {init};
 })(window.LUMEN);
+
+(function (FA) {
+    'use strict';
+
+    const EVENTS = {
+        3: [{t: 'Design review', c: ''}],
+        7: [{t: 'Sprint planning', c: ''}, {t: 'Vendor call', c: 'ev-info'}],
+        11: [{t: 'Payroll run', c: 'ev-success'}],
+        12: [{t: 'Quarterly close', c: 'ev-warning'}, {t: 'Board pack due', c: 'ev-danger'}, {
+            t: '1:1 with Dana',
+            c: ''
+        }],
+        15: [{t: 'Release 4.2', c: 'ev-success'}],
+        18: [{t: 'Security audit', c: 'ev-danger'}],
+        21: [{t: 'Team offsite', c: 'ev-info'}],
+        24: [{t: 'Customer workshop', c: ''}],
+        27: [{t: 'Invoice batch', c: 'ev-success'}],
+        29: [{t: 'Retro', c: ''}, {t: 'Roadmap sync', c: 'ev-info'}]
+    };
+
+    let view = new Date();
+
+    function init() {
+        const grid = document.getElementById('cal-grid');
+        if (!grid) return;
+        render();
+
+        document.querySelectorAll('[data-cal-nav]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const dir = btn.getAttribute('data-cal-nav');
+                if (dir === 'today') view = new Date();
+                else view.setMonth(view.getMonth() + (dir === 'next' ? 1 : -1));
+                render();
+            });
+        });
+
+        grid.addEventListener('click', (e) => {
+            const cell = e.target.closest('.cal-cell');
+            if (!cell || cell.classList.contains('is-out')) return;
+            grid.querySelectorAll('.cal-cell.is-picked').forEach((c) => c.classList.remove('is-picked'));
+            cell.classList.add('is-picked');
+            showDay(parseInt(cell.getAttribute('data-day'), 10));
+        });
+    }
+
+    function render() {
+        const grid = document.getElementById('cal-grid');
+        const title = document.getElementById('cal-title');
+        const y = view.getFullYear(), m = view.getMonth();
+        const today = new Date();
+
+        if (title) {
+            title.textContent = view.toLocaleDateString(undefined, {month: 'long', year: 'numeric'});
+        }
+
+        const first = new Date(y, m, 1).getDay();
+        const daysIn = new Date(y, m + 1, 0).getDate();
+        const daysPrev = new Date(y, m, 0).getDate();
+        const cells = [];
+
+        for (let i = first - 1; i >= 0; i--) cells.push({d: daysPrev - i, out: true});
+        for (let d = 1; d <= daysIn; d++) cells.push({d, out: false});
+        while (cells.length % 7 !== 0) cells.push({d: cells.length - daysIn - first + 1, out: true});
+
+        grid.innerHTML = cells.map((c) => {
+            const isToday = !c.out && d0(y, m, c.d) === d0(today.getFullYear(), today.getMonth(), today.getDate());
+            const evs = c.out ? [] : (EVENTS[c.d] || []);
+            const shown = evs.slice(0, 2).map((e) =>
+                '<span class="cal-event ' + e.c + '" title="' + FA.util.escapeHtml(e.t) + '">' + FA.util.escapeHtml(e.t) + '</span>'
+            ).join('');
+            const more = evs.length > 2 ? '<span class="cal-more">+' + (evs.length - 2) + ' more</span>' : '';
+            return '<div class="cal-cell' + (c.out ? ' is-out' : '') + (isToday ? ' is-today' : '') +
+                (evs.length ? ' has-events' : '') + '" data-day="' + c.d + '"' + (c.out ? '' : ' tabindex="0" role="button"') + '>' +
+                '<span class="cal-date">' + c.d + '</span>' + shown + more + '</div>';
+        }).join('');
+
+        showDay(today.getMonth() === m && today.getFullYear() === y ? today.getDate() : 1);
+    }
+
+    function d0(y, m, d) {
+        return y * 10000 + m * 100 + d;
+    }
+
+    function showDay(day) {
+        const host = document.getElementById('cal-day-events');
+        if (!host) return;
+        const evs = EVENTS[day] || [];
+        const label = new Date(view.getFullYear(), view.getMonth(), day)
+            .toLocaleDateString(undefined, {weekday: 'long', month: 'long', day: 'numeric'});
+
+        const heading = document.getElementById('cal-day-title');
+        if (heading) heading.textContent = label;
+
+        if (!evs.length) {
+            host.innerHTML =
+                '<div class="empty" style="padding:28px 12px">' +
+                '<div class="empty-art" style="width:52px;height:52px;font-size:1.375rem"><i class="bi bi-calendar-check"></i></div>' +
+                '<h3>Nothing scheduled</h3><p>This day is clear. A good one to protect for focused work.</p>' +
+                '<button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#event-modal">' +
+                '<i class="bi bi-plus-lg"></i> Add an event</button></div>';
+            return;
+        }
+        const times = ['09:00', '11:30', '14:00', '16:30'];
+        host.innerHTML = '<ul class="stack-list">' + evs.map((e, i) =>
+            '<li><div class="media-row">' +
+            '<span class="cal-event ' + e.c + '" style="width:4px;padding:0;height:34px"></span>' +
+            '<div class="media-row-main"><div class="media-row-title">' + FA.util.escapeHtml(e.t) + '</div>' +
+            '<div class="media-row-sub">' + times[i % times.length] + ' · 45 min · Meeting room 2</div></div>' +
+            '<div class="media-row-end"><button class="btn btn-ghost btn-icon btn-sm" aria-label="Edit event">' +
+            '<i class="bi bi-pencil"></i></button></div>' +
+            '</div></li>'
+        ).join('') + '</ul>';
+    }
+
+    FA.calendar = {init};
+})(window.LUMEN);
