@@ -97,4 +97,35 @@ window.LUMEN = window.LUMEN || {};
             window.addEventListener('resize', FA.util.debounce(() => nodes.forEach(check), 160));
         }
     }
+
+    function previewLab() {
+        const frame = document.getElementById('vp-frame');
+        if (!frame) return;
+        const label = document.getElementById('vp-label');
+        document.querySelectorAll('[data-vp]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const w = btn.getAttribute('data-vp');
+                document.querySelectorAll('[data-vp]').forEach((b) => b.setAttribute('aria-checked', 'false'));
+                btn.setAttribute('aria-checked', 'true');
+                frame.style.width = w === 'full' ? '100%' : w + 'px';
+                if (label) label.textContent = w === 'full' ? 'Full width' : w + 'px';
+            });
+        });
+        const src = document.getElementById('vp-source');
+        if (src) src.addEventListener('change', () => {
+            frame.querySelector('iframe').src = src.value;
+        });
+    }
+
+    function init() {
+        labelStackedTables();
+        mobileSheets();
+        panes();
+        viewportBadge();
+        scrollHints();
+        previewLab();
+    }
+
+    FA.responsive = {init, isPhone};
+
 })(window.LUMEN);
