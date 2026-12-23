@@ -72,4 +72,15 @@ window.LUMEN = window.LUMEN || {};
         });
     }
 
+    function viewportBadge() {
+        const badge = document.getElementById('viewport-badge');
+        if (!badge) return;
+        const name = (w) => w < 576 ? 'xs' : w < 768 ? 'sm' : w < 992 ? 'md' : w < 1200 ? 'lg' : w < 1400 ? 'xl' : 'xxl';
+        const paint = () => {
+            const w = window.innerWidth;
+            badge.textContent = w + '×' + window.innerHeight + '  ' + name(w);
+        };
+        window.addEventListener('resize', NX.util.throttle(paint, 120));
+        paint();
+    }
 })(window.LUMEN);
