@@ -80,7 +80,21 @@ window.LUMEN = window.LUMEN || {};
             const w = window.innerWidth;
             badge.textContent = w + '×' + window.innerHeight + '  ' + name(w);
         };
-        window.addEventListener('resize', NX.util.throttle(paint, 120));
+        window.addEventListener('resize', FA.util.throttle(paint, 120));
         paint();
+    }
+
+    function scrollHints() {
+        const check = (el) => {
+            const over = el.scrollWidth > el.clientWidth + 2;
+            el.classList.toggle('has-overflow', over);
+            const hint = el.parentElement && el.parentElement.querySelector('[data-scroll-hint]');
+            if (hint) hint.hidden = !over;
+        };
+        const nodes = document.querySelectorAll('.t-scroll, .table-scroll, .scroll-x');
+        nodes.forEach(check);
+        if (nodes.length) {
+            window.addEventListener('resize', FA.util.debounce(() => nodes.forEach(check), 160));
+        }
     }
 })(window.LUMEN);
