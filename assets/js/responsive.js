@@ -48,4 +48,28 @@ window.LUMEN = window.LUMEN || {};
             }
         });
     }
+
+    function panes() {
+        document.querySelectorAll('.app-frame').forEach((frame) => {
+            frame.addEventListener('click', (e) => {
+                const item = e.target.closest('[data-open-detail]');
+                if (item) {
+                    frame.querySelectorAll('[data-open-detail].is-active').forEach((el) => el.classList.remove('is-active'));
+                    item.classList.add('is-active');
+                    if (isPhone()) {
+                        frame.classList.add('show-detail');
+                        const head = frame.querySelector('.app-pane-detail .app-pane-head');
+                        if (head) head.scrollIntoView({block: 'nearest'});
+                    }
+                    return;
+                }
+                if (e.target.closest('.pane-back')) frame.classList.remove('show-detail');
+            });
+        });
+
+        window.matchMedia(PHONE).addEventListener('change', (ev) => {
+            if (!ev.matches) document.querySelectorAll('.app-frame.show-detail').forEach((f) => f.classList.remove('show-detail'));
+        });
+    }
+
 })(window.LUMEN);
