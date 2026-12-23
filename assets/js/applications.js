@@ -170,3 +170,62 @@ window.LUMEN = window.LUMEN || {};
 
     FA.chat = {init};
 })(window.LUMEN);
+(function (FA) {
+    'use strict';
+
+    function init() {
+        const fm = document.querySelector('[data-filemanager]');
+        if (!fm) return;
+        const grid = fm.querySelector('[data-fm-items]');
+
+        fm.querySelectorAll('[data-fm-view]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const view = btn.getAttribute('data-fm-view');
+                fm.querySelectorAll('[data-fm-view]').forEach((b) => b.setAttribute('aria-checked', 'false'));
+                btn.setAttribute('aria-checked', 'true');
+                fm.setAttribute('data-view', view);
+                grid.classList.toggle('file-grid', view === 'grid');
+                grid.classList.toggle('stack-list', view === 'list');
+                grid.querySelectorAll('[data-fm-item]').forEach((item) => {
+                    item.classList.toggle('file-tile', view === 'grid');
+                    item.classList.toggle('media-row', view === 'list');
+                });
+            });
+        });
+
+        grid.addEventListener('click', (e) => {
+            const item = e.target.closest('[data-fm-item]');
+            if (!item || e.target.closest('.dropdown')) return;
+            if (!e.ctrlKey && !e.metaKey) {
+                grid.querySelectorAll('.is-selected').forEach((el) => {
+                    if (el !== item) el.classList.remove('is-selected');
+                });
+            }
+            item.classList.toggle('is-selected');
+            const n = grid.querySelectorAll('.is-selected').length;
+            const bar = fm.querySelector('[data-fm-selection]');
+            if (bar) {
+                bar.hidden = n === 0;
+                const count = bar.querySelector('[data-fm-count]');
+                if (count) count.textContent = n;
+            }
+        });
+
+        const search = fm.querySelector('[data-fm-search]');
+        if (search) {
+            search.addEventListener('input', FA.util.debounce(() => {
+                const q = search.value.trim().toLowerCase();
+                let shown = 0;
+                grid.querySelectorAll('[data-fm-item]').forEach((item) => {
+                    const hit = item.textContent.toLowerCase().includes(q);
+                    item.hidden = !hit;
+                    if (hit) shown++;
+                });
+                const empty = fm.querySelector('[data-fm-empty]');
+                if (empty) empty.hidden = shown > 0;
+            }, 160));
+        }
+    }
+
+    FA.files = {init};
+})(window.LUMEN);
