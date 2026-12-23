@@ -92,3 +92,81 @@ window.LUMEN = window.LUMEN || {};
 
     FA.kanban = {init};
 })(window.LUMEN);
+
+(function (FA) {
+    'use strict';
+
+    function init() {
+        const thread = document.getElementById('chat-thread');
+        if (!thread) return;
+        const form = document.getElementById('chat-form');
+        const input = document.getElementById('chat-input');
+
+        const toBottom = () => {
+            thread.scrollTop = thread.scrollHeight;
+        };
+        toBottom();
+
+        if (input) {
+            const grow = () => {
+                input.style.height = 'auto';
+                input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+            };
+            input.addEventListener('input', grow);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    form.requestSubmit();
+                }
+            });
+        }
+
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const text = input.value.trim();
+                if (!text) return;
+                append(text, true);
+                input.value = '';
+                input.style.height = 'auto';
+                reply();
+            });
+        }
+
+        function append(text, mine) {
+            const now = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+            const el = document.createElement('div');
+            el.className = 'chat-msg' + (mine ? ' is-mine' : '');
+            el.innerHTML =
+                (mine ? '' : '<div class="avatar avatar-sm avatar-primary">RK</div>') +
+                '<div><div class="chat-bubble">' + FA.util.escapeHtml(text) + '</div>' +
+                '<div class="chat-meta">' + now + (mine ? ' · Sent' : '') + '</div></div>';
+            thread.appendChild(el);
+            toBottom();
+            return el;
+        }
+
+        function reply() {
+            const typing = document.createElement('div');
+            typing.className = 'chat-msg';
+            typing.innerHTML =
+                '<div class="avatar avatar-sm avatar-primary">RK</div>' +
+                '<div class="chat-bubble typing" aria-label="Rita is typing"><span></span><span></span><span></span></div>';
+            thread.appendChild(typing);
+            toBottom();
+
+            const lines = [
+                'Got it — I will pick that up this afternoon.',
+                'Makes sense. Can you drop the file in the shared folder?',
+                'Agreed. Let us review it at standup tomorrow.',
+                'Thanks for flagging it. I will loop in the design team.'
+            ];
+            setTimeout(() => {
+                typing.remove();
+                append(lines[Math.floor(Math.random() * lines.length)], false);
+            }, 1100 + Math.random() * 700);
+        }
+    }
+
+    FA.chat = {init};
+})(window.LUMEN);
