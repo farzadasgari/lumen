@@ -39,3 +39,17 @@ def saturate(rgb, amount):
     s = max(0.0, min(1.0, s * amount))
     r, g, b = colorsys.hls_to_rgb(h, l, s)
     return r * 255, g * 255, b * 255
+
+
+THEMES = [
+    ('crimson', 'Crimson', '#E53935'),
+    ('purple', 'Purple', '#7C3AED'),
+    ('cyan', 'Cyan', '#06B6D4'),
+    ('navy', 'Navy', '#2563EB'),
+    ('emerald', 'Emerald', '#10B981'),
+    ('amber', 'Amber', '#F59E0B'),
+    ('rose', 'Rose', '#E11D48'),
+    ('indigo', 'Indigo', '#6366F1'),
+    ('teal', 'Teal', '#14B8A6'),
+    ('slate', 'Slate', '#64748B'),
+]
