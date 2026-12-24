@@ -77,3 +77,10 @@ def build_ramp(brand):
     for step, t in shades.items():
         ramp[step] = mix(base, shade_end, t)
     return {k: tuple(v) for k, v in ramp.items()}
+
+
+def pick_against(ramp, surface, target, order):
+    for step in order:
+        if contrast(ramp[step], surface) >= target:
+            return step
+    return order[-1]
