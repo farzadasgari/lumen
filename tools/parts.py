@@ -86,3 +86,17 @@ def timeline(items) -> str:
   </div>
 </li>''')
     return f'<ul class="timeline">{"".join(out)}</ul>'
+
+
+def media_rows(items) -> str:
+    out = []
+    for avatar, title, sub, end in items:
+        out.append(f'''<li class="media-row">
+  {avatar}
+  <div class="media-row-main">
+    <div class="media-row-title u-truncate">{title}</div>
+    <div class="media-row-sub u-truncate">{sub}</div>
+  </div>
+  <div class="media-row-end">{end}</div>
+</li>''')
+    return f'<ul class="stack-list">{"".join(out)}</ul>'
