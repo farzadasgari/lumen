@@ -112,3 +112,73 @@ def _nav_item(item, active_key, r, group_idx, item_idx):
         f'<i class="bi {icon}" aria-hidden="true"></i>'
         f'<span class="nav-label">{item["label"]}</span>{badge}</a></li>'
     )
+
+
+def sidebar(active_key, depth):
+    r = rel(depth)
+    groups = []
+    for gi, group in enumerate(NAV):
+        items = ''.join(_nav_item(it, active_key, r, gi, ii) for ii, it in enumerate(group['items']))
+        groups.append(
+            f'<div class="nav-section">'
+            f'<div class="nav-section-title">{group["title"]}</div>'
+            f'<ul class="nav-list">{items}</ul></div>'
+        )
+    nav_html = ''.join(groups)
+
+    return f'''
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="sidebar-brand" href="{r}index.html">
+    <span class="brand-mark" aria-hidden="true">LU</span>
+    <span class="brand-text">
+      <span class="brand-name">{BRAND}</span>
+      <span class="brand-sub">{BRAND_SUB}</span>
+    </span>
+  </a>
+
+  <div class="workspace dropdown">
+    <button class="workspace-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <span class="workspace-avatar" aria-hidden="true">{WORKSPACE['initials']}</span>
+      <span class="workspace-meta">
+        <span class="workspace-name u-truncate">{WORKSPACE['name']}</span>
+        <span class="workspace-plan">{WORKSPACE['plan']}</span>
+      </span>
+      <i class="bi bi-chevron-expand nav-caret" aria-hidden="true"></i>
+    </button>
+    <ul class="dropdown-menu" style="width:100%">
+      <li><h6 class="dropdown-header">Switch workspace</h6></li>
+      <li><a class="dropdown-item active" href="#"><i class="bi bi-check2 me-2"></i>Northwind Labs</a></li>
+      <li><a class="dropdown-item" href="#"><span class="me-2" style="width:16px;display:inline-block"></span>Harbour Analytics</a></li>
+      <li><a class="dropdown-item" href="#"><span class="me-2" style="width:16px;display:inline-block"></span>Meridian Retail</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" href="{r}pages/settings/general.html"><i class="bi bi-plus-lg me-2"></i>New workspace</a></li>
+    </ul>
+  </div>
+
+  <nav class="sidebar-nav">{nav_html}</nav>
+
+  <div class="sidebar-footer">
+    <ul class="nav-list mb-2">
+      <li><a class="nav-item-link" href="{r}pages/utilities/status.html"><i class="bi bi-life-preserver" aria-hidden="true"></i><span class="nav-label">Help &amp; support</span></a></li>
+    </ul>
+    <div class="dropdown">
+      <button class="sidebar-user" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <span class="avatar avatar-sm avatar-primary" aria-hidden="true">{USER['initials']}</span>
+        <span class="sidebar-user-meta">
+          <span class="sidebar-user-name">{USER['name']}</span>
+          <span class="sidebar-user-role">{USER['role']}</span>
+        </span>
+        <i class="bi bi-three-dots" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown-menu w-100">
+        <li><a class="dropdown-item" href="{r}pages/users/profile.html"><i class="bi bi-person me-2"></i>My profile</a></li>
+        <li><a class="dropdown-item" href="{r}pages/settings/general.html"><i class="bi bi-sliders me-2"></i>Settings</a></li>
+        <li><a class="dropdown-item" href="{r}pages/settings/api-keys.html"><i class="bi bi-key me-2"></i>API keys</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="{r}pages/authentication/lock-screen.html"><i class="bi bi-lock me-2"></i>Lock screen</a></li>
+        <li><a class="dropdown-item text-danger" href="{r}pages/authentication/login.html"><i class="bi bi-box-arrow-right me-2"></i>Sign out</a></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+'''
