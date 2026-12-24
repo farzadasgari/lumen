@@ -31,3 +31,11 @@ def mix(a, b, t):
         s = 12.92 * l if l <= 0.0031308 else 1.055 * (l ** (1 / 2.4)) - 0.055
         out.append(s * 255)
     return tuple(out)
+
+
+def saturate(rgb, amount):
+    r, g, b = (c / 255 for c in rgb)
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    s = max(0.0, min(1.0, s * amount))
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+    return r * 255, g * 255, b * 255
