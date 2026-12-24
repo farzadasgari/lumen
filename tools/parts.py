@@ -22,3 +22,33 @@ def card(body: str, *, title: str = "", sub: str = "", actions: str = "",
     inner = body if flush else f'<div class="card-body {body_cls}">{body}</div>'
     foot = f'<div class="card-footer">{footer}</div>' if footer else ""
     return f'<section class="card {cls}">{head}{inner}{foot}</section>'
+
+
+def metric(label: str, value: str, *, delta: str = "", dir_: str = "up", note: str = "",
+           icon: str = "bi-graph-up", spark: str = "", count_to: str = "",
+           prefix: str = "", suffix: str = "", compact: bool = False) -> str:
+    arrow = "bi-arrow-up-right" if dir_ == "up" else ("bi-arrow-down-right" if dir_ == "down" else "bi-dash")
+    tone = "up" if dir_ == "up" else ("down" if dir_ == "down" else "flat")
+
+    if count_to:
+        val = (f'<span class="metric-value" data-count-to="{count_to}"'
+               f'{f" data-count-prefix={chr(34)}{prefix}{chr(34)}" if prefix else ""}'
+               f'{f" data-count-suffix={chr(34)}{suffix}{chr(34)}" if suffix else ""}'
+               f'{" data-count-compact=" + chr(34) + "true" + chr(34) if compact else ""}>{value}</span>')
+    else:
+        val = f'<span class="metric-value">{value}</span>'
+
+    return f'''<article class="metric card card-hover">
+  <div class="metric-head">
+    <span class="metric-label">{label}</span>
+    <span class="metric-icon"><i class="bi {icon}" aria-hidden="true"></i></span>
+  </div>
+  <div class="metric-body">
+    {val}
+    {f'<span class="delta {tone}"><i class="bi {arrow}" aria-hidden="true"></i>{delta}</span>' if delta else ''}
+  </div>
+  <div class="metric-foot">
+    {f'<span class="metric-note">{note}</span>' if note else ''}
+    {f'<canvas class="metric-spark" data-spark="{spark}" height="28" aria-hidden="true"></canvas>' if spark else ''}
+  </div>
+</article>'''
