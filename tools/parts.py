@@ -284,3 +284,85 @@ def tabs(tab_id: str, items, *, pills: bool = False) -> str:
     cls = "nav-pills" if pills else "nav-tabs"
     return (f'<ul class="nav {cls} mb-3" role="tablist">{"".join(nav)}</ul>'
             f'<div class="tab-content">{"".join(panes)}</div>')
+
+
+def datatable(*, tid, headers, body, page_size=8, search=True, filters=None,
+              bulk=None, columns=None, empty_html="", caption="", scroll=True,
+              extra_actions="", table_cls="table-hover"):
+    ths = "".join(
+        f'<th scope="col" class="{("th-sort " if s else "") + (c or "")}">{l}</th>'
+        for l, s, c in headers)
+
+    check_all = ('<th scope="col" style="width:36px">'
+                 '<input class="form-check-input" type="checkbox" data-dt="check-all" '
+                 'aria-label="Select all rows on this page"></th>') if bulk else ""
+
+    search_html = (
+        '<div class="field-affix"><i class="bi bi-search" aria-hidden="true"></i>'
+        f'<input class="form-control form-control-sm" type="search" data-dt="search" '
+        f'placeholder="Search…" aria-label="Search this table" style="max-width:220px"></div>'
+    ) if search else ""
+
+    filter_html = ""
+    for key, label, options in (filters or []):
+        opts = "".join(f'<option value="{v}">{t}</option>' for v, t in options)
+        filter_html += (f'<select class="form-select form-select-sm" data-dt-filter="{key}" '
+                        f'aria-label="{label}" style="max-width:160px">'
+                        f'<option value="">{label}</option>{opts}</select>')
+
+    cols_html = ""
+    if columns:
+        boxes = "".join(
+            f'<div class="form-check"><input class="form-check-input" type="checkbox" '
+            f'data-col-toggle="{i}" id="{tid}-col-{i}" checked>'
+            f'<label class="form-check-label" for="{tid}-col-{i}">{l}</label></div>'
+            for i, l in columns)
+        cols_html = (
+            '<div class="dropdown"><button class="btn btn-outline-secondary btn-sm" '
+            'data-bs-toggle="dropdown" aria-expanded="false">'
+            '<i class="bi bi-layout-three-columns" aria-hidden="true"></i> Columns</button>'
+            f'<div class="dropdown-menu dropdown-menu-end p-2">{boxes}</div></div>')
+
+    bulk_html = ""
+    if bulk:
+        actions = "".join(
+            f'<button type="button" class="btn btn-{v} btn-sm" data-bulk="{k}">{t}</button>'
+            for k, t, v in bulk)
+        bulk_html = (
+            '<div class="bulk-bar" hidden>'
+            '<span><strong data-dt="bulk-count">0</strong> selected</span>'
+            f'<div class="ms-auto d-flex flex-wrap gap-2">{actions}</div></div>')
+
+    cap = f'<caption class="sr-only">{caption}</caption>' if caption else ""
+    wrap_cls = "table-wrap table-scroll" if scroll else "table-wrap"
+
+    return f'''<section class="card" data-datatable>
+  <div class="card-header flex-wrap gap-2">
+    <div class="d-flex flex-wrap gap-2 align-items-center">{search_html}{filter_html}</div>
+    <div class="card-actions">{cols_html}{extra_actions}</div>
+  </div>
+  {bulk_html}
+  <div class="{wrap_cls}">
+    <table class="table {table_cls}">{cap}
+      <thead><tr>{check_all}{ths}</tr></thead>
+      <tbody>{body}</tbody>
+    </table>
+    <div data-dt="empty" hidden>{empty_html}</div>
+  </div>
+  <div class="card-footer">
+    <span class="u-muted" data-dt="info" style="font-size:var(--fs-sm)"></span>
+    <div class="ms-auto d-flex align-items-center gap-3">
+      <label class="d-none d-sm-flex align-items-center gap-2 u-muted mb-0" style="font-size:var(--fs-sm)">
+        Rows
+        <select class="form-select form-select-sm" data-dt="page-size" style="width:auto"
+                aria-label="Rows per page">
+          <option{' selected' if page_size == 8 else ''}>8</option>
+          <option{' selected' if page_size == 10 else ''}>10</option>
+          <option{' selected' if page_size == 25 else ''}>25</option>
+          <option{' selected' if page_size == 50 else ''}>50</option>
+        </select>
+      </label>
+      <nav aria-label="Table pages"><ul class="pagination mb-0" data-dt="pager"></ul></nav>
+    </div>
+  </div>
+</section>'''
