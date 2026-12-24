@@ -192,3 +192,21 @@ def progress(pct: int, *, tone: str = "", label: str = "", lg: bool = False) -> 
         return (f'<div class="progress-labeled"><div class="d-flex justify-content-between mb-1">'
                 f'<span class="u-muted">{label}</span><span class="u-num">{pct}%</span></div>{body}</div>')
     return body
+
+
+def gauge(pct: int, label: str, caption: str = "") -> str:
+    r = 52
+    circ = round(2 * 3.14159265 * r, 2)
+    dash = round(circ * pct / 100, 2)
+    return f'''<div class="gauge" role="img" aria-label="{label}: {pct} percent">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="gauge-track" cx="60" cy="60" r="{r}" fill="none" stroke-width="10"></circle>
+    <circle class="gauge-fill" cx="60" cy="60" r="{r}" fill="none" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="{dash} {circ}"
+            transform="rotate(-90 60 60)"></circle>
+  </svg>
+  <div class="gauge-label">
+    <span class="gauge-num u-num">{pct}<small>%</small></span>
+    {f'<span class="gauge-cap">{caption}</span>' if caption else ''}
+  </div>
+</div>'''
