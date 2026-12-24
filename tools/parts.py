@@ -52,3 +52,10 @@ def metric(label: str, value: str, *, delta: str = "", dir_: str = "up", note: s
     {f'<canvas class="metric-spark" data-spark="{spark}" height="28" aria-hidden="true"></canvas>' if spark else ''}
   </div>
 </article>'''
+
+
+def chart(canvas_id: str, *, title: str = "", sub: str = "", height: str = "",
+          actions: str = "", legend: str = "") -> str:
+    h = f" {height}" if height else ""
+    body = f'<div class="chart-box{h}"><canvas id="{canvas_id}"></canvas></div>{legend}'
+    return card(body, title=title, sub=sub, actions=actions)
