@@ -62,3 +62,18 @@ DARK_BG = hex_to_rgb('#0E1117')
 DARK_SURFACE = hex_to_rgb('#151A22')
 
 RAMP_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]
+
+
+def build_ramp(brand):
+    base = hex_to_rgb(brand)
+    shade_end = mix(base, hex_to_rgb('#0A0A0C'), 0.86)
+    ramp = {}
+    tints = {50: 0.94, 100: 0.86, 200: 0.72, 300: 0.52, 400: 0.28}
+    shades = {600: 0.20, 700: 0.38, 800: 0.56, 900: 0.72}
+    for step, t in tints.items():
+        c = mix(base, WHITE, t)
+        ramp[step] = saturate(c, 1.0 + t * 0.55)
+    ramp[500] = base
+    for step, t in shades.items():
+        ramp[step] = mix(base, shade_end, t)
+    return {k: tuple(v) for k, v in ramp.items()}
