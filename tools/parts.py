@@ -228,3 +228,16 @@ def btn(label: str, *, variant: str = "primary", size: str = "", icon: str = "",
     if href:
         return f'<a class="{classes}" href="{href}" {attrs}>{inner}</a>'
     return f'<button type="button" class="{classes}" {attrs}>{inner}</button>'
+
+
+def icon_btn(icon: str, label: str, *, attrs: str = "") -> str:
+    return (f'<button type="button" class="btn btn-ghost btn-icon" aria-label="{label}" '
+            f'title="{label}" {attrs}><i class="bi {icon}" aria-hidden="true"></i></button>')
+
+
+def toolbar(left: str = "", right: str = "") -> str:
+    return (f'<div class="d-flex flex-wrap align-items-center gap-2 mb-3">'
+            f'{left}<div class="ms-auto d-flex flex-wrap align-items-center gap-2">{right}</div></div>')
+
+
+_field_seq = [0]
