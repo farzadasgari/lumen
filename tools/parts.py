@@ -142,3 +142,20 @@ def section(title: str, sub: str = "") -> str:
   <h2 class="h5 mb-0">{title}</h2>
   {f'<p class="u-muted mb-0">{sub}</p>' if sub else ''}
 </div>'''
+
+
+def demo(label: str, preview: str, code: str = "", note: str = "") -> str:
+    code_block = ""
+    if code:
+        code_block = (
+            f'<details class="demo-code"><summary>Markup</summary>'
+            f'<pre><code>{esc(code)}</code></pre></details>'
+        )
+    return f'''<div class="demo">
+  <div class="demo-head">
+    <span class="demo-label">{label}</span>
+    {f'<span class="u-subtle" style="font-size:var(--fs-xs)">{note}</span>' if note else ''}
+  </div>
+  <div class="demo-preview">{preview}</div>
+  {code_block}
+</div>'''
