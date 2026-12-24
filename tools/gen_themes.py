@@ -21,3 +21,13 @@ def contrast(a, b):
     la, lb = luminance(a), luminance(b)
     hi, lo = max(la, lb), min(la, lb)
     return (hi + 0.05) / (lo + 0.05)
+
+
+def mix(a, b, t):
+    out = []
+    for ca, cb in zip(a, b):
+        la, lb = _lin(ca), _lin(cb)
+        l = la + (lb - la) * t
+        s = 12.92 * l if l <= 0.0031308 else 1.055 * (l ** (1 / 2.4)) - 0.055
+        out.append(s * 255)
+    return tuple(out)
