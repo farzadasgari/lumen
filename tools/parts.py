@@ -135,3 +135,10 @@ def empty(icon: str, title: str, text: str, action: str = "") -> str:
   <p class="u-muted mb-3">{text}</p>
   {action}
 </div>'''
+
+
+def section(title: str, sub: str = "") -> str:
+    return f'''<div class="section-head">
+  <h2 class="h5 mb-0">{title}</h2>
+  {f'<p class="u-muted mb-0">{sub}</p>' if sub else ''}
+</div>'''
