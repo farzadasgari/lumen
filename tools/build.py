@@ -6,3 +6,9 @@ def page_head(title: str, sub: str = "", actions: str = "") -> str:
   </div>
   {f'<div class="page-head-actions">{actions}</div>' if actions else ''}
 </div>'''
+
+
+def _crumbs(trail, title):
+    if not trail:
+        return [{"label": title}]
+    return [{"label": label, "url": url} for label, url in trail]
