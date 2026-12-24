@@ -72,3 +72,17 @@ def ranked(rows) -> str:
   <span class="rank-val u-num">{label}</span>
 </li>''')
     return f'<ul class="rank-list">{"".join(out)}</ul>'
+
+
+def timeline(items) -> str:
+    out = []
+    for icon, tone, title, text, when in items:
+        out.append(f'''<li class="timeline-item">
+  <span class="timeline-marker is-{tone}"><i class="bi {icon}" aria-hidden="true"></i></span>
+  <div class="timeline-text">
+    <p class="timeline-title mb-0">{title}</p>
+    <p class="mb-0 u-muted">{text}</p>
+    <time class="timeline-time">{when}</time>
+  </div>
+</li>''')
+    return f'<ul class="timeline">{"".join(out)}</ul>'
