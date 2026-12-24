@@ -472,3 +472,21 @@ def palette():
   </div>
 </div>
 '''
+
+
+def scripts(depth, extra=''):
+    r = rel(depth)
+    return f'''
+<script src="{r}assets/js/bootstrap.bundle.min.js"></script>
+<script src="{r}assets/js/chart.umd.js"></script>
+<script src="{r}assets/js/components.js"></script>
+<script src="{r}assets/js/theme.js"></script>
+<script src="{r}assets/js/layout.js"></script>
+<script src="{r}assets/js/responsive.js"></script>
+<script src="{r}assets/js/charts.js"></script>
+<script src="{r}assets/js/applications.js"></script>
+<script src="{r}assets/js/main.js"></script>
+{extra}
+</body>
+</html>
+'''
