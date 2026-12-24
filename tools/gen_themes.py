@@ -84,3 +84,8 @@ def pick_against(ramp, surface, target, order):
         if contrast(ramp[step], surface) >= target:
             return step
     return order[-1]
+
+
+def readable_on(rgb):
+    ink = hex_to_rgb('#10141A')
+    return WHITE if contrast(rgb, WHITE) >= contrast(rgb, ink) else ink
