@@ -116,3 +116,13 @@ def badge(text: str, tone: str = "", *, soft: bool = True, dot: bool = False) ->
     if dot:
         cls += " badge-dot"
     return f'<span class="{cls}">{text}</span>'
+
+
+def status(text: str, tone: str = "") -> str:
+    key = {
+        "success": "ok", "ok": "ok",
+        "warning": "warn", "warn": "warn",
+        "danger": "down", "down": "down", "error": "down",
+        "info": "info", "live": "live",
+    }.get(tone, "idle")
+    return f'<span class="status {key}">{text}</span>'
