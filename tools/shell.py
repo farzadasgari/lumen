@@ -448,3 +448,27 @@ def customizer():
   </div>
 </div>
 '''
+
+
+def palette():
+    return '''
+<div class="modal fade" id="command-palette" tabindex="-1" aria-labelledby="palette-title" aria-hidden="true">
+  <div class="modal-dialog palette-dialog modal-dialog-scrollable">
+    <div class="modal-content palette border-0">
+      <h2 class="visually-hidden" id="palette-title">Command palette</h2>
+      <div class="palette-input-row">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input class="palette-input" type="text" placeholder="Search pages, records and actions…"
+               aria-label="Search pages, records and actions" autocomplete="off" spellcheck="false">
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="palette-results" role="listbox" aria-label="Results"></div>
+      <div class="palette-foot">
+        <span><span class="kbd">&uarr;</span><span class="kbd">&darr;</span> navigate</span>
+        <span><span class="kbd">&crarr;</span> open</span>
+        <span><span class="kbd">Esc</span> close</span>
+      </div>
+    </div>
+  </div>
+</div>
+'''
