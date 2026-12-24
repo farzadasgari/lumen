@@ -181,3 +181,14 @@ def table(headers, rows, *, cls: str = "table-hover", wrap: bool = True,
     cap = f'<caption class="sr-only">{caption}</caption>' if caption else ""
     t = f'<table class="table {cls}">{cap}<thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table>'
     return f'<div class="table-wrap">{t}</div>' if wrap else t
+
+
+def progress(pct: int, *, tone: str = "", label: str = "", lg: bool = False) -> str:
+    cls = "progress" + (" progress-lg" if lg else "")
+    bar = f'<div class="progress-bar{f" bg-{tone}" if tone else ""}" style="width:{pct}%"></div>'
+    body = (f'<div class="{cls}" role="progressbar" aria-valuenow="{pct}" aria-valuemin="0" '
+            f'aria-valuemax="100" aria-label="{label or "Progress"}">{bar}</div>')
+    if label:
+        return (f'<div class="progress-labeled"><div class="d-flex justify-content-between mb-1">'
+                f'<span class="u-muted">{label}</span><span class="u-num">{pct}%</span></div>{body}</div>')
+    return body
