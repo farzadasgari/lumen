@@ -210,3 +210,21 @@ def gauge(pct: int, label: str, caption: str = "") -> str:
     {f'<span class="gauge-cap">{caption}</span>' if caption else ''}
   </div>
 </div>'''
+
+
+def btn(label: str, *, variant: str = "primary", size: str = "", icon: str = "",
+        href: str = "", attrs: str = "", cls: str = "", icon_end: str = "") -> str:
+    classes = f"btn btn-{variant}"
+    if size:
+        classes += f" btn-{size}"
+    if cls:
+        classes += f" {cls}"
+    inner = ""
+    if icon:
+        inner += f'<i class="bi {icon}" aria-hidden="true"></i>'
+    inner += label
+    if icon_end:
+        inner += f'<i class="bi {icon_end}" aria-hidden="true"></i>'
+    if href:
+        return f'<a class="{classes}" href="{href}" {attrs}>{inner}</a>'
+    return f'<button type="button" class="{classes}" {attrs}>{inner}</button>'
