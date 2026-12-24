@@ -126,3 +126,12 @@ def status(text: str, tone: str = "") -> str:
         "info": "info", "live": "live",
     }.get(tone, "idle")
     return f'<span class="status {key}">{text}</span>'
+
+
+def empty(icon: str, title: str, text: str, action: str = "") -> str:
+    return f'''<div class="empty">
+  <div class="empty-art"><i class="bi {icon}" aria-hidden="true"></i></div>
+  <p class="fw-semibold mb-1">{title}</p>
+  <p class="u-muted mb-3">{text}</p>
+  {action}
+</div>'''
