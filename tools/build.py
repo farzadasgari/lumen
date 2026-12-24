@@ -35,3 +35,15 @@ def render(path: str, title: str, description: str, content: str,
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
     return path
+
+
+def main() -> None:
+    import registry
+    written = registry.build(render, page_head)
+    print(f"LUMEN: wrote {len(written)} pages")
+    for p in written:
+        print("   ", p)
+
+
+if __name__ == "__main__":
+    main()
