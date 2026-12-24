@@ -89,3 +89,94 @@ def pick_against(ramp, surface, target, order):
 def readable_on(rgb):
     ink = hex_to_rgb('#10141A')
     return WHITE if contrast(rgb, WHITE) >= contrast(rgb, ink) else ink
+
+
+def build(theme_id, brand):
+    ramp = build_ramp(brand)
+    out = {'id': theme_id, 'brand': brand, 'ramp': {k: rgb_to_hex(v) for k, v in ramp.items()}}
+
+    fill_order = [500, 600, 700, 800]
+    fill = None
+    for step in fill_order:
+        c = ramp[step]
+        if contrast(c, readable_on(c)) >= 4.5:
+            fill = step
+            break
+    fill = fill or 700
+    light_fill = ramp[fill]
+    out['light'] = {
+        'primary': rgb_to_hex(ramp[500]),
+        'fill': rgb_to_hex(light_fill),
+        'fill_hover': rgb_to_hex(ramp[min(fill + 100, 900)]),
+        'fill_active': rgb_to_hex(ramp[min(fill + 200, 900)]),
+        'on_fill': rgb_to_hex(readable_on(light_fill)),
+        'text': rgb_to_hex(ramp[pick_against(ramp, ramp[100], 4.5, [600, 700, 800, 900])]),
+        'edge': rgb_to_hex(ramp[pick_against(ramp, LIGHT_SURFACE, 3.0, [400, 500, 600, 700])]),
+        'soft': rgb_to_hex(ramp[100]),
+        'softer': rgb_to_hex(ramp[50]),
+    }
+
+    dfill_order = [500, 400, 300]
+    dfill = None
+    for step in dfill_order:
+        c = ramp[step]
+        if contrast(c, readable_on(c)) >= 4.5:
+            dfill = step
+            break
+    dfill = dfill or 400
+    dark_fill = ramp[dfill]
+    out['dark'] = {
+        'primary': rgb_to_hex(ramp[pick_against(ramp, DARK_SURFACE, 4.5, [400, 300, 200, 100])]),
+        'fill': rgb_to_hex(dark_fill),
+        'fill_hover': rgb_to_hex(ramp[max(dfill - 100, 50)]),
+        'fill_active': rgb_to_hex(ramp[max(dfill - 200, 50)]),
+        'on_fill': rgb_to_hex(readable_on(dark_fill)),
+
+        'text': rgb_to_hex(ramp[pick_against(
+            ramp, mix(DARK_SURFACE, ramp[400], 0.16), 4.5, [300, 200, 100, 50])]),
+        'edge': rgb_to_hex(ramp[pick_against(ramp, DARK_SURFACE, 3.0, [500, 400, 300])]),
+        'soft': rgb_to_hex(mix(DARK_SURFACE, ramp[400], 0.16)),
+        'softer': rgb_to_hex(mix(DARK_SURFACE, ramp[400], 0.08)),
+    }
+
+    out['neon'] = {
+        'dark_bg': rgb_to_hex(mix(hex_to_rgb('#05060A'), ramp[500], 0.07)),
+        'dark_surface': rgb_to_hex(mix(hex_to_rgb('#0A0C12'), ramp[500], 0.09)),
+        'dark_surface2': rgb_to_hex(mix(hex_to_rgb('#10131B'), ramp[500], 0.12)),
+        'dark_border': rgb_to_hex(mix(hex_to_rgb('#1A1E28'), ramp[400], 0.24)),
+        'light_bg': rgb_to_hex(mix(WHITE, ramp[300], 0.10)),
+        'light_surface': '#FFFFFF',
+        'light_surface2': rgb_to_hex(mix(WHITE, ramp[200], 0.16)),
+        'light_border': rgb_to_hex(mix(WHITE, ramp[400], 0.34)),
+    }
+
+    for _mode, _order in (('light', [600, 700, 800, 900]),
+                          ('dark', [300, 200, 100, 50])):
+        _soft = hex_to_rgb(out[_mode]['soft'])
+        if contrast(hex_to_rgb(out[_mode]['text']), _soft) >= 4.5:
+            continue
+        _fixed = None
+        for _step in _order:
+            if contrast(ramp[_step], _soft) >= 4.5:
+                _fixed = ramp[_step]
+                break
+
+        if _fixed is None:
+            _end = ramp[_order[-1]]
+            _toward = (255, 255, 255) if _mode == 'dark' else (0, 0, 0)
+            for _i in range(1, 21):
+                _c = mix(_end, _toward, _i * 0.05)
+                if contrast(_c, _soft) >= 4.5:
+                    _fixed = _c
+                    break
+
+        if _fixed is not None:
+            out[_mode]['text'] = rgb_to_hex(_fixed)
+
+    r = hex_to_rgb(brand)
+    out['rgb'] = f'{r[0]}, {r[1]}, {r[2]}'
+    dr = hex_to_rgb(out['dark']['primary'])
+    out['dark_rgb'] = f'{dr[0]}, {dr[1]}, {dr[2]}'
+    lr = hex_to_rgb(out['light']['text'])
+    out['light_rgb'] = f'{lr[0]}, {lr[1]}, {lr[2]}'
+    return out
