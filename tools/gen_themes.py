@@ -53,3 +53,12 @@ THEMES = [
     ('teal', 'Teal', '#14B8A6'),
     ('slate', 'Slate', '#64748B'),
 ]
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+
+LIGHT_BG = hex_to_rgb('#F5F6F8')
+LIGHT_SURFACE = hex_to_rgb('#FFFFFF')
+DARK_BG = hex_to_rgb('#0E1117')
+DARK_SURFACE = hex_to_rgb('#151A22')
+
+RAMP_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]
