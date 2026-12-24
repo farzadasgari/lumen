@@ -5,3 +5,8 @@ def hex_to_rgb(h):
 
 def rgb_to_hex(rgb):
     return '#%02X%02X%02X' % tuple(max(0, min(255, round(c))) for c in rgb)
+
+
+def _lin(c):
+    c = c / 255.0
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
