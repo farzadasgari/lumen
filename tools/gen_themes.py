@@ -244,3 +244,36 @@ def emit_css(themes):
         L.append('}')
         L.append('')
     return '\n'.join(L)
+
+
+def main():
+    themes = [build(tid, brand) for tid, _, brand in THEMES]
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    css_path = os.path.join(here, 'assets', 'css', 'themes.css')
+    with open(css_path, 'w') as f:
+        f.write(emit_css(themes))
+
+    data_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'themes.json')
+    with open(data_path, 'w') as f:
+        json.dump({t['id']: t for t in themes}, f, indent=2)
+
+    print(f'{"theme":9} {"L.fill":9} {"on":8} {"ratio":6}  {"L.text/card":12} {"ratio":6}  '
+          f'{"D.fill":9} {"ratio":6}  {"D.text/card":12} {"ratio":6}')
+    worst = 99
+    for t in themes:
+        lf, lon = hex_to_rgb(t['light']['fill']), hex_to_rgb(t['light']['on_fill'])
+        c1 = contrast(lf, lon)
+        c2 = contrast(hex_to_rgb(t['light']['text']), LIGHT_SURFACE)
+        df, don = hex_to_rgb(t['dark']['fill']), hex_to_rgb(t['dark']['on_fill'])
+        c3 = contrast(df, don)
+        c4 = contrast(hex_to_rgb(t['dark']['text']), DARK_SURFACE)
+        worst = min(worst, c1, c2, c3, c4)
+        print(f'{t["id"]:9} {t["light"]["fill"]:9} {t["light"]["on_fill"]:8} {c1:5.2f}  '
+              f'{t["light"]["text"]:12} {c2:5.2f}  {t["dark"]["fill"]:9} {c3:5.2f}  '
+              f'{t["dark"]["text"]:12} {c4:5.2f}')
+    print(f'\nworst ratio across all 40 combinations: {worst:.2f}:1  '
+          f'({"PASS" if worst >= 4.5 else "FAIL"} AA for normal text)')
+
+
+if __name__ == '__main__':
+    main()
