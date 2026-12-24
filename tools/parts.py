@@ -266,3 +266,21 @@ def field(label: str, control: str, *, hint: str = "", col: str = "col-12",
   {f'<p class="form-hint">{hint}</p>' if hint else ''}
   {f'<div class="invalid-feedback">{feedback}</div>' if feedback else ''}
 </div>'''
+
+
+def tabs(tab_id: str, items, *, pills: bool = False) -> str:
+    nav, panes = [], []
+    for key, label, content, active in items:
+        nav.append(
+            f'<li class="nav-item" role="presentation">'
+            f'<button class="nav-link{" active" if active else ""}" id="{tab_id}-{key}-tab" '
+            f'data-bs-toggle="tab" data-bs-target="#{tab_id}-{key}" type="button" role="tab" '
+            f'aria-controls="{tab_id}-{key}" aria-selected="{"true" if active else "false"}">{label}</button></li>'
+        )
+        panes.append(
+            f'<div class="tab-pane fade{" show active" if active else ""}" id="{tab_id}-{key}" '
+            f'role="tabpanel" aria-labelledby="{tab_id}-{key}-tab" tabindex="0">{content}</div>'
+        )
+    cls = "nav-pills" if pills else "nav-tabs"
+    return (f'<ul class="nav {cls} mb-3" role="tablist">{"".join(nav)}</ul>'
+            f'<div class="tab-content">{"".join(panes)}</div>')
