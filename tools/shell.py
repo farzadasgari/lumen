@@ -342,3 +342,109 @@ def navbar(page, depth):
   </div>
 </header>
 '''
+
+
+def customizer():
+    return '''
+<button class="customizer-fab" type="button" data-bs-toggle="offcanvas" data-bs-target="#customizer"
+        aria-controls="customizer">
+  <i class="bi bi-sliders2" aria-hidden="true"></i> Customize
+</button>
+
+<div class="offcanvas offcanvas-end customizer" tabindex="-1" id="customizer" aria-labelledby="customizer-title">
+  <div class="offcanvas-header">
+    <div>
+      <h2 class="offcanvas-title h6 mb-0" id="customizer-title">Appearance</h2>
+      <p class="u-subtle mb-0" style="font-size:var(--fs-xs)">10 palettes &times; 2 modes &times; 2 styles</p>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <div class="cz-section">
+      <h3 class="cz-title">Palette <span class="cz-value" data-shows="theme"></span></h3>
+      <p class="cz-desc">Sets the accent used across navigation, charts and controls.</p>
+      <div class="swatch-grid" id="cz-swatches" role="radiogroup" aria-label="Colour palette"></div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Mode</h3>
+      <p class="cz-desc">System follows your operating system setting.</p>
+      <div class="seg" role="radiogroup" aria-label="Colour mode">
+        <button class="seg-btn" type="button" role="radio" data-set="mode" data-value="light"><i class="bi bi-sun"></i>Light</button>
+        <button class="seg-btn" type="button" role="radio" data-set="mode" data-value="dark"><i class="bi bi-moon-stars"></i>Dark</button>
+        <button class="seg-btn" type="button" role="radio" data-set="mode" data-value="system"><i class="bi bi-display"></i>System</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Visual style</h3>
+      <p class="cz-desc">Neon adds luminous edges and an ambient field. Same layout, different atmosphere.</p>
+      <div class="seg" role="radiogroup" aria-label="Visual style">
+        <button class="seg-btn" type="button" role="radio" data-set="style" data-value="standard"><i class="bi bi-square"></i>Standard</button>
+        <button class="seg-btn" type="button" role="radio" data-set="style" data-value="neon"><i class="bi bi-lightning-charge"></i>Neon</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Sidebar</h3>
+      <p class="cz-desc">Below 992px the sidebar always becomes an overlay.</p>
+      <div class="seg seg-stack" role="radiogroup" aria-label="Sidebar mode">
+        <button class="seg-btn" type="button" role="radio" data-set="sidebar" data-value="fixed">Fixed</button>
+        <button class="seg-btn" type="button" role="radio" data-set="sidebar" data-value="collapsed">Collapsed</button>
+        <button class="seg-btn" type="button" role="radio" data-set="sidebar" data-value="mini">Mini rail</button>
+        <button class="seg-btn" type="button" role="radio" data-set="sidebar" data-value="hover">Hover expand</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Navbar</h3>
+      <div class="seg" role="radiogroup" aria-label="Navbar mode">
+        <button class="seg-btn" type="button" role="radio" data-set="navbar" data-value="fixed">Fixed</button>
+        <button class="seg-btn" type="button" role="radio" data-set="navbar" data-value="static">Static</button>
+        <button class="seg-btn" type="button" role="radio" data-set="navbar" data-value="floating">Floating</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Content width</h3>
+      <div class="seg" role="radiogroup" aria-label="Layout width">
+        <button class="seg-btn" type="button" role="radio" data-set="layout" data-value="fluid">Fluid</button>
+        <button class="seg-btn" type="button" role="radio" data-set="layout" data-value="boxed">Boxed</button>
+        <button class="seg-btn" type="button" role="radio" data-set="layout" data-value="compact">Compact</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Text direction</h3>
+      <p class="cz-desc">RTL mirrors the whole layout, not just the text.</p>
+      <div class="seg" role="radiogroup" aria-label="Text direction">
+        <button class="seg-btn" type="button" role="radio" data-set="dir" data-value="ltr">LTR</button>
+        <button class="seg-btn" type="button" role="radio" data-set="dir" data-value="rtl">RTL</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Density</h3>
+      <p class="cz-desc">Changes row heights and padding. Text size stays put.</p>
+      <div class="seg" role="radiogroup" aria-label="Density">
+        <button class="seg-btn" type="button" role="radio" data-set="density" data-value="compact">Compact</button>
+        <button class="seg-btn" type="button" role="radio" data-set="density" data-value="comfortable">Comfortable</button>
+        <button class="seg-btn" type="button" role="radio" data-set="density" data-value="spacious">Spacious</button>
+      </div>
+    </div>
+
+    <div class="cz-section border-0">
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary" type="button" data-action="copy-settings">
+          <i class="bi bi-clipboard"></i> Copy configuration
+        </button>
+        <button class="btn btn-secondary" type="button" data-action="reset-settings">
+          <i class="bi bi-arrow-counterclockwise"></i> Reset to defaults
+        </button>
+      </div>
+      <p class="cz-desc mt-3 mb-0">Your choices are saved in this browser and applied before the next page paints.</p>
+    </div>
+  </div>
+</div>
+'''
