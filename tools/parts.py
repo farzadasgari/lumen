@@ -366,3 +366,25 @@ def datatable(*, tid, headers, body, page_size=8, search=True, filters=None,
     </div>
   </div>
 </section>'''
+
+
+def row_check(label):
+    return ('<td><input class="form-check-input" type="checkbox" data-row-check '
+            f'aria-label="Select {label}"></td>')
+
+
+THEME_LIST = [
+    ("crimson", "Crimson", "#E53935"), ("purple", "Purple", "#7C3AED"),
+    ("cyan", "Cyan", "#06B6D4"), ("navy", "Navy", "#2563EB"),
+    ("emerald", "Emerald", "#10B981"), ("amber", "Amber", "#F59E0B"),
+    ("rose", "Rose", "#E11D48"), ("indigo", "Indigo", "#6366F1"),
+    ("teal", "Teal", "#14B8A6"), ("slate", "Slate", "#64748B"),
+]
+
+
+def theme_swatches():
+    return "".join(
+        f'<button type="button" class="swatch" role="radio" aria-checked="false" '
+        f'data-set="theme" data-value="{i}" style="--sw:{h}" title="{n}">'
+        f'<span class="visually-hidden">{n}</span></button>'
+        for i, n, h in THEME_LIST)
