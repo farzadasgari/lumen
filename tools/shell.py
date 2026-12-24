@@ -506,3 +506,12 @@ def app_page(page, body, depth, extra_scripts=''):
             + palette()
             + scripts(depth, extra_scripts)
     )
+
+
+def bare_page(page, body, depth, extra_scripts=''):
+    return (
+            head(page, depth)
+            + body
+            + customizer()
+            + scripts(depth, extra_scripts)
+    )
