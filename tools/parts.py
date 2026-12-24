@@ -241,3 +241,28 @@ def toolbar(left: str = "", right: str = "") -> str:
 
 
 _field_seq = [0]
+
+
+def field(label: str, control: str, *, hint: str = "", col: str = "col-12",
+          required: bool = False, feedback: str = "", fid: str = "") -> str:
+    star = ' <span class="text-danger" aria-hidden="true">*</span>' if required else ""
+
+    m = re.search(r'<(input|select|textarea)\b', control)
+    if m:
+        if 'id="' in control[m.start():m.start() + 400]:
+            found = re.search(r'<(?:input|select|textarea)\b[^>]*\bid="([^"]+)"', control)
+            fid = fid or (found.group(1) if found else "")
+        if not fid:
+            _field_seq[0] += 1
+            fid = f"fld-{_field_seq[0]}"
+            control = control[:m.end()] + f' id="{fid}"' + control[m.end():]
+
+    lbl = (f'<label class="form-label" for="{fid}">{label}{star}</label>' if fid
+           else f'<label class="form-label">{label}{star}</label>')
+
+    return f'''<div class="{col}">
+  {lbl}
+  {control}
+  {f'<p class="form-hint">{hint}</p>' if hint else ''}
+  {f'<div class="invalid-feedback">{feedback}</div>' if feedback else ''}
+</div>'''
