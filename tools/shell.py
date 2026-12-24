@@ -72,3 +72,43 @@ if (!document.getElementById('bs-css')) {{
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 '''
+
+
+def _nav_item(item, active_key, r, group_idx, item_idx):
+    icon = item.get('icon', 'bi-dot')
+    if 'children' in item:
+        kids = item['children']
+        is_open = active_key.startswith(item['key'] + '.')
+        sub_id = f'sub-{group_idx}-{item_idx}'
+        badge = f'<span class="nav-badge{" is-accent" if item.get("accent") else ""}">{item["badge"]}</span>' if item.get(
+            'badge') else ''
+        kids_html = ''.join(
+            f'<li><a class="nav-sub-link{" active" if k["key"] == active_key else ""}" '
+            f'href="{r}{k["url"]}">{k["label"]}</a></li>'
+            for k in kids
+        )
+        return (
+            f'<li>'
+            f'<a class="nav-item-link{"" if is_open else " collapsed"}" data-bs-toggle="collapse" '
+            f'href="#{sub_id}" role="button" aria-expanded="{"true" if is_open else "false"}" '
+            f'aria-controls="{sub_id}">'
+            f'<i class="bi {icon}" aria-hidden="true"></i>'
+            f'<span class="nav-label">{item["label"]}</span>'
+            f'{badge}'
+            f'<i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i>'
+            f'</a>'
+            f'<ul class="nav-sub collapse{" show" if is_open else ""}" id="{sub_id}">{kids_html}</ul>'
+            f'</li>'
+        )
+
+    active = ' active' if item['key'] == active_key else ''
+    aria = ' aria-current="page"' if active else ''
+    badge = ''
+    if item.get('badge'):
+        cls = ' is-accent' if item.get('accent') else ''
+        badge = f'<span class="nav-badge{cls}">{item["badge"]}</span>'
+    return (
+        f'<li><a class="nav-item-link{active}" href="{r}{item["url"]}"{aria}>'
+        f'<i class="bi {icon}" aria-hidden="true"></i>'
+        f'<span class="nav-label">{item["label"]}</span>{badge}</a></li>'
+    )
