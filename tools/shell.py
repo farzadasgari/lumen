@@ -490,3 +490,19 @@ def scripts(depth, extra=''):
 </body>
 </html>
 '''
+
+
+def app_page(page, body, depth, extra_scripts=''):
+    return (
+            head(page, depth)
+            + '<div class="page-loader" id="page-loader" aria-hidden="true"><span class="spinner spinner-lg"></span></div>'
+            + '<div class="app">'
+            + sidebar(page['key'], depth)
+            + navbar(page, depth)
+            + '<div class="app-main"><main class="app-content" id="main-content">'
+            + body
+            + '</main></div></div>'
+            + customizer()
+            + palette()
+            + scripts(depth, extra_scripts)
+    )
