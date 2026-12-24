@@ -171,3 +171,13 @@ def row(items, sizes=None) -> str:
         cls = sizes[i] if sizes and i < len(sizes) else "col-12"
         out.append(f'<div class="{cls}">{item}</div>')
     return f'<div class="row g-3 g-xl-4">{"".join(out)}</div>'
+
+
+def table(headers, rows, *, cls: str = "table-hover", wrap: bool = True,
+          caption: str = "") -> str:
+    ths = "".join(f'<th scope="col"{h[1] if len(h) > 1 else ""}>{h[0]}</th>' if isinstance(h, tuple)
+                  else f'<th scope="col">{h}</th>' for h in headers)
+    trs = "".join(f'<tr>{"".join(f"<td>{c}</td>" for c in r)}</tr>' for r in rows)
+    cap = f'<caption class="sr-only">{caption}</caption>' if caption else ""
+    t = f'<table class="table {cls}">{cap}<thead><tr>{ths}</tr></thead><tbody>{trs}</tbody></table>'
+    return f'<div class="table-wrap">{t}</div>' if wrap else t
