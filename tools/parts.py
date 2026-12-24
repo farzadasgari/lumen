@@ -59,3 +59,16 @@ def chart(canvas_id: str, *, title: str = "", sub: str = "", height: str = "",
     h = f" {height}" if height else ""
     body = f'<div class="chart-box{h}"><canvas id="{canvas_id}"></canvas></div>{legend}'
     return card(body, title=title, sub=sub, actions=actions)
+
+
+def ranked(rows) -> str:
+    out = []
+    top = max((r[1] for r in rows), default=1) or 1
+    for name, value, label in rows:
+        pct = round(value / top * 100)
+        out.append(f'''<li class="rank-row">
+  <span class="rank-name u-truncate">{name}</span>
+  <span class="rank-track"><span class="rank-fill" style="width:{pct}%"></span></span>
+  <span class="rank-val u-num">{label}</span>
+</li>''')
+    return f'<ul class="rank-list">{"".join(out)}</ul>'
