@@ -159,3 +159,7 @@ def demo(label: str, preview: str, code: str = "", note: str = "") -> str:
   <div class="demo-preview">{preview}</div>
   {code_block}
 </div>'''
+
+
+def grid(items, cols: int = 4, gap: str = "") -> str:
+    return f'<div class="grid-cards grid-{cols} {gap}">{"".join(items)}</div>'
