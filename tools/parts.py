@@ -163,3 +163,11 @@ def demo(label: str, preview: str, code: str = "", note: str = "") -> str:
 
 def grid(items, cols: int = 4, gap: str = "") -> str:
     return f'<div class="grid-cards grid-{cols} {gap}">{"".join(items)}</div>'
+
+
+def row(items, sizes=None) -> str:
+    out = []
+    for i, item in enumerate(items):
+        cls = sizes[i] if sizes and i < len(sizes) else "col-12"
+        out.append(f'<div class="{cls}">{item}</div>')
+    return f'<div class="row g-3 g-xl-4">{"".join(out)}</div>'
