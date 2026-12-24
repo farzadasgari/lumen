@@ -182,3 +182,17 @@ def sidebar(active_key, depth):
   </div>
 </aside>
 '''
+
+
+def _crumbs(crumbs, r):
+    out = []
+    for i, c in enumerate(crumbs):
+        last = i == len(crumbs) - 1
+        mid = ' crumb-mid' if 0 < i < len(crumbs) - 1 else ''
+        if last:
+            out.append(f'<span class="current">{c["label"]}</span>')
+        else:
+            url = r + c['url'] if c.get('url') else '#'
+            out.append(f'<a href="{url}" class="crumb{mid}">{c["label"]}</a>')
+            out.append(f'<i class="bi bi-chevron-right sep{mid}" aria-hidden="true"></i>')
+    return ''.join(out)
