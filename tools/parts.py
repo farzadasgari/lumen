@@ -100,3 +100,8 @@ def media_rows(items) -> str:
   <div class="media-row-end">{end}</div>
 </li>''')
     return f'<ul class="stack-list">{"".join(out)}</ul>'
+
+
+def avatar(initials: str, *, cls: str = "", status: str = "") -> str:
+    dot = f'<span class="avatar-status is-{status}"></span>' if status else ""
+    return f'<span class="avatar {cls}">{initials}{dot}</span>'
