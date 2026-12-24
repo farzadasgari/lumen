@@ -105,3 +105,14 @@ def media_rows(items) -> str:
 def avatar(initials: str, *, cls: str = "", status: str = "") -> str:
     dot = f'<span class="avatar-status is-{status}"></span>' if status else ""
     return f'<span class="avatar {cls}">{initials}{dot}</span>'
+
+
+def badge(text: str, tone: str = "", *, soft: bool = True, dot: bool = False) -> str:
+    cls = "badge"
+    if tone:
+        cls += f" badge-{tone}"
+    if soft:
+        cls += " badge-soft"
+    if dot:
+        cls += " badge-dot"
+    return f'<span class="{cls}">{text}</span>'
