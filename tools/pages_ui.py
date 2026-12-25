@@ -37,3 +37,56 @@ def buttons(head):
 {demo("States", states, '<button type="button" class="btn btn-primary is-loading">Save changes</button>',
       note="Press Save to see the loading state — the label stays in place so the button never resizes")}
 """, title="Button system")}'''
+
+
+def cards_page(head):
+    basic = card("<p class='mb-0'>A plain surface with a border and nothing else. The default container.</p>")
+    with_head = card("<p class='mb-0'>Content sits below a titled header.</p>", title="With a header",
+                     actions=icon_btn("bi-three-dots", "More"))
+    with_foot = card("<p class='mb-0'>A footer holds the actions for this card.</p>", title="With a footer",
+                     footer=f"{btn('Cancel', variant='outline-secondary', size='sm')} {btn('Save', size='sm')}")
+    stat = f'''<article class="metric card">
+  <div class="metric-head"><span class="metric-label">Revenue</span>
+    <span class="metric-icon"><i class="bi bi-currency-dollar" aria-hidden="true"></i></span></div>
+  <div class="metric-body"><span class="metric-value">$284.1k</span>
+    <span class="delta up"><i class="bi bi-arrow-up-right" aria-hidden="true"></i>12.4%</span></div>
+  <div class="metric-foot"><span class="metric-note">vs previous 30 days</span></div>
+</article>'''
+    profile = card(f'''<div class="text-center">
+  {avatar("FA", cls="avatar-2xl avatar-primary mb-3")}
+  <h3 class="h6 mb-1">Farah Adler</h3>
+  <p class="u-muted mb-3">Platform lead</p>
+  <div class="d-flex justify-content-center gap-2">{btn("Message", variant="outline-secondary", size="sm")}{btn("Follow", size="sm")}</div>
+</div>''')
+    accent = card("<p class='mb-0'>An accent card marks the one thing on the page that matters most. "
+                  "Used more than once, it stops meaning anything.</p>", title="Accent", cls="card-accent")
+    hoverable = card("<p class='mb-0'>Lifts on hover and on keyboard focus.</p>", title="Hoverable", cls="card-hover")
+    pricing = f'''<section class="card card-hover">
+  <div class="card-body text-center">
+    <p class="metric-label mb-2">Team</p>
+    <p class="metric-value mb-1">$29<small class="u-muted" style="font-size:var(--fs-md)">/user/mo</small></p>
+    <p class="u-muted mb-3">Billed annually</p>
+    <ul class="stack-list text-start mb-3" style="font-size:var(--fs-sm)">
+      <li class="media-row"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Unlimited projects</li>
+      <li class="media-row"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Role-based access</li>
+      <li class="media-row"><i class="bi bi-check2 text-success" aria-hidden="true"></i> Priority support</li>
+    </ul>
+    {btn("Choose Team", cls="w-100")}
+  </div>
+</section>'''
+    collapsible = f'''<section class="card">
+  <div class="card-header">
+    <h2 class="h6 mb-0">Collapsible</h2>
+    <button class="btn btn-ghost btn-icon" data-bs-toggle="collapse" data-bs-target="#coll-demo"
+            aria-expanded="true" aria-controls="coll-demo" aria-label="Toggle section">
+      <i class="bi bi-chevron-up" aria-hidden="true"></i></button>
+  </div>
+  <div class="collapse show" id="coll-demo"><div class="card-body">
+    <p class="mb-0">The body collapses; the header stays put so the control never moves.</p>
+  </div></div>
+</section>'''
+
+    return f'''{head("Cards", "Containers, from a plain surface to a full statistic widget.")}
+{row([basic, with_head, with_foot], ["col-12 col-md-6 col-xl-4"] * 3)}
+<div class="mt-3">{row([stat, profile, accent], ["col-12 col-md-6 col-xl-4"] * 3)}</div>
+<div class="mt-3">{row([hoverable, pricing, collapsible], ["col-12 col-md-6 col-xl-4"] * 3)}</div>'''
