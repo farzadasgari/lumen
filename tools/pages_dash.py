@@ -281,3 +281,80 @@ def finance(head):
 <div class="mt-3 mt-xl-4">
 {row([txns, invoices], ["col-12 col-xl-7", "col-12 col-xl-5"])}
 </div>'''
+
+
+def project(head):
+    metrics = grid([
+        metric("Active projects", "0", note="4 at risk", icon="bi-diagram-3", count_to="18"),
+        metric("Open tasks", "0", delta="12%", dir_="down", note="Burned down this sprint",
+               icon="bi-check2-square", count_to="342"),
+        metric("Team load", "0", note="Average across 24 people", icon="bi-people", count_to="78", suffix="%"),
+        metric("Due this week", "0", delta="3 overdue", dir_="down", note="Needs attention",
+               icon="bi-calendar-event", count_to="27"),
+    ], 4)
+
+    burndown = chart("chart-burndown", title="Sprint burndown",
+                     sub="Remaining points against the ideal line", height="chart-h-lg")
+
+    projects = card(f'''<ul class="stack-list">
+  <li class="media-row"><span class="avatar avatar-square avatar-primary">AT</span>
+    <div class="media-row-main"><div class="media-row-title">Atlas — billing rewrite</div>
+      <div class="media-row-sub">Due 24 Sep · 12 open tasks</div>
+      {progress(72)}</div>
+    <div class="media-row-end">{status("On track", "success")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square">MR</span>
+    <div class="media-row-main"><div class="media-row-title">Meridian — mobile app</div>
+      <div class="media-row-sub">Due 08 Oct · 31 open tasks</div>
+      {progress(44)}</div>
+    <div class="media-row-end">{status("At risk", "warning")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square">NB</span>
+    <div class="media-row-main"><div class="media-row-title">Nimbus — data pipeline</div>
+      <div class="media-row-sub">Due 15 Sep · 6 open tasks</div>
+      {progress(91)}</div>
+    <div class="media-row-end">{status("On track", "success")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square">VX</span>
+    <div class="media-row-main"><div class="media-row-title">Vertex — compliance audit</div>
+      <div class="media-row-sub">Overdue by 4 days · 9 open tasks</div>
+      {progress(38, tone="danger")}</div>
+    <div class="media-row-end">{status("Blocked", "danger")}</div></li>
+</ul>''', title="Projects", sub="Sorted by due date",
+                    actions=btn("All projects", variant="link", size="xs", href="#"))
+
+    kanban_summary = card(f'''<div class="grid-cards grid-4">
+  <div class="bordered p-3 text-center"><div class="metric-value" style="font-size:var(--fs-2xl)">64</div>
+    <div class="u-muted" style="font-size:var(--fs-sm)">Backlog</div></div>
+  <div class="bordered p-3 text-center"><div class="metric-value" style="font-size:var(--fs-2xl)">28</div>
+    <div class="u-muted" style="font-size:var(--fs-sm)">In progress</div></div>
+  <div class="bordered p-3 text-center"><div class="metric-value" style="font-size:var(--fs-2xl)">15</div>
+    <div class="u-muted" style="font-size:var(--fs-sm)">In review</div></div>
+  <div class="bordered p-3 text-center"><div class="metric-value" style="font-size:var(--fs-2xl)">112</div>
+    <div class="u-muted" style="font-size:var(--fs-sm)">Done</div></div>
+</div>''', title="Board summary", sub="Current sprint",
+                          actions=btn("Open board", variant="link", size="xs", href="../applications/kanban.html"))
+
+    team = card(media_rows([
+        (avatar("DR", cls="avatar-primary", status="online"), "Dana Reyes", "6 tasks · 2 due today", progress(88)),
+        (avatar("MB", status="online"), "Marcus Bell", "4 tasks · 1 due today", progress(62)),
+        (avatar("IC", status="away"), "Ines Costa", "9 tasks · 3 overdue", progress(96, tone="danger")),
+        (avatar("TV", status="offline"), "Tomás Vidal", "2 tasks", progress(31)),
+    ]), title="Team load", sub="Assigned work this sprint")
+
+    activity = card(timeline([
+        ("bi-check2", "success", "Ines closed “Reconcile invoice totals”", "Atlas — billing rewrite", "20 minutes ago"),
+        ("bi-arrow-repeat", "info", "Marcus moved 3 tasks to In review", "Meridian — mobile app", "1 hour ago"),
+        ("bi-flag", "warning", "Vertex — compliance audit marked blocked", "Waiting on the external auditor",
+         "yesterday"),
+    ]), title="Activity")
+
+    return f'''{head("Projects", "Delivery status across every active project.",
+                     actions=f"{btn('Board', variant='outline-secondary', icon='bi-kanban', href='../applications/kanban.html')} {btn('New project', icon='bi-plus-lg')}")}
+{metrics}
+<div class="mt-3 mt-xl-4">
+{row([burndown, kanban_summary], ["col-12 col-xl-8", "col-12 col-xl-4"])}
+</div>
+<div class="mt-3 mt-xl-4">
+{row([projects, team], ["col-12 col-xl-7", "col-12 col-xl-5"])}
+</div>
+<div class="mt-3 mt-xl-4">
+{row([activity], ["col-12 col-xl-7"])}
+</div>'''
