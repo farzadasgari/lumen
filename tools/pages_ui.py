@@ -371,3 +371,35 @@ def data_display(head):
              title="Lists"),
     ], ["col-12 col-xl-6", "col-12 col-xl-6"])}
 <div class="mt-3">{row([card(tl, title="Activity timeline")], ["col-12 col-xl-8"])}</div>'''
+
+
+def empty_states(head):
+    items = [
+        ("bi-bell-slash", "No notifications", "You are all caught up. New activity will appear here.",
+         btn("Notification settings", variant="outline-secondary", size="sm")),
+        ("bi-inbox", "Inbox zero", "Nothing left to read. Anything new will land at the top.",
+         btn("Compose", size="sm", icon="bi-pencil-square")),
+        ("bi-search", "No results", "Nothing matches “atlas keyboard pro”. Try fewer words.",
+         btn("Clear search", variant="outline-secondary", size="sm")),
+        ("bi-bag", "No orders yet", "Once a customer checks out, their order shows up here.",
+         btn("Add a product", size="sm", icon="bi-plus-lg")),
+        ("bi-folder2-open", "This folder is empty", "Drop files here, or upload them from your computer.",
+         btn("Upload files", size="sm", icon="bi-upload")),
+        ("bi-check2-circle", "No tasks assigned", "When someone assigns you work it will appear in this list.",
+         btn("Browse the board", variant="outline-secondary", size="sm")),
+    ]
+    cards_ = [card(empty(i, t, d, a)) for i, t, d, a in items]
+
+    errors = f'''<div class="row g-3">
+  <div class="col-12 col-md-6">{card(empty("bi-wifi-off", "Cannot reach the server",
+                                           "The request timed out after 30 seconds. Your work is saved locally.",
+                                           btn("Try again", size="sm", icon="bi-arrow-clockwise")))}</div>
+  <div class="col-12 col-md-6">{card(empty("bi-shield-lock", "You do not have access",
+                                           "Ask a workspace owner to grant you the Billing role.",
+                                           btn("Request access", size="sm")))}</div>
+</div>'''
+
+    return f'''{head("Empty & error states", "An empty screen is an invitation to act, not an apology.")}
+{section("Empty states")}
+{row(cards_, ["col-12 col-md-6 col-xl-4"] * 6)}
+<div class="mt-4">{section("Error states")}{errors}</div>'''
