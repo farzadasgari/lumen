@@ -322,3 +322,59 @@ def calendar(head):
     </div>
   </div>
 </div>'''
+
+
+def kanban(head):
+    def kcard(title, tags, who, meta, prio=""):
+        tag_html = "".join(f'<span class="chip">{t}</span>' for t in tags)
+        return f'''<article class="kanban-card" draggable="true" tabindex="0">
+  <div class="kanban-card-title">{title}</div>
+  <div class="kanban-tags">{tag_html}</div>
+  <div class="kanban-card-foot">
+    {avatar(who, cls="avatar-xs")}
+    <span class="u-subtle" style="font-size:var(--fs-xs)">{meta}</span>
+    {f'<span class="ms-auto">{prio}</span>' if prio else ''}
+  </div>
+</article>'''
+
+    cols = [
+        ("Backlog", [
+            kcard("Rewrite the invoice totals calculation", ["billing"], "IC", "ATL-118"),
+            kcard("Audit colour contrast in neon light mode", ["a11y", "design"], "AB", "DS-42"),
+            kcard("Replace the legacy CSV export", ["infra"], "TV", "ATL-101"),
+        ]),
+        ("In progress", [
+            kcard("Ship the 4.2 canary to 100%", ["release"], "DR", "ATL-120", badge("High", "danger")),
+            kcard("Mobile table strategy for orders", ["mobile"], "AB", "DS-38"),
+        ]),
+        ("In review", [
+            kcard("Search latency postmortem", ["ops"], "TV", "OPS-19"),
+            kcard("Helix pricing proposal", ["sales"], "MB", "CRM-77", badge("Medium", "warning")),
+        ]),
+        ("Done", [
+            kcard("Reconcile invoice totals", ["billing"], "IC", "ATL-114"),
+            kcard("Nightly backup verification", ["infra"], "SY", "OPS-12"),
+        ]),
+    ]
+
+    col_html = ""
+    for name, cards in cols:
+        col_html += f'''<section class="kanban-col" aria-label="{name}">
+  <div class="kanban-col-head">
+    <span class="kanban-col-title">{name}</span>
+    <span class="kanban-col-count">{len(cards)}</span>
+    {icon_btn("bi-plus-lg", "Add a card to " + name)}
+  </div>
+  <div class="kanban-cards">{"".join(cards)}
+    <div class="empty" data-kanban-empty hidden>
+      <p class="u-muted mb-0">Nothing here yet. Drag a card across.</p>
+    </div>
+  </div>
+</section>'''
+
+    return f'''{head("Tasks", "Drag cards between columns, or move them with the keyboard.",
+                     actions=f'{btn("Filter", variant="outline-secondary", icon="bi-funnel")} {btn("New task", icon="bi-plus-lg")}')}
+<p class="u-muted d-none d-lg-block" style="font-size:var(--fs-sm)">
+  Cards are focusable: press <kbd class="kbd">←</kbd> or <kbd class="kbd">→</kbd> on a focused card to move it
+  between columns without a mouse.</p>
+<div class="kanban" data-kanban>{col_html}</div>'''
