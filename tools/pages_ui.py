@@ -403,3 +403,187 @@ def empty_states(head):
 {section("Empty states")}
 {row(cards_, ["col-12 col-md-6 col-xl-4"] * 6)}
 <div class="mt-4">{section("Error states")}{errors}</div>'''
+
+
+def form_elements(head):
+    text_inputs = "".join([
+        field("Text", '<input class="form-control" type="text" placeholder="Northwind Labs">', col="col-12 col-md-6"),
+        field("Email", '<input class="form-control" type="email" placeholder="name@company.com">',
+              col="col-12 col-md-6"),
+        field("Password", '''<div class="input-group">
+            <input class="form-control" type="password" id="pw-demo" value="correct-horse-battery">
+            <button class="btn btn-outline-secondary" type="button" data-toggle-password="#pw-demo"
+                    aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div>''',
+              col="col-12 col-md-6"),
+        field("Number", '<input class="form-control" type="number" value="24" min="0" max="100">',
+              col="col-12 col-md-6"),
+        field("Phone", '<input class="form-control" type="tel" placeholder="+353 1 234 5678">', col="col-12 col-md-6"),
+        field("URL", '<input class="form-control" type="url" placeholder="https://example.com">',
+              col="col-12 col-md-6"),
+        field("Search", '''<div class="field-affix"><i class="bi bi-search" aria-hidden="true"></i>
+            <input class="form-control" type="search" placeholder="Search orders…"></div>''', col="col-12 col-md-6"),
+        field("Amount", '''<div class="input-group"><span class="input-group-text">$</span>
+            <input class="form-control" type="number" value="284.00" step="0.01">
+            <span class="input-group-text">USD</span></div>''', col="col-12 col-md-6"),
+        field("Date", '<input class="form-control" type="date">', col="col-12 col-md-4"),
+        field("Time", '<input class="form-control" type="time">', col="col-12 col-md-4"),
+        field("Colour", '<input class="form-control color-field" type="color" value="#7C3AED">', col="col-12 col-md-4"),
+        field("Textarea", '<textarea class="form-control" rows="3" placeholder="Add a note…"></textarea>'),
+    ])
+
+    selects = "".join([
+        field("Select",
+              '<select class="form-select"><option>Owner</option><option>Admin</option><option>Member</option></select>',
+              col="col-12 col-md-6"),
+        field("Multi-select", '''<select class="form-select" multiple size="4">
+            <option selected>Billing</option><option selected>Engineering</option>
+            <option>Design</option><option>Sales</option></select>''',
+              hint="Hold Ctrl or Cmd to choose more than one.", col="col-12 col-md-6"),
+        field("File", '<input class="form-control" type="file">', col="col-12 col-md-6"),
+        field("Range", '''<input class="form-range" type="range" min="0" max="100" value="64"
+            aria-describedby="range-out"><output id="range-out" class="u-num">64</output>''', col="col-12 col-md-6"),
+        field("Tags", '''<div class="tag-field">
+            <span class="tag-pill">billing<button type="button" aria-label="Remove billing"><i class="bi bi-x"></i></button></span>
+            <span class="tag-pill">infra<button type="button" aria-label="Remove infra"><i class="bi bi-x"></i></button></span>
+            <input type="text" placeholder="Add a tag…" aria-label="Add a tag"></div>''',
+              hint="Press Enter or comma to add. Backspace removes the last one."),
+        field("One-time code", '''<div class="otp-group">''' + "".join(
+            '<input class="otp-input" type="text">' for _ in range(6)) + '</div>',
+              hint="Paste the whole code into any box and it fills the row."),
+    ])
+
+    toggles = '''<div class="row g-3">
+  <div class="col-12 col-md-4">
+    <p class="form-label">Checkbox</p>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="cb1" checked>
+      <label class="form-check-label" for="cb1">Email me about releases</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="cb2">
+      <label class="form-check-label" for="cb2">Email me about billing</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="cb3" disabled>
+      <label class="form-check-label" for="cb3">Disabled</label></div>
+  </div>
+  <div class="col-12 col-md-4">
+    <p class="form-label">Radio</p>
+    <div class="form-check"><input class="form-check-input" type="radio" name="r" id="r1" checked>
+      <label class="form-check-label" for="r1">Monthly</label></div>
+    <div class="form-check"><input class="form-check-input" type="radio" name="r" id="r2">
+      <label class="form-check-label" for="r2">Annually</label></div>
+  </div>
+  <div class="col-12 col-md-4">
+    <p class="form-label">Switch</p>
+    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="s1" checked role="switch">
+      <label class="form-check-label" for="s1">Two-factor required</label></div>
+    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="s2" role="switch">
+      <label class="form-check-label" for="s2">Public workspace</label></div>
+  </div>
+</div>'''
+
+    option_cards = '''<div class="row g-3">
+  <div class="col-12 col-md-4"><label class="option-card">
+    <input class="form-check-input" type="radio" name="plan" checked>
+    <span class="option-card-text"><span class="option-card-title">Starter</span>
+      <span class="u-muted">$9 per user, monthly</span></span></label></div>
+  <div class="col-12 col-md-4"><label class="option-card">
+    <input class="form-check-input" type="radio" name="plan">
+    <span class="option-card-text"><span class="option-card-title">Team</span>
+      <span class="u-muted">$29 per user, monthly</span></span></label></div>
+  <div class="col-12 col-md-4"><label class="option-card">
+    <input class="form-check-input" type="radio" name="plan">
+    <span class="option-card-text"><span class="option-card-title">Enterprise</span>
+      <span class="u-muted">Custom pricing</span></span></label></div>
+</div>'''
+
+    dropzone = '''<label class="dropzone" for="fe-file">
+  <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+  <span class="fw-semibold">Drop files here</span>
+  <span class="u-muted" style="font-size:var(--fs-sm)">PNG, JPG or PDF up to 10 MB</span>
+  <input class="sr-only" type="file" id="fe-file" multiple></label>
+<ul class="stack-list mt-3" data-file-list></ul>'''
+
+    sizes = '''<div class="d-grid gap-2">
+  <input class="form-control form-control-sm" type="text" placeholder="Small" aria-label="Small input">
+  <input class="form-control" type="text" placeholder="Default" aria-label="Default input">
+  <input class="form-control form-control-lg" type="text" placeholder="Large" aria-label="Large input">
+</div>'''
+
+    return f'''{head("Form controls", "Every input in the system, at every size.")}
+{card(f'<div class="row g-3">{text_inputs}</div>', title="Text inputs")}
+<div class="mt-3">{card(f'<div class="row g-3">{selects}</div>', title="Choice & specialised inputs")}</div>
+<div class="mt-3">{card(toggles, title="Checkboxes, radios and switches")}</div>
+<div class="mt-3">{card(option_cards, title="Selectable cards", sub="A radio group that is easier to hit on a touch screen")}</div>
+<div class="mt-3">{row([card(dropzone, title="File dropzone"), card(sizes, title="Control sizes")],
+                       ["col-12 col-xl-7", "col-12 col-xl-5"])}</div>'''
+
+
+def form_layouts(head):
+    vertical = '''<form class="row g-3">
+  <div class="col-12"><label class="form-label" for="v1">Full name</label>
+    <input class="form-control" id="v1" type="text"></div>
+  <div class="col-12"><label class="form-label" for="v2">Email</label>
+    <input class="form-control" id="v2" type="email"></div>
+  <div class="col-12"><button class="btn btn-primary" type="button">Save</button></div>
+</form>'''
+    horizontal = '''<form>
+  <div class="row g-3 align-items-center mb-3">
+    <label class="col-sm-3 col-form-label" for="h1">Workspace</label>
+    <div class="col-sm-9"><input class="form-control" id="h1" type="text" value="Northwind Labs"></div></div>
+  <div class="row g-3 align-items-center mb-3">
+    <label class="col-sm-3 col-form-label" for="h2">Region</label>
+    <div class="col-sm-9"><select class="form-select" id="h2"><option>eu-west-1</option><option>us-east-1</option></select></div></div>
+  <div class="row g-3"><div class="col-sm-9 offset-sm-3">
+    <button class="btn btn-primary" type="button">Save</button></div></div>
+</form>'''
+    inline = '''<form class="d-flex flex-wrap gap-2 align-items-end">
+  <div><label class="form-label" for="i1">Search</label>
+    <input class="form-control" id="i1" type="search" placeholder="Order number"></div>
+  <div><label class="form-label" for="i2">Status</label>
+    <select class="form-select" id="i2"><option>Any</option><option>Paid</option><option>Refunded</option></select></div>
+  <button class="btn btn-primary" type="button">Filter</button>
+</form>'''
+    two_col = '''<form class="row g-3">
+  <div class="col-12 col-md-6"><label class="form-label" for="t1">First name</label>
+    <input class="form-control" id="t1" type="text"></div>
+  <div class="col-12 col-md-6"><label class="form-label" for="t2">Last name</label>
+    <input class="form-control" id="t2" type="text"></div>
+  <div class="col-12 col-md-4"><label class="form-label" for="t3">City</label>
+    <input class="form-control" id="t3" type="text"></div>
+  <div class="col-12 col-md-4"><label class="form-label" for="t4">Region</label>
+    <input class="form-control" id="t4" type="text"></div>
+  <div class="col-12 col-md-4"><label class="form-label" for="t5">Postcode</label>
+    <input class="form-control" id="t5" type="text"></div>
+</form>
+<p class="form-hint mt-2">Below 768px every column here becomes full width — two-column forms are
+   unusable on a phone.</p>'''
+    floating = '''<div class="row g-3">
+  <div class="col-12 col-md-6"><div class="form-floating">
+    <input class="form-control" id="f1" type="email" placeholder="name@company.com">
+    <label for="f1">Email address</label></div></div>
+  <div class="col-12 col-md-6"><div class="form-floating">
+    <input class="form-control" id="f2" type="password" placeholder="Password">
+    <label for="f2">Password</label></div></div>
+</div>'''
+    wizard = '''<ol class="steps mb-4">
+  <li class="step is-done"><span class="step-label">Account</span></li>
+  <li class="step is-active"><span class="step-label">Workspace</span></li>
+  <li class="step"><span class="step-label">Invite team</span></li>
+  <li class="step"><span class="step-label">Finish</span></li>
+</ol>
+<div class="row g-3">
+  <div class="col-12 col-md-6"><label class="form-label" for="w1">Workspace name</label>
+    <input class="form-control" id="w1" type="text" value="Northwind Labs"></div>
+  <div class="col-12 col-md-6"><label class="form-label" for="w2">URL</label>
+    <div class="input-group"><span class="input-group-text">nexus.dev/</span>
+      <input class="form-control" id="w2" type="text" value="northwind"></div></div>
+</div>
+<div class="d-flex gap-2 mt-4">
+  <button class="btn btn-outline-secondary" type="button"><i class="bi bi-arrow-left"></i>Back</button>
+  <button class="btn btn-primary ms-auto" type="button">Continue<i class="bi bi-arrow-right"></i></button>
+</div>'''
+
+    return f'''{head("Form layouts", "The same controls, arranged for different jobs.")}
+{row([card(vertical, title="Vertical"), card(horizontal, title="Horizontal")],
+     ["col-12 col-xl-6", "col-12 col-xl-6"])}
+<div class="mt-3">{row([card(inline, title="Inline filters"), card(floating, title="Floating labels")],
+                       ["col-12 col-xl-6", "col-12 col-xl-6"])}</div>
+<div class="mt-3">{row([card(two_col, title="Two column"), card(wizard, title="Multi-step wizard")],
+                       ["col-12 col-xl-6", "col-12 col-xl-6"])}</div>'''
