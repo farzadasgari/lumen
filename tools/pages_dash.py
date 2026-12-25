@@ -92,3 +92,70 @@ def analytics(head):
 <div class="mt-3 mt-xl-4">
 {row([funnel], ["col-12 col-xl-6"])}
 </div>'''
+
+
+def ecommerce(head):
+    metrics = grid([
+        metric("Sales", "$0", delta="9.8%", dir_="up", note="30 days", icon="bi-graph-up-arrow",
+               spark="30,34,33,38,40,44,42,48,51,55,58,62", count_to="142880", prefix="$", compact=True),
+        metric("Orders", "0", delta="6.2%", dir_="up", note="30 days", icon="bi-bag-check",
+               spark="20,24,22,26,28,27,31,33,35,34,38,41", count_to="3184"),
+        metric("Customers", "0", delta="4.4%", dir_="up", note="New this month", icon="bi-person-badge",
+               spark="12,14,15,14,17,19,18,22,24,23,26,29", count_to="1642"),
+        metric("Refund rate", "0", delta="0.3pt", dir_="down", note="Lower is better", icon="bi-arrow-counterclockwise",
+               spark="18,17,17,15,16,14,13,14,12,11,11,10", count_to="1.9", suffix="%"),
+    ], 4)
+
+    sales_chart = chart("chart-sales", title="Sales by channel",
+                        sub="Stacked daily revenue", height="chart-h-lg",
+                        actions=_range_picker())
+
+    top_products = card(ranked([
+        ("Atlas Mechanical Keyboard", 842, "$68.2k"),
+        ("Meridian Desk Lamp", 610, "$41.9k"),
+        ("Cadence Studio Monitor", 480, "$38.4k"),
+        ("Nimbus USB-C Dock", 395, "$22.1k"),
+        ("Vertex Laptop Stand", 260, "$11.8k"),
+    ]), title="Top products", sub="By revenue this month")
+
+    orders = card(f'''<div class="table-wrap">
+<table class="table table-hover table-scroll">
+  <caption class="sr-only">Most recent orders</caption>
+  <thead><tr>
+    <th scope="col">Order</th><th scope="col">Customer</th>
+    <th scope="col" class="p-3">Items</th><th scope="col">Total</th><th scope="col">Status</th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="u-mono">#48210</td><td>Priya Raman</td><td class="p-3">3</td>
+        <td class="u-num">$284.00</td><td>{status("Paid", "success")}</td></tr>
+    <tr><td class="u-mono">#48209</td><td>Marcus Bell</td><td class="p-3">1</td>
+        <td class="u-num">$79.00</td><td>{status("Shipped", "info")}</td></tr>
+    <tr><td class="u-mono">#48208</td><td>Ines Costa</td><td class="p-3">5</td>
+        <td class="u-num">$612.50</td><td>{status("Pending", "warning")}</td></tr>
+    <tr><td class="u-mono">#48207</td><td>Tomás Vidal</td><td class="p-3">2</td>
+        <td class="u-num">$158.00</td><td>{status("Refunded", "danger")}</td></tr>
+    <tr><td class="u-mono">#48206</td><td>Aoife Byrne</td><td class="p-3">4</td>
+        <td class="u-num">$430.00</td><td>{status("Paid", "success")}</td></tr>
+  </tbody>
+</table></div>''', title="Recent orders", flush=False,
+                  actions=btn("All orders", variant="link", size="xs", href="../e-commerce/orders.html"))
+
+    inventory = card(media_rows([
+        ('<span class="avatar avatar-square"><i class="bi bi-box" aria-hidden="true"></i></span>',
+         "Atlas Mechanical Keyboard", "SKU ATL-884", f'{badge("4 left", "danger")}'),
+        ('<span class="avatar avatar-square"><i class="bi bi-box" aria-hidden="true"></i></span>',
+         "Nimbus USB-C Dock", "SKU NIM-201", f'{badge("11 left", "warning")}'),
+        ('<span class="avatar avatar-square"><i class="bi bi-box" aria-hidden="true"></i></span>',
+         "Vertex Laptop Stand", "SKU VTX-045", f'{badge("18 left", "warning")}'),
+    ]), title="Low stock", sub="Reorder soon",
+        actions=btn("Inventory", variant="link", size="xs", href="../e-commerce/products.html"))
+
+    return f'''{head("E-commerce", "Storefront performance, orders and stock.",
+                     actions=f"{btn('Export', variant='outline-secondary', icon='bi-download')} {btn('Add product', icon='bi-plus-lg', href='../e-commerce/products.html')}")}
+{metrics}
+<div class="mt-3 mt-xl-4">
+{row([sales_chart, top_products], ["col-12 col-xl-8", "col-12 col-xl-4"])}
+</div>
+<div class="mt-3 mt-xl-4">
+{row([orders, inventory], ["col-12 col-xl-8", "col-12 col-xl-4"])}
+</div>'''
