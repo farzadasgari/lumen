@@ -358,3 +358,116 @@ def project(head):
 <div class="mt-3 mt-xl-4">
 {row([activity], ["col-12 col-xl-7"])}
 </div>'''
+
+
+def ai(head):
+    """The showcase dashboard. The hero is a live neural-network canvas rather
+    than another big number, because this page has to argue that the system can
+    carry a genuinely visual product."""
+
+    hero = f'''<section class="card card-accent overflow-hidden">
+  <div class="card-body position-relative card-fill">
+    <div class="d-flex flex-wrap align-items-start gap-3 mb-3">
+      <div>
+        <h2 class="h6 mb-1">Inference network</h2>
+        <p class="card-title-sub mb-0">Live routing across 6 serving nodes</p>
+      </div>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="status is-success">All nodes healthy</span>
+        <span class="u-mono u-subtle" style="font-size:var(--fs-xs)">p99 148ms</span>
+      </div>
+    </div>
+    <div class="chart-box chart-h-lg chart-fill">
+      <canvas id="neural-net" aria-label="Animated diagram of inference requests routing between serving nodes"
+              role="img"></canvas>
+    </div>
+  </div>
+</section>'''
+
+    metrics = grid([
+        metric("Inference requests", "0", delta="18.2%", dir_="up", note="Last 24 hours",
+               icon="bi-cpu", spark="30,36,34,42,48,45,52,58,56,64,70,74",
+               count_to="4820000", compact=True),
+        metric("Avg. latency", "0", delta="12ms", dir_="down", note="p50 across models",
+               icon="bi-speedometer2", spark="60,58,55,52,54,50,47,46,44,42,41,38",
+               count_to="86", suffix="ms"),
+        metric("GPU utilisation", "0", delta="6pt", dir_="up", note="8× A100 cluster",
+               icon="bi-gpu-card", spark="52,55,58,62,60,68,72,70,76,80,78,82",
+               count_to="74", suffix="%"),
+        metric("Error rate", "0", delta="0.04pt", dir_="down", note="5xx from serving",
+               icon="bi-exclamation-octagon", spark="18,16,17,14,13,14,11,10,9,8,8,6",
+               count_to="0.12", suffix="%"),
+    ], 4)
+
+    training = chart("chart-training", title="Training run — atlas-7b-instruct",
+                     sub="Loss and accuracy over 40 epochs", height="chart-h-lg",
+                     legend='''<div class="chart-legend">
+  <span class="chart-legend-item"><span class="chart-legend-swatch" data-legend="0"></span>Training loss</span>
+  <span class="chart-legend-item"><span class="chart-legend-swatch" data-legend="1"></span>Validation accuracy</span>
+</div>''')
+
+    models = card(f'''<ul class="stack-list">
+  <li class="media-row"><span class="avatar avatar-square avatar-primary"><i class="bi bi-box" aria-hidden="true"></i></span>
+    <div class="media-row-main"><div class="media-row-title u-mono">atlas-7b-instruct</div>
+      <div class="media-row-sub">v4.2 · 2.1M requests today</div></div>
+    <div class="media-row-end">{status("Serving", "success")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-box" aria-hidden="true"></i></span>
+    <div class="media-row-main"><div class="media-row-title u-mono">meridian-embed-v2</div>
+      <div class="media-row-sub">v2.0 · 1.6M requests today</div></div>
+    <div class="media-row-end">{status("Serving", "success")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-box" aria-hidden="true"></i></span>
+    <div class="media-row-main"><div class="media-row-title u-mono">nimbus-rerank-sm</div>
+      <div class="media-row-sub">v1.4 · canary at 5%</div></div>
+    <div class="media-row-end">{status("Canary", "warning")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-box" aria-hidden="true"></i></span>
+    <div class="media-row-main"><div class="media-row-title u-mono">vertex-vision-b</div>
+      <div class="media-row-sub">v0.9 · training</div></div>
+    <div class="media-row-end">{status("Training", "info")}</div></li>
+</ul>''', title="Models", sub="Deployed and in flight",
+                  actions=btn("Registry", variant="link", size="xs", href="#"))
+
+    gpus = card(f'''<div class="d-flex align-items-center gap-4 flex-wrap">
+  {gauge(74, "GPU utilisation", "Cluster")}
+  <div class="flex-fill" style="min-width:200px">
+    {progress(92, label="node-a1")}
+    {progress(88, label="node-a2")}
+    {progress(71, label="node-b1")}
+    {progress(64, label="node-b2")}
+    {progress(48, label="node-c1")}
+  </div>
+</div>''', title="GPU utilisation", sub="Per serving node")
+
+    datasets = card(ranked([
+        ("common-crawl-filtered", 4200, "4.2 TB"),
+        ("internal-docs-2026", 1800, "1.8 TB"),
+        ("code-permissive", 940, "940 GB"),
+        ("eval-harness-v3", 120, "120 GB"),
+    ]), title="Datasets", sub="By size")
+
+    jobs = card(f'''<div class="table-wrap">
+<table class="table table-hover">
+  <caption class="sr-only">Training jobs</caption>
+  <thead><tr><th scope="col">Job</th><th scope="col" class="p-3">Model</th>
+    <th scope="col" class="p-2">GPUs</th><th scope="col">Progress</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    <tr><td class="u-mono">job-8841</td><td class="p-3 u-mono">vertex-vision-b</td><td class="p-2 u-num">8</td>
+        <td style="min-width:140px">{progress(64)}</td><td>{status("Running", "info")}</td></tr>
+    <tr><td class="u-mono">job-8836</td><td class="p-3 u-mono">atlas-7b-instruct</td><td class="p-2 u-num">16</td>
+        <td style="min-width:140px">{progress(100, tone="success")}</td><td>{status("Complete", "success")}</td></tr>
+    <tr><td class="u-mono">job-8834</td><td class="p-3 u-mono">nimbus-rerank-sm</td><td class="p-2 u-num">4</td>
+        <td style="min-width:140px">{progress(28, tone="danger")}</td><td>{status("Failed", "danger")}</td></tr>
+  </tbody></table></div>''', title="Training jobs",
+                actions=btn("All jobs", variant="link", size="xs", href="#"))
+
+    return f'''{head("AI platform", "Inference, training and the health of the serving cluster.",
+                     actions=f"{btn('Logs', variant='outline-secondary', icon='bi-terminal')} {btn('Deploy model', icon='bi-rocket-takeoff')}")}
+{metrics}
+<div class="mt-3 mt-xl-4">
+{row([hero, models], ["col-12 col-xl-8", "col-12 col-xl-4"])}
+</div>
+<div class="mt-3 mt-xl-4">
+{row([training, gpus], ["col-12 col-xl-8", "col-12 col-xl-4"])}
+</div>
+<div class="mt-3 mt-xl-4">
+{row([jobs, datasets], ["col-12 col-xl-8", "col-12 col-xl-4"])}
+</div>'''
