@@ -187,3 +187,93 @@ def navigation(head):
              title="Wayfinding"),
         card(f'{demo("Tabs", tabs_demo)}{demo("Pills", pills)}{demo("Accordion", accordion)}', title="Panels"),
     ], ["col-12 col-xl-6", "col-12 col-xl-6"])}'''
+
+
+def overlays(head):
+    modal_btns = (btn("Small", variant="outline-secondary", attrs='data-bs-toggle="modal" data-bs-target="#m-sm"') + " "
+                  + btn("Default", variant="outline-secondary",
+                        attrs='data-bs-toggle="modal" data-bs-target="#m-md"') + " "
+                  + btn("Large & scrollable", variant="outline-secondary",
+                        attrs='data-bs-toggle="modal" data-bs-target="#m-lg"'))
+    oc_btns = " ".join(btn(l, variant="outline-secondary", attrs=f'data-bs-toggle="offcanvas" data-bs-target="#{i}"')
+                       for l, i in [("From the end", "oc-end"), ("From the bottom", "oc-bottom")])
+    dropdown = '''<div class="dropdown">
+  <button class="btn btn-outline-secondary" data-bs-toggle="dropdown" aria-expanded="false">
+    Actions <i class="bi bi-chevron-down"></i></button>
+  <ul class="dropdown-menu">
+    <li><button class="dropdown-item"><i class="bi bi-pencil"></i> Edit</button></li>
+    <li><button class="dropdown-item"><i class="bi bi-files"></i> Duplicate</button></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><button class="dropdown-item text-danger"><i class="bi bi-trash"></i> Delete</button></li>
+  </ul></div>'''
+    tips = ('<button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" '
+            'title="Tooltips appear on hover and on keyboard focus">Tooltip</button> '
+            '<button type="button" class="btn btn-outline-secondary" data-bs-toggle="popover" '
+            'data-bs-title="Popover" data-bs-content="Popovers hold a little more than a tooltip can." '
+            'data-bs-trigger="focus">Popover</button>')
+    toasts = " ".join(
+        f'<button type="button" class="btn btn-outline-secondary btn-sm" data-demo-toast="{t}" '
+        f'data-toast-title="{ti}" data-toast-text="{tx}">{t.capitalize()}</button>'
+        for t, ti, tx in [
+            ("success", "Saved", "Your changes are live."),
+            ("error", "Could not save", "The connection dropped. Try again."),
+            ("warning", "Card expiring", "Update the card ending 4242."),
+            ("info", "New release", "Version 4.2 is available."),
+            ("loading", "Working…", "This toast stays until it is dismissed."),
+        ])
+    positions = " ".join(
+        f'<button type="button" class="btn btn-ghost btn-sm" data-demo-toast="info" data-toast-pos="{p}" '
+        f'data-toast-title="{p}" data-toast-text="Stacked in this corner.">{p}</button>'
+        for p in ["top-right", "top-left", "bottom-right", "bottom-left"])
+
+    modals = '''
+<div class="modal fade" id="m-sm" tabindex="-1" aria-labelledby="m-sm-t" aria-hidden="true">
+  <div class="modal-dialog modal-sm"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="m-sm-t">Delete this order?</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body"><p class="mb-0">Order #48210 will be removed. This cannot be undone.</p></div>
+    <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep it</button>
+      <button class="btn btn-danger" data-bs-dismiss="modal">Delete order</button></div>
+  </div></div></div>
+
+<div class="modal fade" id="m-md" tabindex="-1" aria-labelledby="m-md-t" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="m-md-t">Invite a teammate</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">
+      <label class="form-label" for="inv-email">Email address</label>
+      <input class="form-control" id="inv-email" type="email" placeholder="name@company.com">
+      <p class="form-hint">They will get an invitation valid for seven days.</p></div>
+    <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+      <button class="btn btn-primary" data-bs-dismiss="modal">Send invitation</button></div>
+  </div></div></div>
+
+<div class="modal fade" id="m-lg" tabindex="-1" aria-labelledby="m-lg-t" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="m-lg-t">Terms of service</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">''' + "".join(
+        f'<h3 class="h6 mt-3">Section {i}</h3><p>Long content scrolls inside the modal body, so the header '
+        f'and the actions in the footer stay reachable at every screen size.</p>' for i in range(1, 9)) + '''</div>
+    <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Decline</button>
+      <button class="btn btn-primary" data-bs-dismiss="modal">Accept</button></div>
+  </div></div></div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="oc-end" aria-labelledby="oc-end-t">
+  <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="oc-end-t">Filters</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body"><p>An offcanvas is the right home for filters and secondary settings.</p></div></div>
+
+<div class="offcanvas offcanvas-bottom" tabindex="-1" id="oc-bottom" aria-labelledby="oc-bottom-t" style="height:auto">
+  <div class="offcanvas-header"><h2 class="offcanvas-title h5" id="oc-bottom-t">Quick actions</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+  <div class="offcanvas-body"><p class="mb-0">A bottom sheet is the natural mobile equivalent of a dropdown.</p></div></div>'''
+
+    return f'''{head("Modals & overlays", "Dialogs, sheets, dropdowns and notifications.")}
+{row([
+        card(f'{demo("Modals", modal_btns, note="Large modals scroll internally")}{demo("Offcanvas", oc_btns)}{demo("Dropdown", dropdown)}{demo("Tooltip & popover", tips)}',
+             title="Overlays"),
+        card(f'{demo("Toast types", toasts)}{demo("Stack position", positions, note="Toasts stack and pause on hover")}',
+             title="Notifications"),
+    ], ["col-12 col-xl-6", "col-12 col-xl-6"])}
+{modals}'''
