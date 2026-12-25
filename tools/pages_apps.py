@@ -251,3 +251,74 @@ def chat(head):
     </form>
   </section>
 </div>'''
+
+
+def calendar(head):
+    return f'''{head("Calendar", "Team schedule for September 2026.",
+                     actions=btn("Today", variant="outline-secondary") + " " + btn("New event", icon="bi-plus-lg", attrs=OPEN_EVENT))}
+
+<section class="card">
+  <div class="card-header">
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" class="btn btn-ghost btn-icon" data-cal-nav="prev" aria-label="Previous month">
+        <i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+      <h2 class="h6 mb-0" id="cal-title">September 2026</h2>
+      <button type="button" class="btn btn-ghost btn-icon" data-cal-nav="next" aria-label="Next month">
+        <i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+    </div>
+    <div class="card-actions">
+      <div class="seg" role="group" aria-label="Calendar view">
+        <button type="button" class="seg-btn active" data-cal-view="month" aria-pressed="true">Month</button>
+        <button type="button" class="seg-btn" data-cal-view="week">Week</button>
+        <button type="button" class="seg-btn" data-cal-view="day">Day</button>
+        <button type="button" class="seg-btn" data-cal-view="agenda">Agenda</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body p-0">
+    <div class="cal-grid" id="cal-grid" role="grid" aria-labelledby="cal-title"></div>
+  </div>
+</section>
+
+<section class="card mt-3 mt-xl-4">
+  <div class="card-header">
+    <h2 class="h6 mb-0" id="cal-day-title">Selected day</h2>
+  </div>
+  <div class="card-body" id="cal-day-events"></div>
+</section>
+
+<div class="modal fade" id="event-modal" tabindex="-1" aria-labelledby="event-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="event-title">New event</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form data-validate data-success-title="Event created">
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label" for="ev-title">Title</label>
+            <input class="form-control" id="ev-title" type="text" required>
+            <div class="invalid-feedback"></div></div>
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-sm-6"><label class="form-label" for="ev-date">Date</label>
+              <input class="form-control" id="ev-date" type="date" required>
+              <div class="invalid-feedback"></div></div>
+            <div class="col-12 col-sm-6"><label class="form-label" for="ev-time">Time</label>
+              <input class="form-control" id="ev-time" type="time"></div>
+          </div>
+          <div class="mb-3"><label class="form-label" for="ev-cat">Category</label>
+            <select class="form-select" id="ev-cat">
+              <option>Meeting</option><option>Deadline</option><option>Release</option><option>Personal</option>
+            </select></div>
+          <div><label class="form-label" for="ev-notes">Notes</label>
+            <textarea class="form-control" id="ev-notes" rows="3"></textarea></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>'''
