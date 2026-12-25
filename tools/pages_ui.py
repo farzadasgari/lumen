@@ -128,3 +128,62 @@ def alerts_badges(head):
 {demo("Chips", chips)}
 """, title="Badges & status"),
     ], ["col-12 col-xl-6", "col-12 col-xl-6"])}'''
+
+
+def navigation(head):
+    crumbs = '''<nav aria-label="Breadcrumb"><ol class="breadcrumb mb-0">
+  <li class="breadcrumb-item"><a href="#">Home</a></li>
+  <li class="breadcrumb-item"><a href="#">Commerce</a></li>
+  <li class="breadcrumb-item active" aria-current="page">Orders</li>
+</ol></nav>'''
+    pager = '''<nav aria-label="Pagination"><ul class="pagination mb-0">
+  <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left"></i></span></li>
+  <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+  <li class="page-item"><a class="page-link" href="#">2</a></li>
+  <li class="page-item"><a class="page-link" href="#">3</a></li>
+  <li class="page-item disabled"><span class="page-link">…</span></li>
+  <li class="page-item"><a class="page-link" href="#">18</a></li>
+  <li class="page-item"><a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a></li>
+</ul></nav>'''
+    tabs_demo = tabs("demo-tabs", [
+        ("a", "Overview", "<p class='mb-0'>Tab panels are focusable and announce their label.</p>", True),
+        ("b", "Activity", "<p class='mb-0'>Second panel.</p>", False),
+        ("c", "Settings", "<p class='mb-0'>Third panel.</p>", False),
+    ])
+    pills = tabs("demo-pills", [
+        ("a", "Day", "<p class='mb-0'>Day view.</p>", True),
+        ("b", "Week", "<p class='mb-0'>Week view.</p>", False),
+        ("c", "Month", "<p class='mb-0'>Month view.</p>", False),
+    ], pills=True)
+    accordion = '''<div class="accordion" id="acc-demo">
+  <div class="accordion-item"><h3 class="accordion-header">
+    <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#acc-1"
+            aria-expanded="true" aria-controls="acc-1">How does theme switching work?</button></h3>
+    <div class="accordion-collapse collapse show" id="acc-1" data-bs-parent="#acc-demo">
+      <div class="accordion-body">Every colour is a CSS custom property. Switching a theme rewrites a
+        handful of variables on the root element; no stylesheet is swapped and no component re-renders.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#acc-2"
+            aria-expanded="false" aria-controls="acc-2">Is the layout mirrored in RTL?</button></h3>
+    <div class="accordion-collapse collapse" id="acc-2" data-bs-parent="#acc-demo">
+      <div class="accordion-body">Yes. The stylesheet is written with logical properties throughout, so
+        padding, borders and icon direction all flip with the document.</div></div></div>
+</div>'''
+    seg = '''<div class="seg" role="group" aria-label="Density">
+  <button type="button" class="seg-btn active" aria-pressed="true">Comfortable</button>
+  <button type="button" class="seg-btn" aria-pressed="false">Compact</button>
+  <button type="button" class="seg-btn" aria-pressed="false">Spacious</button>
+</div>'''
+    steps = '''<ol class="steps">
+  <li class="step is-done"><span class="step-label">Account</span></li>
+  <li class="step is-active"><span class="step-label">Workspace</span></li>
+  <li class="step"><span class="step-label">Team</span></li>
+  <li class="step"><span class="step-label">Done</span></li>
+</ol>'''
+
+    return f'''{head("Navigation", "Breadcrumbs, tabs, pagination and steps.")}
+{row([
+        card(f'{demo("Breadcrumbs", crumbs)}{demo("Pagination", pager)}{demo("Segmented control", seg)}{demo("Steps", steps)}',
+             title="Wayfinding"),
+        card(f'{demo("Tabs", tabs_demo)}{demo("Pills", pills)}{demo("Accordion", accordion)}', title="Panels"),
+    ], ["col-12 col-xl-6", "col-12 col-xl-6"])}'''
