@@ -48,3 +48,93 @@ def users_list(head):
         empty_html=empty("bi-people", "No people match", "Try a shorter search term."),
         caption="Workspace members")}
 '''
+
+
+def user_profile(head):
+    overview = f'''<div class="text-center">
+  {avatar("FA", cls="avatar-2xl avatar-primary avatar-ring mb-3")}
+  <h2 class="h5 mb-1">Farah Adler</h2>
+  <p class="u-muted mb-2">Platform lead · Dublin, Ireland</p>
+  <div class="d-flex justify-content-center gap-2 mb-3">
+    {badge("Owner", "primary")}{badge("2FA on", "success")}
+  </div>
+  <p class="u-muted" style="font-size:var(--fs-sm)">Runs the platform team. Spends most of her time on
+     billing infrastructure and the parts of the product that page people at night.</p>
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    {btn("Message", variant="outline-secondary", size="sm", icon="bi-chat")}
+    {btn("Edit profile", size="sm", icon="bi-pencil")}
+  </div>
+</div>'''
+
+    stats = f'''<div class="grid-cards grid-3 text-center">
+  <div><div class="metric-value" style="font-size:var(--fs-2xl)">128</div><div class="u-muted" style="font-size:var(--fs-sm)">Deploys</div></div>
+  <div><div class="metric-value" style="font-size:var(--fs-2xl)">64</div><div class="u-muted" style="font-size:var(--fs-sm)">Reviews</div></div>
+  <div><div class="metric-value" style="font-size:var(--fs-2xl)">18</div><div class="u-muted" style="font-size:var(--fs-sm)">Projects</div></div>
+</div>'''
+
+    skills = "".join(f'<span class="chip">{s}</span> ' for s in
+                     ["PostgreSQL", "Go", "Kubernetes", "Billing systems", "Incident response", "Terraform"])
+
+    detail = f'''<div class="detail-grid">
+  <div class="detail-item"><div class="k">Email</div><div class="v">farah@lumen.dev</div></div>
+  <div class="detail-item"><div class="k">Phone</div><div class="v u-num">+353 1 234 5678</div></div>
+  <div class="detail-item"><div class="k">Team</div><div class="v">Platform</div></div>
+  <div class="detail-item"><div class="k">Manager</div><div class="v">Dana Reyes</div></div>
+  <div class="detail-item"><div class="k">Joined</div><div class="v">14 March 2023</div></div>
+  <div class="detail-item"><div class="k">Time zone</div><div class="v">Europe/Dublin</div></div>
+</div>'''
+
+    activity = timeline([
+        ("bi-rocket-takeoff", "primary", "Deployed atlas 4.2 to production", "Canary held 20 minutes",
+         "12 minutes ago"),
+        ("bi-check2", "success", "Approved “Reconcile invoice totals”", "Atlas — billing rewrite", "2 hours ago"),
+        ("bi-key", "info", "Rotated the production API key", "Old key revoked immediately", "Yesterday"),
+        ("bi-person-plus", "info", "Invited Jonas Weber", "Member role on Northwind Labs", "3 days ago"),
+    ])
+
+    sessions = f'''<ul class="stack-list">
+  <li class="media-row"><i class="bi bi-laptop nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main"><div class="media-row-title">macOS · Chrome 128</div>
+      <div class="media-row-sub">Dublin, IE · current session</div></div>
+    <div class="media-row-end">{badge("This device", "success")}</div></li>
+  <li class="media-row"><i class="bi bi-phone nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main"><div class="media-row-title">iOS · Safari</div>
+      <div class="media-row-sub">Dublin, IE · 2 hours ago</div></div>
+    <div class="media-row-end">{btn("Revoke", variant="ghost", size="xs")}</div></li>
+  <li class="media-row"><i class="bi bi-display nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main"><div class="media-row-title">Windows · Edge 127</div>
+      <div class="media-row-sub">London, UK · 6 days ago</div></div>
+    <div class="media-row-end">{btn("Revoke", variant="ghost", size="xs")}</div></li>
+</ul>'''
+
+    connected = f'''<ul class="stack-list">
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-github" aria-hidden="true"></i></span>
+    <div class="media-row-main"><div class="media-row-title">GitHub</div>
+      <div class="media-row-sub">farah-adler</div></div>
+    <div class="media-row-end">{btn("Disconnect", variant="ghost", size="xs")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-slack" aria-hidden="true"></i></span>
+    <div class="media-row-main"><div class="media-row-title">Slack</div>
+      <div class="media-row-sub">northwind-labs.slack.com</div></div>
+    <div class="media-row-end">{btn("Disconnect", variant="ghost", size="xs")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-google" aria-hidden="true"></i></span>
+    <div class="media-row-main"><div class="media-row-title">Google</div>
+      <div class="media-row-sub">Not connected</div></div>
+    <div class="media-row-end">{btn("Connect", variant="outline-secondary", size="xs")}</div></li>
+</ul>'''
+
+    body = tabs("profile", [
+        ("overview", "Overview",
+         row([card(detail, title="Details"), card(activity, title="Recent activity")],
+             ["col-12 col-xl-5", "col-12 col-xl-7"]), True),
+        ("security", "Security",
+         row([card(f'{gauge(82, "Security score", "Score")}<p class="u-muted mt-3 mb-0">Two-factor is on and '
+                   f'the password is 4 months old. Rotating it would take this to 94.</p>', title="Security score"),
+              card(sessions, title="Active sessions")],
+             ["col-12 col-xl-4", "col-12 col-xl-8"]), False),
+        ("accounts", "Connected accounts", card(connected, title="Connected accounts"), False),
+    ])
+
+    return f'''{head("Profile", "Farah Adler")}
+{row([card(overview + '<hr class="my-4">' + stats + '<hr class="my-4">'
+           + f'<p class="form-label">Skills</p>{skills}'),
+      body], ["col-12 col-xl-4", "col-12 col-xl-8"])}'''
