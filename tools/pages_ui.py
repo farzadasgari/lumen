@@ -277,3 +277,64 @@ def overlays(head):
              title="Notifications"),
     ], ["col-12 col-xl-6", "col-12 col-xl-6"])}
 {modals}'''
+
+
+def feedback(head):
+    spinners = ('<span class="spinner spinner-sm"></span> <span class="spinner"></span> '
+                '<span class="spinner spinner-lg"></span> <span class="dots"><span></span><span></span><span></span></span> '
+                '<span class="pulse-loader"></span>')
+    bars = (progress(24) + progress(58, tone="success") + progress(82, tone="warning")
+            + progress(96, tone="danger") + '<div class="linear-loader mt-3"></div>')
+    skeleton = '''<div class="skeleton">
+  <div class="d-flex gap-3 align-items-center mb-3">
+    <div class="sk-circle"></div>
+    <div class="flex-fill"><div class="sk-title"></div><div class="sk-text" style="width:60%"></div></div>
+  </div>
+  <div class="sk-text"></div><div class="sk-text"></div><div class="sk-text" style="width:75%"></div>
+  <div class="sk-block mt-3"></div>
+</div>'''
+    gauges = f'<div class="d-flex gap-4 flex-wrap">{gauge(38, "Storage", "Storage")}{gauge(74, "GPU", "GPU")}{gauge(96, "Uptime", "Uptime")}</div>'
+    btn_states = (btn("Click to load", variant="primary", attrs="data-demo-loading") + " "
+                  + btn("Reload the panel", variant="outline-secondary", attrs='data-demo-skeleton="#skel-target"'))
+
+    return f'''{head("Feedback & loading", "Every way the system says “working on it”.")}
+{row([
+        card(f'{demo("Spinners", spinners)}{demo("Progress", bars)}{demo("Gauges", gauges)}', title="Indicators"),
+        card(demo("Skeleton", '<div id="skel-target">' + skeleton + '</div>',
+                  note="Shapes match the content they stand in for")
+             + demo("Button & panel states", btn_states),
+             title="Placeholders"),
+    ], ["col-12 col-xl-6", "col-12 col-xl-6"])}'''
+
+
+def data_display(head):
+    avatars = (avatar("FA", cls="avatar-xs") + " " + avatar("FA", cls="avatar-sm") + " " + avatar("FA")
+               + " " + avatar("FA", cls="avatar-lg avatar-primary") + " " + avatar("FA", cls="avatar-xl")
+               + " " + avatar("FA", cls="avatar-2xl avatar-ring"))
+    statuses = " ".join(avatar(i, status=s) for i, s in
+                        [("ON", "online"), ("AW", "away"), ("OF", "offline")])
+    stack = ('<div class="avatar-stack">' + "".join(avatar(i) for i in ["DR", "MB", "IC", "TV"])
+             + '<span class="avatar avatar-more">+6</span></div>')
+    lists = media_rows([
+        (avatar("DR", cls="avatar-primary", status="online"), "Dana Reyes", "Platform lead", badge("Owner", "primary")),
+        (avatar("MB", status="online"), "Marcus Bell", "Account executive", badge("Admin", "info")),
+        (avatar("IC", status="away"), "Ines Costa", "Billing engineer", badge("Member", "")),
+    ])
+    tl = timeline([
+        ("bi-box-arrow-in-right", "info", "Signed in", "From Dublin, Ireland · Chrome on macOS", "09:02"),
+        ("bi-bag-check", "success", "Order #48210 paid", "$284.00 by card ending 4242", "09:24"),
+        ("bi-upload", "primary", "Uploaded product-walkthrough.mp4", "184 MB to Shared / Brand assets", "10:11"),
+        ("bi-exclamation-triangle", "warning", "Search latency alert", "Cleared automatically after 6 minutes",
+         "11:40"),
+    ])
+    ranks = ranked([("Organic", 42, "42%"), ("Direct", 24, "24%"), ("Referral", 15, "15%"),
+                    ("Social", 12, "12%"), ("Email", 7, "7%")])
+
+    return f'''{head("Data display", "Avatars, lists, timelines and ranked bars.")}
+{row([
+        card(f'{demo("Sizes", avatars)}{demo("Presence", statuses, note="Presence is a shape on the avatar, plus a title")}{demo("Stacked", stack)}',
+             title="Avatars"),
+        card(f'{demo("Media list", lists)}{demo("Ranked bars", ranks, note="Used instead of a pie for every top-N block")}',
+             title="Lists"),
+    ], ["col-12 col-xl-6", "col-12 col-xl-6"])}
+<div class="mt-3">{row([card(tl, title="Activity timeline")], ["col-12 col-xl-8"])}</div>'''
