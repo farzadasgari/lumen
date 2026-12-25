@@ -222,3 +222,62 @@ def crm(head):
 <div class="mt-3 mt-xl-4">
 {row([deals, tasks], ["col-12 col-xl-7", "col-12 col-xl-5"])}
 </div>'''
+
+
+def finance(head):
+    metrics = grid([
+        metric("Balance", "$0", note="Across 3 accounts", icon="bi-wallet2",
+               count_to="1284300", prefix="$", compact=True),
+        metric("Income", "$0", delta="7.2%", dir_="up", note="This month", icon="bi-arrow-down-left",
+               count_to="482100", prefix="$", compact=True),
+        metric("Expenses", "$0", delta="2.8%", dir_="up", note="This month", icon="bi-arrow-up-right",
+               count_to="318400", prefix="$", compact=True),
+        metric("Net margin", "0", delta="1.9pt", dir_="up", note="Trailing 12 months", icon="bi-percent",
+               count_to="34", suffix="%"),
+    ], 4)
+
+    cash = chart("chart-cashflow", title="Cash flow",
+                 sub="Income against expenses, by month", height="chart-h-lg",
+                 actions=_range_picker())
+
+    breakdown = chart("chart-expenses", title="Expenses by category",
+                      sub="This month")
+
+    txns = card(f'''<div class="table-wrap">
+<table class="table table-hover">
+  <caption class="sr-only">Recent transactions</caption>
+  <thead><tr><th scope="col">Description</th><th scope="col" class="p-3">Category</th>
+    <th scope="col" class="p-2">Date</th><th scope="col" class="text-end">Amount</th></tr></thead>
+  <tbody>
+    <tr><td>Stripe payout</td><td class="p-3">{badge("Revenue", "success")}</td><td class="p-2 u-muted">04 Sep</td>
+        <td class="text-end u-num text-success">+$48,210.00</td></tr>
+    <tr><td>AWS — September</td><td class="p-3">{badge("Infrastructure", "info")}</td><td class="p-2 u-muted">03 Sep</td>
+        <td class="text-end u-num">−$18,940.00</td></tr>
+    <tr><td>Payroll run</td><td class="p-3">{badge("People", "")}</td><td class="p-2 u-muted">01 Sep</td>
+        <td class="text-end u-num">−$164,300.00</td></tr>
+    <tr><td>Northwind Labs — INV-2214</td><td class="p-3">{badge("Revenue", "success")}</td><td class="p-2 u-muted">29 Aug</td>
+        <td class="text-end u-num text-success">+$142,000.00</td></tr>
+    <tr><td>Office lease</td><td class="p-3">{badge("Facilities", "")}</td><td class="p-2 u-muted">28 Aug</td>
+        <td class="text-end u-num">−$22,000.00</td></tr>
+  </tbody></table></div>''', title="Transactions",
+                actions=btn("Statement", variant="link", size="xs", href="#"))
+
+    invoices = card(media_rows([
+        ('<span class="avatar avatar-square">NW</span>', "Northwind Labs",
+         "INV-2214 · due 12 Sep", f'<span class="u-num">$142,000</span> {status("Sent", "info")}'),
+        ('<span class="avatar avatar-square">HX</span>', "Helix Systems",
+         "INV-2211 · due 06 Sep", f'<span class="u-num">$88,500</span> {status("Overdue", "danger")}'),
+        ('<span class="avatar avatar-square">CV</span>', "Corvus Data",
+         "INV-2208 · paid", f'<span class="u-num">$64,000</span> {status("Paid", "success")}'),
+    ]), title="Invoices", sub="Awaiting payment",
+        actions=btn("Open", variant="link", size="xs", href="../e-commerce/invoice-detail.html"))
+
+    return f'''{head("Finance", "Balance, cash flow and the invoices that need chasing.",
+                     actions=f"{btn('Export CSV', variant='outline-secondary', icon='bi-filetype-csv')} {btn('New invoice', icon='bi-plus-lg', href='../e-commerce/invoice-detail.html')}")}
+{metrics}
+<div class="mt-3 mt-xl-4">
+{row([cash, breakdown], ["col-12 col-xl-8", "col-12 col-xl-4"])}
+</div>
+<div class="mt-3 mt-xl-4">
+{row([txns, invoices], ["col-12 col-xl-7", "col-12 col-xl-5"])}
+</div>'''
