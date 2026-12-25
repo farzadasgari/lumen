@@ -3,6 +3,7 @@ from parts import (avatar, badge, btn, card, empty, icon_btn, progress, status)
 OPEN_EVENT = 'data-bs-toggle="modal" data-bs-target="#event-modal"'
 OPEN_UPLOAD = 'data-bs-toggle="modal" data-bs-target="#upload-modal"'
 
+
 def mail(head):
     folders = [
         ("bi-inbox", "Inbox", "12", True), ("bi-star", "Starred", "", False),
@@ -151,4 +152,102 @@ def mail(head):
       </form>
     </div>
   </div>
+</div>'''
+
+
+def chat(head):
+    convos = [
+        ("DR", "Dana Reyes", "The canary looked clean — opening it up.", "09:24", "2", "online", True),
+        ("MB", "Marcus Bell", "Sent you the Helix numbers.", "08:12", "", "online", False),
+        ("PT", "Platform team", "Ines: rolling the reindex back now", "Yesterday", "5", "", False),
+        ("IC", "Ines Costa", "Can you check the tax rate?", "Yesterday", "", "away", False),
+        ("AB", "Aoife Byrne", "Design review moved to Thursday.", "Tue", "", "offline", False),
+        ("TV", "Tomás Vidal", "Postmortem doc is ready for comments.", "Mon", "", "offline", False),
+    ]
+    conv_html = ""
+    for init, name, preview, when, unread, st, active in convos:
+        conv_html += f'''<li>
+  <a class="conv-item{" is-active" if active else ""}" href="#">
+    {avatar(init, cls="avatar-primary" if active else "", status=st)}
+    <span class="conv-main">
+      <span class="conv-name">
+        <span class="u-truncate">{name}</span>
+        <span class="conv-time">{when}</span>
+      </span>
+      <span class="conv-preview">{preview}</span>
+    </span>
+    {f'<span class="nav-count">{unread}</span>' if unread else ''}
+  </a>
+</li>'''
+
+    return f'''{head("Chat", "Direct messages and team channels.")}
+
+<div class="app-frame">
+  <aside class="app-pane" aria-label="Conversations">
+    <div class="app-pane-head">
+      <input class="form-control form-control-sm" type="search" placeholder="Search conversations…"
+             aria-label="Search conversations">
+      {icon_btn("bi-pencil-square", "New conversation")}
+    </div>
+    <div class="app-pane-body">
+      <ul class="stack-list mb-0">{conv_html}</ul>
+    </div>
+  </aside>
+
+  <section class="app-pane" aria-label="Conversation">
+    <div class="app-pane-head">
+      <button type="button" class="pane-back btn btn-ghost btn-icon d-lg-none" aria-label="Back to conversations">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+      {avatar("DR", cls="avatar-sm avatar-primary", status="online")}
+      <span>
+        <span class="fw-semibold d-block" style="line-height:1.2">Dana Reyes</span>
+        <span class="u-subtle" style="font-size:var(--fs-xs)">Online</span>
+      </span>
+      <span class="ms-auto d-flex gap-1">
+        {icon_btn("bi-telephone", "Start a call")}
+        {icon_btn("bi-info-circle", "Conversation details")}
+      </span>
+    </div>
+
+    <div class="app-pane-body chat-thread" id="chat-thread">
+      <div class="chat-day"><span>Today</span></div>
+
+      <div class="chat-msg">
+        {avatar("DR", cls="avatar-sm")}
+        <div><div class="chat-bubble">Morning. Canary has been at 5% for fifteen minutes and error rate has not moved.</div>
+        <div class="chat-meta">09:09</div></div>
+      </div>
+
+      <div class="chat-msg">
+        {avatar("DR", cls="avatar-sm")}
+        <div><div class="chat-bubble">p99 is 148ms, which is actually better than the current build.</div>
+        <div class="chat-meta">09:10</div></div>
+      </div>
+
+      <div class="chat-msg is-mine">
+        <div><div class="chat-bubble">Nice. Any movement on search latency after the reindex?</div>
+        <div class="chat-meta">09:18 · Read</div></div>
+      </div>
+
+      <div class="chat-msg">
+        {avatar("DR", cls="avatar-sm")}
+        <div><div class="chat-bubble">Settled back to 120ms on its own. I left the alert up until tomorrow just in case.</div>
+        <div class="chat-meta">09:24</div></div>
+      </div>
+
+      <div class="chat-msg">
+        {avatar("DR", cls="avatar-sm")}
+        <div><div class="typing" role="status" aria-label="Dana is typing"><span></span><span></span><span></span></div></div>
+      </div>
+    </div>
+
+    <form class="chat-composer" id="chat-form">
+      <label class="sr-only" for="chat-input">Write a message</label>
+      {icon_btn("bi-paperclip", "Attach a file")}
+      <input class="form-control" id="chat-input" type="text" placeholder="Write a message…" autocomplete="off">
+      {icon_btn("bi-emoji-smile", "Insert an emoji")}
+      <button type="submit" class="btn btn-primary btn-icon" aria-label="Send message">
+        <i class="bi bi-send" aria-hidden="true"></i></button>
+    </form>
+  </section>
 </div>'''
