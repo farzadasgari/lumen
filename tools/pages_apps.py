@@ -378,3 +378,94 @@ def kanban(head):
   Cards are focusable: press <kbd class="kbd">←</kbd> or <kbd class="kbd">→</kbd> on a focused card to move it
   between columns without a mouse.</p>
 <div class="kanban" data-kanban>{col_html}</div>'''
+
+
+def file_manager(head):
+    files = [
+        ("folder", "Brand assets", "24 items", "ft-folder", "bi-folder-fill"),
+        ("folder", "Contracts", "9 items", "ft-folder", "bi-folder-fill"),
+        ("folder", "Q3 reports", "12 items", "ft-folder", "bi-folder-fill"),
+        ("pdf", "Northwind-DPA-signed.pdf", "1.2 MB", "", "bi-file-earmark-pdf"),
+        ("doc", "Postmortem — search latency.docx", "84 KB", "", "bi-file-earmark-word"),
+        ("sheet", "Revenue model 2026.xlsx", "412 KB", "", "bi-file-earmark-spreadsheet"),
+        ("img", "hero-dashboard@2x.png", "3.4 MB", "", "bi-file-earmark-image"),
+        ("img", "logo-mark.svg", "12 KB", "", "bi-file-earmark-image"),
+        ("video", "product-walkthrough.mp4", "184 MB", "ft-video", "bi-file-earmark-play"),
+        ("zip", "design-tokens.zip", "2.8 MB", "", "bi-file-earmark-zip"),
+        ("code", "deploy-pipeline.yml", "6 KB", "", "bi-file-earmark-code"),
+        ("pdf", "Invoice-INV-2214.pdf", "220 KB", "", "bi-file-earmark-pdf"),
+    ]
+    tiles = "".join(f'''<div class="file-tile" data-fm-item data-name="{name.lower()}" tabindex="0" role="button"
+     aria-pressed="false" aria-label="{name}, {size}">
+  <span class="file-icon {cls}"><i class="bi {icon}" aria-hidden="true"></i></span>
+  <span class="file-name u-truncate">{name}</span>
+  <span class="file-meta">{size}</span>
+</div>''' for kind, name, size, cls, icon in files)
+
+    return f'''{head("Files", "Shared workspace storage.",
+                     actions=btn("New folder", variant="outline-secondary", icon="bi-folder-plus") + " " + btn("Upload", icon="bi-upload", attrs=OPEN_UPLOAD))}
+
+<section class="card" data-filemanager>
+  <div class="card-header flex-wrap gap-2">
+    <nav aria-label="Folder path">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="#">Workspace</a></li>
+        <li class="breadcrumb-item"><a href="#">Shared</a></li>
+        <li class="breadcrumb-item active" aria-current="page">All files</li>
+      </ol>
+    </nav>
+    <div class="card-actions">
+      <input class="form-control form-control-sm" type="search" data-fm-search
+             placeholder="Search files…" aria-label="Search files" style="max-width:190px">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" class="seg-btn active" data-fm-view data-view="grid" aria-pressed="true"
+                aria-label="Grid view"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i></button>
+        <button type="button" class="seg-btn" data-fm-view data-view="list" aria-pressed="false"
+                aria-label="List view"><i class="bi bi-list-ul" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+      <span class="u-muted" style="font-size:var(--fs-sm)" data-fm-count>12 items</span>
+      <span data-fm-selection class="u-subtle" style="font-size:var(--fs-sm)"></span>
+      <div class="ms-auto" style="min-width:200px">
+        <div class="d-flex justify-content-between mb-1" style="font-size:var(--fs-xs)">
+          <span class="u-muted">Storage</span><span class="u-num">64.2 / 200 GB</span>
+        </div>
+        <div class="storage-meter"><span style="width:32%"></span></div>
+      </div>
+    </div>
+
+    <div class="file-grid" data-fm-items>{tiles}</div>
+
+    <div data-fm-empty hidden>
+      {empty("bi-folder2-open", "No files match", "Nothing in this folder matches your search. Try a shorter term.")}
+    </div>
+  </div>
+</section>
+
+<div class="modal fade" id="upload-modal" tabindex="-1" aria-labelledby="upload-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="upload-title">Upload files</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label class="dropzone" for="fm-upload">
+          <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+          <span class="fw-semibold">Drop files here</span>
+          <span class="u-muted" style="font-size:var(--fs-sm)">or choose them from your computer</span>
+          <input class="sr-only" type="file" id="fm-upload" multiple>
+        </label>
+        <ul class="stack-list mt-3" data-file-list></ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-demo-loading>Upload</button>
+      </div>
+    </div>
+  </div>
+</div>'''
