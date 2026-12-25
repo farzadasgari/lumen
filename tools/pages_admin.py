@@ -138,3 +138,53 @@ def user_profile(head):
 {row([card(overview + '<hr class="my-4">' + stats + '<hr class="my-4">'
            + f'<p class="form-label">Skills</p>{skills}'),
       body], ["col-12 col-xl-4", "col-12 col-xl-8"])}'''
+
+
+def roles(head):
+    perms = [
+        ("View dashboards", True, True, True, True),
+        ("Manage products", True, True, True, False),
+        ("Issue refunds", True, True, False, False),
+        ("Invite members", True, True, False, False),
+        ("Change billing", True, False, False, False),
+        ("Manage API keys", True, False, False, False),
+        ("Delete the workspace", True, False, False, False),
+    ]
+
+    def cell(v):
+        return ('<i class="bi bi-check-lg text-success" aria-label="Allowed"></i>' if v
+                else '<i class="bi bi-dash u-subtle" aria-label="Not allowed"></i>')
+
+    trs = "".join(f'<tr><td>{p}</td><td class="text-center">{cell(a)}</td><td class="text-center">{cell(b)}</td>'
+                  f'<td class="text-center">{cell(c)}</td><td class="text-center">{cell(d)}</td></tr>'
+                  for p, a, b, c, d in perms)
+
+    role_cards = grid([
+        card(
+            f'<div class="d-flex align-items-start gap-3"><span class="metric-icon"><i class="bi bi-shield-lock"></i></span>'
+            f'<div><h3 class="h6 mb-1">Owner</h3><p class="u-muted mb-2">Full control, including billing and deletion.</p>'
+            f'{badge("2 people", "primary")}</div></div>'),
+        card(
+            f'<div class="d-flex align-items-start gap-3"><span class="metric-icon"><i class="bi bi-shield-check"></i></span>'
+            f'<div><h3 class="h6 mb-1">Admin</h3><p class="u-muted mb-2">Everything except billing and deletion.</p>'
+            f'{badge("8 people", "")}</div></div>'),
+        card(
+            f'<div class="d-flex align-items-start gap-3"><span class="metric-icon"><i class="bi bi-person"></i></span>'
+            f'<div><h3 class="h6 mb-1">Member</h3><p class="u-muted mb-2">Day-to-day work, no administration.</p>'
+            f'{badge("212 people", "")}</div></div>'),
+        card(f'<div class="d-flex align-items-start gap-3"><span class="metric-icon"><i class="bi bi-eye"></i></span>'
+             f'<div><h3 class="h6 mb-1">Viewer</h3><p class="u-muted mb-2">Read-only across every dashboard.</p>'
+             f'{badge("26 people", "")}</div></div>'),
+    ], 4)
+
+    return f'''{head("Roles & permissions", "What each role can do in this workspace.",
+                     actions=btn("New role", icon="bi-plus-lg"))}
+{role_cards}
+<div class="mt-3 mt-xl-4">
+{card(f"""<div class="table-wrap"><table class="table table-hover">
+  <caption class="sr-only">Permissions by role</caption>
+  <thead><tr><th scope="col">Permission</th><th scope="col" class="text-center">Owner</th>
+    <th scope="col" class="text-center">Admin</th><th scope="col" class="text-center">Member</th>
+    <th scope="col" class="text-center">Viewer</th></tr></thead>
+  <tbody>{trs}</tbody></table></div>""", title="Permission matrix")}
+</div>'''
