@@ -90,3 +90,41 @@ def cards_page(head):
 {row([basic, with_head, with_foot], ["col-12 col-md-6 col-xl-4"] * 3)}
 <div class="mt-3">{row([stat, profile, accent], ["col-12 col-md-6 col-xl-4"] * 3)}</div>
 <div class="mt-3">{row([hoverable, pricing, collapsible], ["col-12 col-md-6 col-xl-4"] * 3)}</div>'''
+
+
+def alerts_badges(head):
+    alerts = "".join(f'''<div class="alert alert-{t}" role="alert">
+  <i class="bi {i}" aria-hidden="true"></i>
+  <div><p class="alert-heading mb-1">{h}</p><p class="mb-0">{m}</p></div>
+</div>''' for t, i, h, m in [
+        ("success", "bi-check-circle-fill", "Deploy finished", "Release 4.2 is live for all traffic."),
+        ("info", "bi-info-circle-fill", "Scheduled maintenance", "Search will be read-only on Sunday from 02:00 UTC."),
+        ("warning", "bi-exclamation-triangle-fill", "Card expiring", "The card ending 4242 expires next month."),
+        ("danger", "bi-x-circle-fill", "Payment failed", "We could not charge the card on file for INV-2211."),
+    ])
+
+    soft = " ".join(badge(n.capitalize(), n) for n in ["primary", "success", "warning", "danger", "info"])
+    solid = " ".join(f'<span class="badge badge-{n} badge-solid">{n.capitalize()}</span>'
+                     for n in ["primary", "success", "warning", "danger", "info"])
+    outline = " ".join(f'<span class="badge badge-{n} badge-outline">{n.capitalize()}</span>'
+                       for n in ["primary", "success", "warning", "danger"])
+    dots = " ".join(f'<span class="badge badge-{n} badge-dot">{l}</span>'
+                    for n, l in [("success", "Operational"), ("warning", "Degraded"), ("danger", "Down")])
+    statuses = " ".join(status(l, t) for t, l in
+                        [("success", "Paid"), ("info", "Shipped"), ("warning", "Pending"),
+                         ("danger", "Refunded"), ("", "Draft")])
+    chips = ('<span class="chip">billing</span> <span class="chip chip-active">design</span> '
+             '<span class="chip">infra</span> <span class="chip">a11y</span>')
+
+    return f'''{head("Alerts & badges", "Status carried by shape and words, not by colour alone.")}
+{row([
+        card(alerts, title="Alerts"),
+        card(f"""
+{demo("Soft", soft, '<span class="badge badge-success badge-soft">Success</span>')}
+{demo("Solid", solid)}
+{demo("Outline", outline)}
+{demo("With a dot", dots, note="The dot is a second signal beside the word")}
+{demo("Status pills", statuses)}
+{demo("Chips", chips)}
+""", title="Badges & status"),
+    ], ["col-12 col-xl-6", "col-12 col-xl-6"])}'''
