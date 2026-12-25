@@ -1,3 +1,16 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+
+import shell
+
+
 def page_head(title: str, sub: str = "", actions: str = "") -> str:
     return f'''<div class="page-head">
   <div class="page-head-main">
