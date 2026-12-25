@@ -661,3 +661,170 @@ def form_validation(head):
     return f'''{head("Validation", "Try submitting the form empty, then fix it one field at a time.")}
 {row([card(form, title="Create an account"), card(notes, title="How this behaves")],
      ["col-12 col-xl-7", "col-12 col-xl-5"])}'''
+
+
+def tables_basic(head):
+    rows_ = [
+        ["Atlas Mechanical Keyboard", "ATL-884", "$189.00", "4", status("Low stock", "warning")],
+        ["Meridian Desk Lamp", "MRD-210", "$129.00", "68", status("In stock", "success")],
+        ["Cadence Studio Monitor", "CAD-540", "$399.00", "22", status("In stock", "success")],
+        ["Nimbus USB-C Dock", "NIM-201", "$89.00", "11", status("Low stock", "warning")],
+        ["Vertex Laptop Stand", "VTX-045", "$59.00", "0", status("Out of stock", "danger")],
+    ]
+    heads = ["Product", "SKU", "Price", "Stock", "Status"]
+
+    variants = [
+        ("Basic", "", "The default: a horizontal rule between rows and nothing else."),
+        ("Striped", "table-striped", "Alternating row tint, for wide tables where the eye can slip a line."),
+        ("Bordered", "table-bordered", "Full grid. Reserve it for dense numeric data."),
+        ("Hover", "table-hover", "Row highlight on pointer. Never the only affordance."),
+        ("Compact", "table-compact", "Tighter rows for dashboards that show many at once."),
+        ("Spacious", "table-spacious", "Roomier rows, easier to hit on a touch screen."),
+    ]
+    blocks = "".join(card(table(heads, rows_, cls=v[1]), title=v[0], sub=v[2]) + '<div class="mb-3"></div>'
+                     for v in variants)
+
+    return f'''{head("Table styles", "Six presentations of the same data.")}
+{blocks}'''
+
+
+def data_table(head):
+    people = [
+        ("DR", "Dana Reyes", "dana@northwind.dev", "Owner", "active", "2 minutes ago"),
+        ("MB", "Marcus Bell", "marcus@northwind.dev", "Admin", "active", "1 hour ago"),
+        ("IC", "Ines Costa", "ines@northwind.dev", "Member", "active", "3 hours ago"),
+        ("TV", "Tomás Vidal", "tomas@northwind.dev", "Member", "invited", "Never"),
+        ("AB", "Aoife Byrne", "aoife@northwind.dev", "Admin", "active", "Yesterday"),
+        ("PR", "Priya Raman", "priya@northwind.dev", "Member", "suspended", "12 days ago"),
+        ("LK", "Lars Kohl", "lars@northwind.dev", "Member", "active", "Yesterday"),
+        ("SN", "Sofia Nunes", "sofia@northwind.dev", "Billing", "active", "4 hours ago"),
+        ("JW", "Jonas Weber", "jonas@northwind.dev", "Member", "invited", "Never"),
+        ("MK", "Mei Kwan", "mei@northwind.dev", "Admin", "active", "30 minutes ago"),
+        ("OB", "Omar Baraka", "omar@northwind.dev", "Member", "active", "2 days ago"),
+        ("EL", "Elena Lund", "elena@northwind.dev", "Member", "suspended", "3 weeks ago"),
+        ("RH", "Ravi Hegde", "ravi@northwind.dev", "Billing", "active", "6 hours ago"),
+        ("CN", "Clara Nogueira", "clara@northwind.dev", "Member", "active", "Yesterday"),
+    ]
+    tone = {"active": "success", "invited": "info", "suspended": "danger"}
+    body = ""
+    for init, name, email, role, st, seen in people:
+        body += f'''<tr data-status="{st}">
+  {row_check(name)}
+  <td data-sort="{name}"><div class="d-flex align-items-center gap-2">
+    {avatar(init, cls="avatar-sm")}<span class="fw-medium">{name}</span></div></td>
+  <td class="p-2"><a href="mailto:{email}">{email}</a></td>
+  <td class="p-3">{badge(role, "primary" if role == "Owner" else "")}</td>
+  <td>{status(st.capitalize(), tone[st])}</td>
+  <td class="p-2 u-muted">{seen}</td>
+  <td class="text-end"><div class="dropdown">
+    <button class="btn btn-ghost btn-icon" data-bs-toggle="dropdown" aria-label="Actions for {name}">
+      <i class="bi bi-three-dots" aria-hidden="true"></i></button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><button class="dropdown-item">Edit</button></li>
+      <li><button class="dropdown-item">Reset password</button></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><button class="dropdown-item text-danger">Remove</button></li>
+    </ul></div></td>
+</tr>'''
+
+    return f'''{head("Data table", "Search, sort, filter, page, select and hide columns — all driven from the DOM.")}
+<p class="u-muted d-none d-md-block" style="font-size:var(--fs-sm)">
+  The engine reads the rows already in the page rather than a JavaScript array, so this table is
+  complete and readable with scripting switched off. Sortable headers respond to
+  <kbd class="kbd">Enter</kbd> and <kbd class="kbd">Space</kbd>.</p>
+{datatable(
+        tid="dt", page_size=8,
+        headers=[("Name", True, ""), ("Email", True, "p-2"), ("Role", True, "p-3"),
+                 ("Status", True, ""), ("Last seen", True, "p-2"), ("Actions", False, "text-end")],
+        body=body,
+        filters=[("status", "All statuses",
+                  [("active", "Active"), ("invited", "Invited"), ("suspended", "Suspended")])],
+        bulk=[("export", "Export", "outline-secondary"), ("delete", "Delete", "outline-danger")],
+        columns=[(3, "Email"), (4, "Role"), (5, "Status"), (6, "Last seen")],
+        empty_html=empty("bi-search", "No people match",
+                         "Try a shorter search, or clear the status filter."),
+        caption="Workspace members, sortable and filterable",
+        extra_actions=btn("Add person", size="sm", icon="bi-plus-lg"))}
+'''
+
+
+def tables_mobile(head):
+    scroll_tbl = table(
+        ["Order", "Customer", "Email", "Items", "Total", "Status", "Placed"],
+        [[f'<span class="u-mono">#4821{i}</span>', n, f'{n.split()[0].lower()}@example.com',
+          str(i + 1), f'<span class="u-num">${(i + 1) * 79}.00</span>',
+          status("Paid", "success"), "04 Sep"]
+         for i, n in enumerate(["Priya Raman", "Marcus Bell", "Ines Costa", "Aoife Byrne"])],
+        cls="table-hover table-scroll")
+
+    priority = '''<div class="table-wrap"><table class="table table-hover t-priority">
+  <caption class="sr-only">Orders with priority columns</caption>
+  <thead><tr>
+    <th scope="col">Order</th><th scope="col" class="p-1">Customer</th>
+    <th scope="col" class="p-2">Items</th><th scope="col" class="p-3">Placed</th>
+    <th scope="col">Total</th></tr></thead>
+  <tbody>
+    <tr><td class="u-mono">#48210</td><td class="p-1">Priya Raman</td><td class="p-2">3</td>
+      <td class="p-3">04 Sep</td><td class="u-num">$284.00</td></tr>
+    <tr><td class="u-mono">#48209</td><td class="p-1">Marcus Bell</td><td class="p-2">1</td>
+      <td class="p-3">04 Sep</td><td class="u-num">$79.00</td></tr>
+    <tr><td class="u-mono">#48208</td><td class="p-1">Ines Costa</td><td class="p-2">5</td>
+      <td class="p-3">03 Sep</td><td class="u-num">$612.50</td></tr>
+  </tbody></table></div>
+<p class="form-hint mt-2">Columns marked <code>p-3</code> drop first, then <code>p-2</code>, then
+  <code>p-1</code>. The order number and the total never leave.</p>'''
+
+    stacked = '''<div class="table-wrap"><table class="table t-stack">
+  <caption class="sr-only">Orders that stack into cards on small screens</caption>
+  <thead><tr><th scope="col">Order</th><th scope="col">Customer</th>
+    <th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Order"><span class="u-mono">#48210</span></td>
+      <td data-label="Customer">Priya Raman</td>
+      <td data-label="Total"><span class="u-num">$284.00</span></td>
+      <td data-label="Status"><span class="status is-success">Paid</span></td></tr>
+    <tr><td data-label="Order"><span class="u-mono">#48209</span></td>
+      <td data-label="Customer">Marcus Bell</td>
+      <td data-label="Total"><span class="u-num">$79.00</span></td>
+      <td data-label="Status"><span class="status is-info">Shipped</span></td></tr>
+  </tbody></table></div>
+<p class="form-hint mt-2">Below 768px each row becomes a card and every cell grows a label from its
+  <code>data-label</code>.</p>'''
+
+    expandable = '''<div class="table-wrap" data-datatable><table class="table table-hover">
+  <caption class="sr-only">Orders with expandable detail rows</caption>
+  <thead><tr><th scope="col" style="width:36px"></th><th scope="col">Order</th>
+    <th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+    <tr><td><button class="row-toggle" aria-expanded="false" aria-label="Show details for order 48210">
+      <i class="bi bi-chevron-down"></i></button></td>
+      <td class="u-mono">#48210</td><td class="u-num">$284.00</td><td><span class="status is-success">Paid</span></td></tr>
+    <tr class="row-detail"><td colspan="4"><div class="row-detail-inner">
+      <div class="detail-grid">
+        <div class="detail-item"><div class="k">Customer</div><div class="v">Priya Raman</div></div>
+        <div class="detail-item"><div class="k">Email</div><div class="v">priya@example.com</div></div>
+        <div class="detail-item"><div class="k">Items</div><div class="v">3</div></div>
+        <div class="detail-item"><div class="k">Placed</div><div class="v">04 Sep 2026</div></div>
+      </div></div></td></tr>
+    <tr><td><button class="row-toggle" aria-expanded="false" aria-label="Show details for order 48209">
+      <i class="bi bi-chevron-down"></i></button></td>
+      <td class="u-mono">#48209</td><td class="u-num">$79.00</td><td><span class="status is-info">Shipped</span></td></tr>
+    <tr class="row-detail"><td colspan="4"><div class="row-detail-inner">
+      <div class="detail-grid">
+        <div class="detail-item"><div class="k">Customer</div><div class="v">Marcus Bell</div></div>
+        <div class="detail-item"><div class="k">Email</div><div class="v">marcus@example.com</div></div>
+        <div class="detail-item"><div class="k">Items</div><div class="v">1</div></div>
+        <div class="detail-item"><div class="k">Placed</div><div class="v">04 Sep 2026</div></div>
+      </div></div></td></tr>
+  </tbody></table></div>'''
+
+    return f'''{head("Mobile table strategies",
+                     "Four answers to the same problem. Narrow your browser to see each one change.")}
+<div class="alert alert-info" role="alert"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+  <div><p class="alert-heading mb-1">There is no single right answer</p>
+  <p class="mb-0">The correct strategy depends on the data. A table of six numeric columns wants
+  horizontal scroll; a table of records people act on wants cards or expandable rows.</p></div></div>
+{card(scroll_tbl, title="A — Horizontal scroll", sub="The identity column stays pinned while the rest scrolls")}
+<div class="mt-3">{card(stacked, title="B — Stacked cards", sub="Best when each row is a record someone acts on")}</div>
+<div class="mt-3">{card(priority, title="C — Priority columns", sub="Drop the least important columns as width shrinks")}</div>
+<div class="mt-3">{card(expandable, title="D — Expandable rows", sub="Show two columns, hide the rest behind a disclosure")}</div>'''
