@@ -572,7 +572,7 @@ def form_layouts(head):
   <div class="col-12 col-md-6"><label class="form-label" for="w1">Workspace name</label>
     <input class="form-control" id="w1" type="text" value="Northwind Labs"></div>
   <div class="col-12 col-md-6"><label class="form-label" for="w2">URL</label>
-    <div class="input-group"><span class="input-group-text">nexus.dev/</span>
+    <div class="input-group"><span class="input-group-text">lumen.dev/</span>
       <input class="form-control" id="w2" type="text" value="northwind"></div></div>
 </div>
 <div class="d-flex gap-2 mt-4">
@@ -587,3 +587,77 @@ def form_layouts(head):
                        ["col-12 col-xl-6", "col-12 col-xl-6"])}</div>
 <div class="mt-3">{row([card(two_col, title="Two column"), card(wizard, title="Multi-step wizard")],
                        ["col-12 col-xl-6", "col-12 col-xl-6"])}</div>'''
+
+
+def form_validation(head):
+    form = '''<form data-validate class="row g-3" data-success-title="Account created"
+      data-success-text="Validation passed. Nothing was sent to a server.">
+  <div class="col-12 col-md-6">
+    <label class="form-label" for="va-name">Full name <span class="text-danger">*</span></label>
+    <input class="form-control" id="va-name" type="text" required minlength="2" data-label="Full name">
+    <div class="invalid-feedback"></div>
+  </div>
+  <div class="col-12 col-md-6">
+    <label class="form-label" for="va-email">Email <span class="text-danger">*</span></label>
+    <input class="form-control" id="va-email" type="email" required data-label="Email">
+    <div class="invalid-feedback"></div>
+    <div class="valid-feedback">That address looks right.</div>
+  </div>
+  <div class="col-12 col-md-6">
+    <label class="form-label" for="va-pw">Password <span class="text-danger">*</span></label>
+    <input class="form-control" id="va-pw" type="password" required minlength="8" data-label="Password">
+    <div class="invalid-feedback"></div>
+    <div class="mt-2" data-strength-for="#va-pw" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+         aria-label="Password strength">
+      <div class="progress"><div class="progress-bar" style="width:0"></div></div>
+      <p class="form-hint mb-0"><span data-strength-label></span></p>
+    </div>
+  </div>
+  <div class="col-12 col-md-6">
+    <label class="form-label" for="va-pw2">Confirm password <span class="text-danger">*</span></label>
+    <input class="form-control" id="va-pw2" type="password" required data-match="#va-pw" data-label="Confirmation">
+    <div class="invalid-feedback"></div>
+  </div>
+  <div class="col-12 col-md-4">
+    <label class="form-label" for="va-seats">Seats</label>
+    <input class="form-control" id="va-seats" type="number" min="1" max="500" value="5">
+    <div class="invalid-feedback"></div>
+  </div>
+  <div class="col-12 col-md-8">
+    <label class="form-label" for="va-slug">Workspace URL</label>
+    <input class="form-control" id="va-slug" type="text" pattern="[a-z0-9-]{3,}"
+           data-pattern-message="Use lower-case letters, numbers and hyphens only." value="northwind-labs">
+    <div class="invalid-feedback"></div>
+  </div>
+  <div class="col-12">
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="va-terms" required>
+      <label class="form-check-label" for="va-terms">I accept the terms of service</label>
+      <div class="invalid-feedback"></div></div>
+  </div>
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Create account</button>
+    <button class="btn btn-outline-secondary" type="reset">Reset</button>
+  </div>
+</form>'''
+
+    notes = '''<ul class="stack-list" style="font-size:var(--fs-sm)">
+  <li class="media-row"><i class="bi bi-1-circle nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main">Nothing is validated while you type the first time. Nagging someone
+      mid-word is not help.</div></li>
+  <li class="media-row"><i class="bi bi-2-circle nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main">On submit, every field is checked and focus moves to the first problem,
+      so a failure below the fold cannot be missed.</div></li>
+  <li class="media-row"><i class="bi bi-3-circle nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main">Once a field is marked, it re-checks as you fix it — the error clears
+      the moment it is true again.</div></li>
+  <li class="media-row"><i class="bi bi-4-circle nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main">Messages say what to do, not what went wrong: “Enter an email address,
+      like name@company.com”.</div></li>
+  <li class="media-row"><i class="bi bi-5-circle nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main">Errors set <code>aria-invalid</code> and sit in a live region, so a
+      screen reader hears them.</div></li>
+</ul>'''
+
+    return f'''{head("Validation", "Try submitting the form empty, then fix it one field at a time.")}
+{row([card(form, title="Create an account"), card(notes, title="How this behaves")],
+     ["col-12 col-xl-7", "col-12 col-xl-5"])}'''
