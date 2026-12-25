@@ -1,0 +1,154 @@
+from parts import (avatar, badge, btn, card, empty, icon_btn, progress, status)
+
+OPEN_EVENT = 'data-bs-toggle="modal" data-bs-target="#event-modal"'
+OPEN_UPLOAD = 'data-bs-toggle="modal" data-bs-target="#upload-modal"'
+
+def mail(head):
+    folders = [
+        ("bi-inbox", "Inbox", "12", True), ("bi-star", "Starred", "", False),
+        ("bi-send", "Sent", "", False), ("bi-file-earmark", "Drafts", "3", False),
+        ("bi-exclamation-octagon", "Spam", "", False), ("bi-trash", "Trash", "", False),
+    ]
+    folder_html = "".join(
+        f'<a class="mail-folder{" active" if active else ""}" href="#">'
+        f'<i class="bi {icon}" aria-hidden="true"></i><span>{name}</span>'
+        + (f'<span class="nav-count">{count}</span>' if count else "")
+        + "</a>" for icon, name, count, active in folders
+    )
+
+    labels = "".join(
+        f'<a class="mail-folder" href="#"><span class="badge-dot badge-{tone}"></span><span>{name}</span></a>'
+        for name, tone in [("Customers", "success"), ("Billing", "warning"),
+                           ("Engineering", "info"), ("Recruiting", "primary")]
+    )
+
+    messages = [
+        ("DR", "Dana Reyes", "Deploy window for 4.2",
+         "The canary looked clean for twenty minutes, so I opened it to everyone.", "09:24", True, True),
+        ("NW", "Northwind Labs", "Re: Enterprise contract", "Legal came back with two changes to the DPA — both minor.",
+         "08:51", True, False),
+        ("MB", "Marcus Bell", "Helix pricing follow-up", "They want the annual figure before Thursday's call.",
+         "Yesterday", False, True),
+        ("IC", "Ines Costa", "Invoice INV-2214 tax rate", "Can we confirm the rate before this goes out to Northwind?",
+         "Yesterday", False, False),
+        ("AB", "Aoife Byrne", "Design review notes", "Three things on the empty states, one on the mobile table.",
+         "Tue", False, False),
+        ("TV", "Tomás Vidal", "Search latency postmortem", "Root cause was the replica reindex, not the query planner.",
+         "Tue", False, False),
+        ("SY", "Sync Bot", "Nightly backup complete", "1.8 TB written, verified, 0 errors.", "Mon", False, False),
+    ]
+
+    msg_html = ""
+    for i, (init, who, subject, excerpt, when, unread, starred) in enumerate(messages):
+        msg_html += f'''<li class="mail-item{" is-unread" if unread else ""}{" is-active" if i == 0 else ""}">
+  <input class="form-check-input" type="checkbox" aria-label="Select message from {who}">
+  <button type="button" class="mail-star{" is-on" if starred else ""}" aria-label="Star this message" aria-pressed="{"true" if starred else "false"}">
+    <i class="bi bi-star{"-fill" if starred else ""}" aria-hidden="true"></i></button>
+  <a class="mail-excerpt" href="#">
+    <span class="mail-from">{who}</span>
+    <span class="mail-subject u-truncate">{subject}</span>
+    <span class="u-truncate u-muted d-none d-md-inline"> — {excerpt}</span>
+    <span class="mail-time">{when}</span>
+  </a>
+</li>'''
+
+    return f'''{head("Mail", "Shared team inbox.",
+                     actions=btn("Compose", icon="bi-pencil-square", attrs='data-bs-toggle="modal" data-bs-target="#compose-modal"'))}
+
+<div class="app-frame-3">
+  <aside class="app-pane" aria-label="Folders">
+    <div class="app-pane-head">
+      <span class="fw-semibold">Folders</span>
+    </div>
+    <div class="app-pane-body p-2">
+      {folder_html}
+      <div class="nav-section mt-3"><span class="nav-section-title">Labels</span></div>
+      {labels}
+      <div class="mt-3 p-2">
+        <div class="d-flex justify-content-between mb-1" style="font-size:var(--fs-xs)">
+          <span class="u-muted">Storage</span><span class="u-num">6.4 / 15 GB</span>
+        </div>
+        {progress(43)}
+      </div>
+    </div>
+  </aside>
+
+  <section class="app-pane" aria-label="Message list">
+    <div class="app-pane-head">
+      <input class="form-control form-control-sm" type="search" placeholder="Search mail…" aria-label="Search mail">
+      {icon_btn("bi-arrow-clockwise", "Refresh")}
+    </div>
+    <div class="app-pane-body">
+      <ul class="stack-list mb-0">{msg_html}</ul>
+    </div>
+  </section>
+
+  <article class="app-pane" aria-label="Message">
+    <div class="app-pane-head">
+      <button type="button" class="pane-back btn btn-ghost btn-icon d-xl-none" aria-label="Back to messages">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+      <span class="fw-semibold u-truncate">Deploy window for 4.2</span>
+      <span class="ms-auto d-flex gap-1">
+        {icon_btn("bi-archive", "Archive")}{icon_btn("bi-trash", "Delete")}{icon_btn("bi-three-dots", "More")}
+      </span>
+    </div>
+    <div class="app-pane-body p-4">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        {avatar("DR", cls="avatar-lg avatar-primary")}
+        <div>
+          <div class="fw-semibold">Dana Reyes</div>
+          <div class="u-muted" style="font-size:var(--fs-sm)">to Platform team · 09:24</div>
+        </div>
+        <span class="ms-auto">{badge("Engineering", "info")}</span>
+      </div>
+      <p>Morning — the 4.2 canary held at 5% of traffic for twenty minutes with no change in error rate
+         or p99, so I opened it to everyone at 09:10.</p>
+      <p>Two things worth watching today:</p>
+      <ul>
+        <li>Search latency briefly touched 400ms during the replica reindex. It settled on its own,
+            but I have left an alert in place until tomorrow.</li>
+        <li>The billing migration is still behind a flag. Ines wants one more pass at the invoice
+            totals before we turn it on.</li>
+      </ul>
+      <p>Rollback is one command if anything moves — the previous build is still warm.</p>
+      <p class="u-muted mb-0">— Dana</p>
+
+      <div class="mt-4 pt-4 border-top">
+        <label class="form-label" for="mail-reply">Reply</label>
+        <textarea class="form-control" id="mail-reply" rows="3" placeholder="Write a reply…"></textarea>
+        <div class="d-flex gap-2 mt-2">
+          {btn("Send reply", icon="bi-send")}
+          {icon_btn("bi-paperclip", "Attach a file")}
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="modal fade" id="compose-modal" tabindex="-1" aria-labelledby="compose-title" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="compose-title">New message</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form data-validate data-success-title="Message sent">
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label" for="c-to">To</label>
+            <input class="form-control" type="email" id="c-to" required placeholder="name@company.com">
+            <div class="invalid-feedback"></div></div>
+          <div class="mb-3"><label class="form-label" for="c-sub">Subject</label>
+            <input class="form-control" type="text" id="c-sub" required>
+            <div class="invalid-feedback"></div></div>
+          <div><label class="form-label" for="c-body">Message</label>
+            <textarea class="form-control" id="c-body" rows="8"></textarea></div>
+        </div>
+        <div class="modal-footer">
+          {icon_btn("bi-paperclip", "Attach a file")}
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Save draft</button>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-send" aria-hidden="true"></i>Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>'''
