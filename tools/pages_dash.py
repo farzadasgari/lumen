@@ -159,3 +159,66 @@ def ecommerce(head):
 <div class="mt-3 mt-xl-4">
 {row([orders, inventory], ["col-12 col-xl-8", "col-12 col-xl-4"])}
 </div>'''
+
+
+def crm(head):
+    metrics = grid([
+        metric("Open leads", "0", delta="14 new", dir_="up", note="This week", icon="bi-person-lines-fill",
+               count_to="248"),
+        metric("Deals in play", "0", delta="6.1%", dir_="up", note="Weighted pipeline", icon="bi-briefcase",
+               count_to="1240000", prefix="$", compact=True),
+        metric("Win rate", "0", delta="2.4pt", dir_="up", note="Trailing quarter", icon="bi-trophy",
+               count_to="31", suffix="%"),
+        metric("Avg. cycle", "0", delta="3 days", dir_="down", note="Faster than last quarter",
+               icon="bi-hourglass-split", count_to="42", suffix=" days"),
+    ], 4)
+
+    pipeline = chart("chart-pipeline", title="Pipeline by stage",
+                     sub="Weighted value in each stage", height="chart-h-lg")
+
+    stages = card(ranked([
+        ("Qualified", 420000, "$420k"),
+        ("Discovery", 310000, "$310k"),
+        ("Proposal", 268000, "$268k"),
+        ("Negotiation", 180000, "$180k"),
+        ("Closing", 62000, "$62k"),
+    ]), title="Stage value", sub="Weighted")
+
+    deals = card(f'''<div class="table-wrap">
+<table class="table table-hover">
+  <caption class="sr-only">Deals closing soon</caption>
+  <thead><tr><th scope="col">Deal</th><th scope="col" class="p-2">Owner</th>
+    <th scope="col">Value</th><th scope="col" class="p-3">Stage</th><th scope="col">Close</th></tr></thead>
+  <tbody>
+    <tr><td><span class="fw-medium">Northwind renewal</span></td><td class="p-2">{avatar("DR", cls="avatar-xs")} Dana</td>
+        <td class="u-num">$142,000</td><td class="p-3">{badge("Negotiation", "info")}</td><td class="u-muted">12 Sep</td></tr>
+    <tr><td><span class="fw-medium">Helix Systems expansion</span></td><td class="p-2">{avatar("MB", cls="avatar-xs")} Marcus</td>
+        <td class="u-num">$88,500</td><td class="p-3">{badge("Proposal", "warning")}</td><td class="u-muted">18 Sep</td></tr>
+    <tr><td><span class="fw-medium">Corvus migration</span></td><td class="p-2">{avatar("IC", cls="avatar-xs")} Ines</td>
+        <td class="u-num">$64,000</td><td class="p-3">{badge("Discovery", "")}</td><td class="u-muted">30 Sep</td></tr>
+    <tr><td><span class="fw-medium">Brightline pilot</span></td><td class="p-2">{avatar("TV", cls="avatar-xs")} Tomás</td>
+        <td class="u-num">$21,400</td><td class="p-3">{badge("Qualified", "success")}</td><td class="u-muted">04 Oct</td></tr>
+  </tbody></table></div>''', title="Closing this month",
+                 actions=btn("All deals", variant="link", size="xs", href="#"))
+
+    tasks = card(f'''<ul class="stack-list">
+  <li class="media-row"><span class="form-check mb-0"><input class="form-check-input" type="checkbox" id="crm-t1" aria-label="Complete task"></span>
+    <div class="media-row-main"><div class="media-row-title">Send the Northwind security packet</div>
+    <div class="media-row-sub">Due today · Dana Reyes</div></div><div class="media-row-end">{badge("High", "danger")}</div></li>
+  <li class="media-row"><span class="form-check mb-0"><input class="form-check-input" type="checkbox" id="crm-t2" aria-label="Complete task"></span>
+    <div class="media-row-main"><div class="media-row-title">Follow up with Helix on pricing</div>
+    <div class="media-row-sub">Due tomorrow · Marcus Bell</div></div><div class="media-row-end">{badge("Medium", "warning")}</div></li>
+  <li class="media-row"><span class="form-check mb-0"><input class="form-check-input" type="checkbox" id="crm-t3" aria-label="Complete task"></span>
+    <div class="media-row-main"><div class="media-row-title">Schedule Corvus technical review</div>
+    <div class="media-row-sub">Due Friday · Ines Costa</div></div><div class="media-row-end">{badge("Low", "")}</div></li>
+</ul>''', title="My tasks", sub="Next three days")
+
+    return f'''{head("CRM", "Leads, pipeline and the work in front of the team.",
+                     actions=f"{btn('Import leads', variant='outline-secondary', icon='bi-upload')} {btn('New deal', icon='bi-plus-lg')}")}
+{metrics}
+<div class="mt-3 mt-xl-4">
+{row([pipeline, stages], ["col-12 col-xl-8", "col-12 col-xl-4"])}
+</div>
+<div class="mt-3 mt-xl-4">
+{row([deals, tasks], ["col-12 col-xl-7", "col-12 col-xl-5"])}
+</div>'''
