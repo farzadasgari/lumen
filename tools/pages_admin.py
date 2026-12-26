@@ -291,3 +291,120 @@ def product_detail(head):
 {row([gallery, card(info)], ["col-12 col-lg-5", "col-12 col-lg-7"])}
 <div class="mt-3 mt-xl-4">{row([perf, card(reviews, title="Reviews", sub="4.6 average from 84 reviews")],
                                ["col-12 col-xl-7", "col-12 col-xl-5"])}</div>'''
+
+
+def orders(head):
+    data = [
+        ("48210", "Priya Raman", 3, "284.00", "Paid", "success", "04 Sep"),
+        ("48209", "Marcus Bell", 1, "79.00", "Shipped", "info", "04 Sep"),
+        ("48208", "Ines Costa", 5, "612.50", "Pending", "warning", "03 Sep"),
+        ("48207", "Tomás Vidal", 2, "158.00", "Refunded", "danger", "03 Sep"),
+        ("48206", "Aoife Byrne", 4, "430.00", "Paid", "success", "02 Sep"),
+        ("48205", "Mei Kwan", 1, "249.00", "Shipped", "info", "02 Sep"),
+        ("48204", "Sofia Nunes", 7, "884.00", "Paid", "success", "01 Sep"),
+        ("48203", "Lars Kohl", 2, "118.00", "Pending", "warning", "01 Sep"),
+    ]
+    trs = "".join(f'''<tr data-status="{s.lower()}">
+  {row_check("order " + o)}
+  <td><a href="invoice-detail.html" class="u-mono fw-medium">#{o}</a></td>
+  <td class="p-1">{c}</td>
+  <td class="p-2 u-num">{n}</td>
+  <td class="u-num" data-sort="{t}">${t}</td>
+  <td>{status(s, tone)}</td>
+  <td class="p-3 u-muted">{d}</td>
+</tr>''' for o, c, n, t, s, tone, d in data)
+
+    return f'''{head("Orders", "Everything customers have bought.",
+                     actions=f'{btn("Export", variant="outline-secondary", icon="bi-download")} {btn("New order", icon="bi-plus-lg")}')}
+{grid([
+        metric("Orders", "0", delta="6.2%", dir_="up", note="Last 30 days", icon="bi-bag-check", count_to="3184"),
+        metric("Revenue", "$0", delta="9.8%", dir_="up", note="Last 30 days", icon="bi-currency-dollar",
+               count_to="142880", prefix="$", compact=True),
+        metric("Avg. order", "$0", delta="2.1%", dir_="up", note="Last 30 days", icon="bi-receipt",
+               count_to="45", prefix="$"),
+        metric("Awaiting action", "0", note="Pending or disputed", icon="bi-hourglass-split", count_to="18"),
+    ], 4)}
+{datatable(
+        tid="o", page_size=8, table_cls="table-hover t-priority",
+        headers=[("Order", True, ""), ("Customer", True, "p-1"), ("Items", True, "p-2"),
+                 ("Total", True, ""), ("Status", True, ""), ("Placed", True, "p-3")],
+        body=trs,
+        filters=[("status", "All statuses",
+                  [("paid", "Paid"), ("shipped", "Shipped"), ("pending", "Pending"),
+                   ("refunded", "Refunded")])],
+        bulk=[("export", "Export", "outline-secondary"), ("fulfil", "Mark fulfilled", "outline-secondary")],
+        empty_html=empty("bi-bag", "No orders match", "Try a different search or status filter."),
+        caption="Customer orders")}
+'''
+
+
+def invoice(head):
+    lines = [
+        ("Atlas Mechanical Keyboard", "ATL-884", 1, "189.00", "189.00"),
+        ("Lumen Key Switch Set", "LUM-006", 2, "24.00", "48.00"),
+        ("Orbit Cable Tray", "ORB-118", 1, "39.00", "39.00"),
+        ("Express shipping", "SHIP-EX", 1, "12.00", "12.00"),
+    ]
+    trs = "".join(f'''<tr><td><span class="fw-medium">{n}</span><br>
+  <span class="u-mono u-subtle" style="font-size:var(--fs-xs)">{s}</span></td>
+  <td class="text-center u-num">{q}</td><td class="text-end u-num">${p}</td>
+  <td class="text-end u-num">${t}</td></tr>''' for n, s, q, p, t in lines)
+
+    return f'''{head("Invoice INV-2214", "Northwind Labs",
+                     actions=btn("Print", variant="outline-secondary", icon="bi-printer",
+                                 attrs='data-action="print"') + " " + btn("Send invoice", icon="bi-send"))}
+
+<div class="invoice-sheet card">
+  <div class="card-body">
+    <div class="invoice-head">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="brand-mark">N</span>
+          <span class="fw-semibold" style="font-size:var(--fs-lg)">LUMEN</span>
+        </div>
+        <p class="u-muted mb-0" style="font-size:var(--fs-sm)">14 Harcourt Street<br>Dublin 2, D02 XY45<br>Ireland</p>
+      </div>
+      <div class="text-end">
+        <h2 class="h4 mb-1">Invoice</h2>
+        <p class="u-mono mb-1">INV-2214</p>
+        {status("Sent", "info")}
+      </div>
+    </div>
+
+    <div class="invoice-parties">
+      <div>
+        <p class="invoice-party-label">Billed to</p>
+        <p class="fw-semibold mb-1">Northwind Labs</p>
+        <p class="u-muted mb-0" style="font-size:var(--fs-sm)">88 Kingsway<br>London WC2B 6AA<br>United Kingdom</p>
+      </div>
+      <div>
+        <p class="invoice-party-label">Details</p>
+        <div class="detail-item"><div class="k">Issued</div><div class="v">29 August 2026</div></div>
+        <div class="detail-item"><div class="k">Due</div><div class="v">12 September 2026</div></div>
+        <div class="detail-item"><div class="k">Terms</div><div class="v">Net 14</div></div>
+      </div>
+    </div>
+
+    <div class="table-wrap mt-4">
+      <table class="table t-stack">
+        <caption class="sr-only">Invoice line items</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col" class="text-center">Qty</th>
+          <th scope="col" class="text-end">Unit</th><th scope="col" class="text-end">Amount</th></tr></thead>
+        <tbody>{trs}</tbody>
+      </table>
+    </div>
+
+    <div class="invoice-totals">
+      <div class="invoice-total-row"><span>Subtotal</span><span class="u-num">$288.00</span></div>
+      <div class="invoice-total-row"><span>Discount (10%)</span><span class="u-num">−$28.80</span></div>
+      <div class="invoice-total-row"><span>VAT (23%)</span><span class="u-num">$59.62</span></div>
+      <div class="invoice-total-row is-grand"><span>Total due</span><span class="u-num">$318.82</span></div>
+    </div>
+
+    <div class="mt-4 pt-4 border-top">
+      <p class="invoice-party-label">Notes</p>
+      <p class="u-muted mb-0" style="font-size:var(--fs-sm)">Payment by bank transfer to IE29 AIBK 9311 5212 3456 78.
+        Please quote INV-2214 as the reference. Late payments accrue interest at 8% above the ECB rate.</p>
+    </div>
+  </div>
+</div>'''
