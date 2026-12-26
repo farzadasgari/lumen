@@ -909,3 +909,54 @@ def maps(head):
         card(heat, title="Demand overlay", sub="Pulse marks the busiest regions"),
         locations,
     ], ["col-12 col-xl-7", "col-12 col-xl-5"])}</div>'''
+
+
+def responsive_lab(head):
+    widths = [320, 375, 430, 768, 1024, 1440]
+    buttons = "".join(
+        f'<button type="button" class="seg-btn{" active" if w == 375 else ""}" data-viewport="{w}" '
+        f'aria-pressed="{"true" if w == 375 else "false"}">{w}</button>' for w in widths)
+
+    return f'''{head("Responsive lab", "Preview any page of this template at a real device width.")}
+<section class="card">
+  <div class="card-header flex-wrap gap-2">
+    <div class="seg" role="group" aria-label="Viewport width" id="vp-widths">{buttons}</div>
+    <div class="card-actions">
+      <select class="form-select form-select-sm" id="vp-page" aria-label="Page to preview" style="max-width:240px">
+        <option value="../../index.html">Analytics dashboard</option>
+        <option value="../dashboards/ai.html">AI dashboard</option>
+        <option value="../applications/kanban.html">Kanban board</option>
+        <option value="../applications/chat.html">Chat</option>
+        <option value="../tables/data-table.html">Data table</option>
+        <option value="../tables/mobile.html">Mobile table strategies</option>
+        <option value="../forms/elements.html">Form controls</option>
+        <option value="../e-commerce/invoice-detail.html">Invoice</option>
+        <option value="../authentication/login.html">Sign in</option>
+      </select>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="viewport-bar">
+      <span class="u-mono" id="vp-label">375 × 812</span>
+      <span class="u-subtle">iPhone-class width</span>
+    </div>
+    <div class="viewport-frame" id="vp-frame" style="width:375px">
+      <iframe id="vp-iframe" src="../../index.html" title="Responsive preview" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="mt-3">{card('''
+<p class="u-muted">Every page in this template was designed at these widths rather than scaled down
+   from the desktop layout. Three things change structurally, not just visually:</p>
+<ul class="stack-list" style="font-size:var(--fs-sm)">
+  <li class="media-row"><i class="bi bi-1-circle nav-icon"></i>
+    <div class="media-row-main">The sidebar stops being a rail and becomes an overlay with a backdrop,
+      a focus trap and Escape-to-close — a dialog in every way that matters to a keyboard user.</div></li>
+  <li class="media-row"><i class="bi bi-2-circle nav-icon"></i>
+    <div class="media-row-main">Three-pane applications collapse to one pane with explicit back
+      navigation, because a shrunken three-pane layout is unusable at 375px.</div></li>
+  <li class="media-row"><i class="bi bi-3-circle nav-icon"></i>
+    <div class="media-row-main">Each table picks a strategy that suits its data: scroll, stack,
+      priority columns or expandable rows.</div></li>
+</ul>''', title="What actually changes")}</div>'''
