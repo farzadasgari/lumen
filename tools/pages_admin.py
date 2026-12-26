@@ -960,3 +960,50 @@ def responsive_lab(head):
     <div class="media-row-main">Each table picks a strategy that suits its data: scroll, stack,
       priority columns or expandable rows.</div></li>
 </ul>''', title="What actually changes")}</div>'''
+
+
+def system_status(head):
+    services = [
+        ("API", "Operational", "success", 99.98),
+        ("Database", "Operational", "success", 99.99),
+        ("Object storage", "Operational", "success", 99.97),
+        ("Authentication", "Operational", "success", 100.0),
+        ("Email delivery", "Degraded", "warning", 98.42),
+        ("Search", "Operational", "success", 99.61),
+    ]
+
+    def bars(seed):
+        out = ""
+        for i in range(60):
+            v = (seed * 7 + i * 13) % 100
+            tone = "is-down" if v > 96 else ("is-warn" if v > 90 else "is-ok")
+            out += f'<span class="{tone}"></span>'
+        return f'<div class="uptime-bar" aria-hidden="true">{out}</div>'
+
+    rows_ = "".join(f'''<div class="card mb-3"><div class="card-body">
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <span class="fw-semibold">{n}</span>
+    <span class="ms-auto d-flex align-items-center gap-3">
+      <span class="u-num u-muted" style="font-size:var(--fs-sm)">{u}% uptime</span>
+      {status(s, t)}</span>
+  </div>
+  {bars(i + 1)}
+  <div class="d-flex justify-content-between u-subtle mt-1" style="font-size:var(--fs-xs)">
+    <span>60 days ago</span><span>Today</span></div>
+</div></div>''' for i, (n, s, t, u) in enumerate(services))
+
+    incidents = card(timeline([
+        ("bi-exclamation-triangle", "warning", "Email delivery delayed",
+         "Our provider is throttling outbound mail. Messages are queued, not lost.", "Investigating · 40 minutes ago"),
+        ("bi-check2", "success", "Search latency resolved",
+         "A replica finished reindexing and p99 returned to 120ms.", "Resolved · yesterday"),
+        ("bi-check2", "success", "Scheduled maintenance complete",
+         "Database upgraded to 16.4 with no downtime.", "Completed · 28 Aug"),
+    ]), title="Recent incidents")
+
+    return f'''{head("System status", "Live health of every service.",
+                     actions=btn("Subscribe to updates", variant="outline-secondary", icon="bi-bell"))}
+<div class="alert alert-warning" role="alert"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+  <div><p class="alert-heading mb-1">One service is degraded</p>
+  <p class="mb-0">Email delivery is slower than usual. Everything else is operating normally.</p></div></div>
+{row([f'<div>{rows_}</div>', incidents], ["col-12 col-xl-7", "col-12 col-xl-5"])}'''
