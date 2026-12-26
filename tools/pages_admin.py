@@ -701,3 +701,49 @@ def colors(head):
   {status("Operational", "success")}{status("Degraded", "warning")}{status("Down", "danger")}
   {status("Shipped", "info")}{status("Draft", "")}
 </div>""", title="How colour carries meaning")}</div>'''
+
+
+def typography(head):
+    scale = "".join(f'''<div class="token-row">
+  <span class="token-name u-mono">{v}</span>
+  <span style="font-size:var({v});line-height:1.2;font-weight:{w}">{s}</span>
+</div>''' for v, s, w in [
+        ("--fs-4xl", "Display", 700), ("--fs-3xl", "Heading 1", 700),
+        ("--fs-2xl", "Heading 2", 600), ("--fs-xl", "Heading 3", 600),
+        ("--fs-lg", "Heading 4", 600), ("--fs-md", "Body text", 400),
+        ("--fs-sm", "Small text", 400), ("--fs-xs", "Caption", 400),
+        ("--fs-2xs", "Micro label", 500),
+    ])
+
+    samples = '''<h1>The quick brown fox</h1>
+<h2>Jumps over the lazy dog</h2>
+<h3>Pack my box with five dozen jugs</h3>
+<p>Body copy is set in IBM Plex Sans at a measure of roughly 70 characters, which is where prose stays
+   comfortable to read. Line height is looser than a heading needs because the eye has further to travel
+   back to the start of the next line.</p>
+<p><small class="u-muted">Small text carries captions, hints and metadata.</small></p>
+<blockquote class="blockquote"><p>A dashboard is read at a glance, so its type has to work at a
+   glance too.</p></blockquote>
+<p>Inline <code>code</code> and <a href="#">links</a> sit inside body copy without disturbing the line.</p>
+<p class="u-num">Tabular figures: 1,284,300 · 09/27 · $318.82 · 148ms</p>'''
+
+    return f'''{head("Typography", "One family for the interface, one for anything machine-readable.")}
+{row([
+        card(scale, title="Type scale", sub="Nine steps, fluid where it earns it"),
+        card(samples, title="In use"),
+    ], ["col-12 col-xl-5", "col-12 col-xl-7"])}
+<div class="mt-3">{card(f"""
+<div class="row g-4">
+  <div class="col-12 col-md-6">
+    <p class="form-label">IBM Plex Sans — the interface</p>
+    <p style="font-size:var(--fs-lg)">Sidebar labels, headings, body copy, buttons, form fields.</p>
+    <p class="u-muted mb-0">Chosen because it was drawn for screens and for data-heavy software, and
+       because its numerals stay distinct at 12px where most grotesques blur.</p>
+  </div>
+  <div class="col-12 col-md-6">
+    <p class="form-label">IBM Plex Mono — machine-readable content</p>
+    <p class="u-mono" style="font-size:var(--fs-lg)">SKU ATL-884 · nx_live_8f2a…4c91</p>
+    <p class="u-muted mb-0">Reserved for figures in tables, identifiers, keys, timings and code —
+       anywhere character alignment does real work. Never used decoratively.</p>
+  </div>
+</div>""", title="The two families")}</div>'''
