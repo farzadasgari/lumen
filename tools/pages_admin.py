@@ -819,3 +819,41 @@ def icons(head):
 
     return f'''{head("Icons", "Bootstrap Icons, used consistently. Every icon has a text label or an aria-label.")}
 {out}'''
+
+
+def charts_page(head):
+    ids = [
+        ("chart-line", "Line", "Trend over time"),
+        ("chart-area", "Area", "Trend with volume"),
+        ("chart-bar", "Bar", "Comparison across categories"),
+        ("chart-hbar", "Horizontal bar", "Comparison with long labels"),
+        ("chart-pie", "Pie", "Parts of a whole, few slices"),
+        ("chart-doughnut", "Doughnut", "Parts of a whole, with a centre"),
+        ("chart-radar", "Radar", "Several axes at once"),
+        ("chart-polar", "Polar area", "Magnitude around a circle"),
+        ("chart-scatter", "Scatter", "Correlation between two values"),
+        ("chart-bubble", "Bubble", "Correlation with a third dimension"),
+        ("chart-mixed", "Mixed", "Bars and a line together"),
+    ]
+    cards_ = [chart(i, title=n, sub=d, height="chart-h-sm") for i, n, d in ids]
+
+    spark = card('''<div class="row g-3">
+  <div class="col-6 col-md-3"><p class="metric-label mb-1">Revenue</p>
+    <canvas data-spark="30,34,33,38,40,44,42,48,51,55,58,62" height="40"></canvas></div>
+  <div class="col-6 col-md-3"><p class="metric-label mb-1">Sessions</p>
+    <canvas data-spark="60,58,59,55,54,52,53,49,48,47,45,44" height="40"></canvas></div>
+  <div class="col-6 col-md-3"><p class="metric-label mb-1">Signups</p>
+    <canvas data-spark="12,14,15,14,17,19,18,22,24,23,26,29" height="40"></canvas></div>
+  <div class="col-6 col-md-3"><p class="metric-label mb-1">Errors</p>
+    <canvas data-spark="18,16,17,14,13,14,11,10,9,8,8,6" height="40"></canvas></div>
+</div>''', title="Sparklines",
+                 sub="Drawn straight to canvas — a dashboard row can carry a dozen without a chart instance each")
+
+    return f'''{head("Charts", "Every chart follows the theme. Switch palette, mode or style and watch.")}
+<div class="alert alert-info" role="alert"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+  <div><p class="alert-heading mb-1">Try it</p>
+  <p class="mb-0">Change the palette in the customizer: series colours are derived from the active
+  primary, so they stay related to the theme instead of dropping in a stock ramp. Switch to neon and
+  the strokes and arcs pick up a canvas glow.</p></div></div>
+{spark}
+<div class="mt-3">{row(cards_, ["col-12 col-md-6 col-xl-4"] * len(cards_))}</div>'''
