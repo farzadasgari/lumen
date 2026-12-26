@@ -1007,3 +1007,55 @@ def system_status(head):
   <div><p class="alert-heading mb-1">One service is degraded</p>
   <p class="mb-0">Email delivery is slower than usual. Everything else is operating normally.</p></div></div>
 {row([f'<div>{rows_}</div>', incidents], ["col-12 col-xl-7", "col-12 col-xl-5"])}'''
+
+
+def notifications(head):
+    def item(icon, tone, title, text, when, unread):
+        return f'''<li class="media-row{" is-unread" if unread else ""}">
+  <span class="timeline-marker is-{tone}"><i class="bi {icon}" aria-hidden="true"></i></span>
+  <div class="media-row-main">
+    <div class="media-row-title">{title}</div>
+    <div class="u-muted" style="font-size:var(--fs-sm)">{text}</div>
+    <time class="timeline-time">{when}</time>
+  </div>
+  <div class="media-row-end">
+    {'<span class="nav-dot" title="Unread"></span>' if unread else ''}
+    {icon_btn("bi-x", "Dismiss this notification")}
+  </div>
+</li>'''
+
+    today = "".join([
+        item("bi-rocket-takeoff", "primary", "Dana Reyes approved your deploy",
+             "Release 4.2 went to 100% of traffic.", "4 minutes ago", True),
+        item("bi-bag-check", "success", "Order #48210 needs a refund decision",
+             "Priya Raman requested a return within the window.", "22 minutes ago", True),
+        item("bi-exclamation-triangle", "warning", "Email delivery is degraded",
+             "Outbound mail is queued while our provider throttles.", "40 minutes ago", True),
+    ])
+    earlier = "".join([
+        item("bi-person-plus", "info", "Jonas Weber accepted your invitation",
+             "They joined as a Member on Northwind Labs.", "Yesterday", False),
+        item("bi-key", "info", "Production API key rotated",
+             "The previous key was revoked immediately.", "Yesterday", False),
+        item("bi-credit-card", "warning", "Card ending 4242 expires soon",
+             "Update it before 09/27 to avoid a failed charge.", "3 days ago", False),
+        item("bi-check2-circle", "success", "Nightly backup verified",
+             "1.8 TB written with zero errors.", "4 days ago", False),
+    ])
+
+    return f'''{head("Notifications", "Everything that happened, newest first.",
+                     actions=f'{btn("Mark all read", variant="outline-secondary", icon="bi-check2-all")} '
+                             f'{btn("Settings", variant="ghost", icon="bi-gear", href="../settings/general.html")}')}
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <span class="chip chip-active">All</span><span class="chip">Unread</span>
+  <span class="chip">Deploys</span><span class="chip">Billing</span><span class="chip">Team</span>
+</div>
+{row([
+        card(f'<ul class="stack-list mb-0">{today}</ul>', title="Today", flush=False)
+        + '<div class="mb-3"></div>'
+        + card(f'<ul class="stack-list mb-0">{earlier}</ul>', title="Earlier"),
+        card(empty("bi-bell-slash", "Nothing muted",
+                   "Notifications you mute will collect here so they stay out of the main list.",
+                   btn("Manage muted topics", variant="outline-secondary", size="sm")),
+             title="Muted"),
+    ], ["col-12 col-xl-8", "col-12 col-xl-4"])}'''
