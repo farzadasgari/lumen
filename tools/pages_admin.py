@@ -525,3 +525,71 @@ def settings_security(head):
     return f'''{head("Security", "Account protection and recent access.")}
 {row([score, checks], ["col-12 col-xl-4", "col-12 col-xl-8"])}
 <div class="mt-3 mt-xl-4">{row([history], ["col-12"])}</div>'''
+
+
+def settings_billing(head):
+    plans = grid([
+        card(f'''<p class="metric-label mb-2">Starter</p>
+<p class="metric-value mb-1">$9<small class="u-muted" style="font-size:var(--fs-md)">/user/mo</small></p>
+<p class="u-muted mb-3">For small teams finding their feet.</p>
+<ul class="stack-list mb-3" style="font-size:var(--fs-sm)">
+  <li class="media-row"><i class="bi bi-check2 text-success"></i> Up to 10 members</li>
+  <li class="media-row"><i class="bi bi-check2 text-success"></i> 20 GB storage</li>
+  <li class="media-row"><i class="bi bi-check2 text-success"></i> Community support</li>
+</ul>{btn("Downgrade", variant="outline-secondary", cls="w-100")}'''),
+        card(f'''<div class="d-flex justify-content-between align-items-start mb-2">
+  <p class="metric-label mb-0">Team</p>{badge("Current plan", "primary")}</div>
+<p class="metric-value mb-1">$29<small class="u-muted" style="font-size:var(--fs-md)">/user/mo</small></p>
+<p class="u-muted mb-3">For teams that ship together.</p>
+<ul class="stack-list mb-3" style="font-size:var(--fs-sm)">
+  <li class="media-row"><i class="bi bi-check2 text-success"></i> Unlimited members</li>
+  <li class="media-row"><i class="bi bi-check2 text-success"></i> 200 GB storage</li>
+  <li class="media-row"><i class="bi bi-check2 text-success"></i> Priority support</li>
+</ul>{btn("Your plan", variant="outline-secondary", cls="w-100", attrs="disabled")}''', cls="card-accent"),
+        card(f'''<p class="metric-label mb-2">Enterprise</p>
+<p class="metric-value mb-1">Custom</p>
+<p class="u-muted mb-3">SSO, audit logs and a signed DPA.</p>
+<ul class="stack-list mb-3" style="font-size:var(--fs-sm)">
+  <li class="media-row"><i class="bi bi-check2 text-success"></i> SAML single sign-on</li>
+  <li class="media-row"><i class="bi bi-check2 text-success"></i> Unlimited storage</li>
+  <li class="media-row"><i class="bi bi-check2 text-success"></i> 99.95% uptime SLA</li>
+</ul>{btn("Talk to sales", cls="w-100")}'''),
+    ], 3)
+
+    usage = card(f'''<div class="row g-4">
+  <div class="col-12 col-md-4">{progress(62, label="Seats — 248 of 400")}</div>
+  <div class="col-12 col-md-4">{progress(32, label="Storage — 64 of 200 GB")}</div>
+  <div class="col-12 col-md-4">{progress(88, label="API calls — 4.4M of 5M")}</div>
+</div>''', title="Usage this period", sub="Resets on 1 October")
+
+    methods = card(f'''<ul class="stack-list">
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-credit-card-2-front"></i></span>
+    <div class="media-row-main"><div class="media-row-title">Visa ending 4242</div>
+      <div class="media-row-sub">Expires 09/27</div></div>
+    <div class="media-row-end">{badge("Default", "primary")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-bank"></i></span>
+    <div class="media-row-main"><div class="media-row-title">SEPA direct debit</div>
+      <div class="media-row-sub">IE29 •••• 5678</div></div>
+    <div class="media-row-end">{btn("Make default", variant="ghost", size="xs")}</div></li>
+</ul>''', title="Payment methods",
+                   actions=btn("Add method", variant="outline-secondary", size="sm", icon="bi-plus-lg"))
+
+    invoices = card(f'''<div class="table-wrap"><table class="table table-hover t-stack">
+  <caption class="sr-only">Billing history</caption>
+  <thead><tr><th scope="col">Invoice</th><th scope="col">Date</th>
+    <th scope="col">Amount</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+  <tbody>''' + "".join(f'''<tr><td data-label="Invoice" class="u-mono">{n}</td>
+    <td data-label="Date" class="u-muted">{d}</td><td data-label="Amount" class="u-num">{a}</td>
+    <td data-label="Status">{status(s, t)}</td>
+    <td class="text-end"><a href="../e-commerce/invoice-detail.html" class="btn btn-ghost btn-xs">View</a></td></tr>'''
+                       for n, d, a, s, t in [
+                                                   ("INV-2214", "29 Aug 2026", "$7,192.00", "Sent", "info"),
+                                                   ("INV-2198", "29 Jul 2026", "$7,192.00", "Paid", "success"),
+                                                   ("INV-2181", "29 Jun 2026", "$6,844.00", "Paid", "success"),
+                                                   ("INV-2166", "29 May 2026", "$6,844.00", "Paid", "success"),
+                                               ]) + '''</tbody></table></div>''', title="Billing history")
+
+    return f'''{head("Billing & plans", "Your subscription, usage and invoices.")}
+{plans}
+<div class="mt-3 mt-xl-4">{usage}</div>
+<div class="mt-3 mt-xl-4">{row([invoices, methods], ["col-12 col-xl-7", "col-12 col-xl-5"])}</div>'''
