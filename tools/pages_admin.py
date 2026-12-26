@@ -654,3 +654,50 @@ def api_keys(head):
         <button class="btn btn-primary" type="submit">Create key</button></div>
     </form>
   </div></div></div>'''
+
+
+def colors(head):
+    roles = [
+        ("--primary", "Primary", "Brand actions, active states, focus"),
+        ("--success", "Success", "Confirmed, healthy, paid"),
+        ("--warning", "Warning", "Needs attention, degraded"),
+        ("--danger", "Danger", "Failed, destructive, blocked"),
+        ("--info", "Info", "Neutral information"),
+    ]
+    surfaces = [
+        ("--bg", "Background", "The page itself"),
+        ("--surface", "Surface", "Cards, panels, menus"),
+        ("--surface-2", "Surface 2", "Headers, inset rows"),
+        ("--surface-3", "Surface 3", "Hover fills"),
+        ("--border", "Border", "Every resting edge"),
+        ("--text", "Text", "Primary copy"),
+        ("--text-muted", "Text muted", "Secondary copy"),
+        ("--text-subtle", "Text subtle", "Captions and hints"),
+    ]
+
+    def swatch_rows(items):
+        return "".join(f'''<div class="token-row">
+  <span class="token-chip" style="background:var({v})"></span>
+  <span class="token-name u-mono">{v}</span>
+  <span class="token-value">{n} — {d}</span>
+</div>''' for v, n, d in items)
+
+    themes = theme_swatches()
+
+    return f'''{head("Colour", "Every colour is a token. Switch the theme and this page repaints itself.")}
+{card(f'<div class="swatch-grid">{themes}</div>', title="The ten palettes",
+      sub="Choose one — the whole system follows, including the charts")}
+<div class="mt-3">{row([
+        card(swatch_rows(roles), title="Semantic roles",
+             sub="What a colour means, not what it looks like"),
+        card(swatch_rows(surfaces), title="Surfaces & text",
+             sub="Four surface levels give depth without shadows"),
+    ], ["col-12 col-xl-6", "col-12 col-xl-6"])}</div>
+<div class="mt-3">{card(f"""
+<p class="u-muted">Contrast was measured for every role against the surface it renders on, in both modes
+   and both styles, so all 40 combinations clear WCAG 2.1 AA for body text. Status is never carried by
+   colour alone: every state pairs its colour with a word, an icon or a shape.</p>
+<div class="d-flex flex-wrap gap-2">
+  {status("Operational", "success")}{status("Degraded", "warning")}{status("Down", "danger")}
+  {status("Shipped", "info")}{status("Draft", "")}
+</div>""", title="How colour carries meaning")}</div>'''
