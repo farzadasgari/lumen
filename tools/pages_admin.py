@@ -593,3 +593,64 @@ def settings_billing(head):
 {plans}
 <div class="mt-3 mt-xl-4">{usage}</div>
 <div class="mt-3 mt-xl-4">{row([invoices, methods], ["col-12 col-xl-7", "col-12 col-xl-5"])}</div>'''
+
+
+def api_keys(head):
+    keys = [
+        ("Production server", "nx_live_", "8f2a…4c91", "Read, write", "2 minutes ago", "14 Mar 2023", "success"),
+        ("CI pipeline", "nx_live_", "b71e…0d33", "Read", "6 hours ago", "02 Jan 2026", "success"),
+        ("Staging sandbox", "nx_test_", "c904…7a12", "Read, write", "3 days ago", "18 Jul 2025", "success"),
+        ("Legacy importer", "nx_live_", "1de5…9f47", "Read", "8 months ago", "09 Nov 2024", "warning"),
+    ]
+    trs = "".join(f'''<tr>
+  <td><span class="fw-medium">{n}</span></td>
+  <td class="p-2"><code class="u-mono">{p}{k}</code>
+    <button class="btn btn-ghost btn-icon btn-xs" data-copy="true" data-copy-text="{p}{k}"
+            aria-label="Copy the key for {n}"><i class="bi bi-clipboard"></i></button></td>
+  <td class="p-3">{badge(s, "")}</td>
+  <td class="p-2 u-muted">{u}</td>
+  <td class="u-muted">{c}</td>
+  <td class="text-end">{btn("Revoke", variant="ghost", size="xs")}</td>
+</tr>''' for n, p, k, s, u, c, t in keys)
+
+    return f'''{head("API keys", "Keys that can act on this workspace.",
+                     actions=btn("Create key", icon="bi-plus-lg", attrs='data-bs-toggle="modal" data-bs-target="#key-modal"'))}
+
+<div class="alert alert-info" role="alert"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+  <div><p class="alert-heading mb-1">Keys are shown once</p>
+  <p class="mb-0">The full value appears only when the key is created. After that only the last four
+  characters are stored, so a lost key has to be replaced rather than recovered.</p></div></div>
+
+<section class="card">
+  <div class="table-wrap table-scroll">
+    <table class="table table-hover">
+      <caption class="sr-only">Active API keys</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col" class="p-2">Key</th>
+        <th scope="col" class="p-3">Scopes</th><th scope="col" class="p-2">Last used</th>
+        <th scope="col">Created</th><th scope="col" class="text-end">Actions</th></tr></thead>
+      <tbody>{trs}</tbody></table>
+  </div>
+</section>
+
+<div class="modal fade" id="key-modal" tabindex="-1" aria-labelledby="key-title" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="key-title">Create an API key</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <form data-validate data-success-title="Key created" data-success-text="Copy it now — it will not be shown again.">
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label" for="k-name">Name</label>
+          <input class="form-control" id="k-name" type="text" required placeholder="Production server"
+                 data-label="Name"><div class="invalid-feedback"></div>
+          <p class="form-hint">So you can tell your keys apart later.</p></div>
+        <p class="form-label">Scopes</p>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="k-read" checked>
+          <label class="form-check-label" for="k-read">Read</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="k-write">
+          <label class="form-check-label" for="k-write">Write</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="k-del">
+          <label class="form-check-label" for="k-del">Delete</label></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Create key</button></div>
+    </form>
+  </div></div></div>'''
