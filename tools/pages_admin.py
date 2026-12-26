@@ -747,3 +747,45 @@ def typography(head):
        anywhere character alignment does real work. Never used decoratively.</p>
   </div>
 </div>""", title="The two families")}</div>'''
+
+
+def spacing(head):
+    steps = "".join(f'''<div class="token-row">
+  <span class="token-name u-mono">{v}</span>
+  <span class="token-chip" style="background:var(--primary-soft);width:var({v});height:20px;border-radius:2px"></span>
+  <span class="token-value u-num">{px}</span>
+</div>''' for v, px in [("--sp-1", "4px"), ("--sp-2", "8px"), ("--sp-3", "12px"), ("--sp-4", "16px"),
+                        ("--sp-5", "24px"), ("--sp-6", "32px"), ("--sp-7", "48px"), ("--sp-8", "64px"),
+                        ("--sp-9", "96px")])
+
+    radii = "".join(f'''<div class="token-row">
+  <span class="token-name u-mono">{v}</span>
+  <span class="token-chip" style="background:var(--primary-soft);border:1px solid var(--primary);
+        width:56px;height:36px;border-radius:var({v})"></span>
+  <span class="token-value">{d}</span>
+</div>''' for v, d in [("--radius-sm", "Chips, badges, small controls"),
+                       ("--radius-md", "Buttons, inputs, cards"),
+                       ("--radius-lg", "Panels, modals, popovers"),
+                       ("--radius-xl", "Feature surfaces"),
+                       ("--radius-pill", "Pills and toggles")])
+
+    shadows = "".join(f'''<div class="token-row">
+  <span class="token-name u-mono">{v}</span>
+  <span class="token-chip" style="background:var(--surface);box-shadow:var({v});width:56px;height:36px;
+        border-radius:var(--radius-md)"></span>
+  <span class="token-value">{d}</span>
+</div>''' for v, d in [("--shadow-xs", "Barely lifted"), ("--shadow-sm", "Resting cards, if any"),
+                       ("--shadow-md", "Dropdowns, popovers"), ("--shadow-lg", "Modals, toasts"),
+                       ("--shadow-xl", "The customizer panel")])
+
+    return f'''{head("Spacing & radius", "A 4px grid, five radii and five elevations. Nothing else.")}
+{row([
+        card(steps, title="Spacing scale", sub="Every gap in the system is one of these nine"),
+        card(radii, title="Radius scale", sub="Size follows the size of the thing it wraps"),
+        card(shadows, title="Elevation", sub="Shadow is reserved for what genuinely floats"),
+    ], ["col-12 col-lg-4"] * 3)}
+<div class="mt-3">{card('''
+<p class="u-muted mb-0">Surfaces at rest are defined by a 1px border, not a shadow. This is the single
+   biggest reason the interface reads as software rather than as a deck of marketing cards — and it is
+   why dark mode needed four distinct surface levels instead of one surface and a lot of drop shadow.</p>''',
+                        title="Why cards have borders, not shadows")}</div>'''
