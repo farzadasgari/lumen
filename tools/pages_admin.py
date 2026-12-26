@@ -413,7 +413,7 @@ def invoice(head):
 def settings_general(head):
     general = f'''<form data-validate class="row g-3" data-success-title="Settings saved">
   {field("Workspace name", '<input class="form-control" type="text" value="Northwind Labs" required data-label="Workspace name"><div class="invalid-feedback"></div>', col="col-12 col-md-6", required=True)}
-  {field("Workspace URL", '<div class="input-group"><span class="input-group-text">nexus.dev/</span><input class="form-control" type="text" value="northwind-labs"></div>', col="col-12 col-md-6")}
+  {field("Workspace URL", '<div class="input-group"><span class="input-group-text">lumen.dev/</span><input class="form-control" type="text" value="northwind-labs"></div>', col="col-12 col-md-6")}
   {field("Description", '<textarea class="form-control" rows="3">Internal tooling for the Acme platform team.</textarea>', hint="Shown to anyone you invite.")}
   {field("Default region", '<select class="form-select"><option>eu-west-1 · Ireland</option><option>us-east-1 · Virginia</option><option>ap-southeast-1 · Singapore</option></select>', col="col-12 col-md-6")}
   {field("Time zone", '<select class="form-select"><option>Europe/Dublin</option><option>UTC</option><option>America/New_York</option></select>', col="col-12 col-md-6")}
@@ -481,3 +481,47 @@ def settings_general(head):
         ("integrations", "Integrations", card(integrations, title="Connected services"), False),
         ("advanced", "Advanced", card(advanced, title="Danger zone"), False),
     ], pills=True)}'''
+
+
+def settings_security(head):
+    score = card(f'''{gauge(82, "Security score", "Score")}
+<p class="u-muted mt-3 mb-0">Two-factor is on and there are no unrecognised sessions. Rotating a
+   password older than 90 days would take this to 94.</p>''', title="Security score")
+
+    checks = card(f'''<ul class="stack-list">
+  <li class="media-row"><i class="bi bi-check-circle-fill text-success nav-icon"></i>
+    <div class="media-row-main"><div class="media-row-title">Two-factor authentication</div>
+      <div class="media-row-sub">Required for all admins</div></div>
+    <div class="media-row-end">{status("On", "success")}</div></li>
+  <li class="media-row"><i class="bi bi-exclamation-triangle-fill text-warning nav-icon"></i>
+    <div class="media-row-main"><div class="media-row-title">Password age</div>
+      <div class="media-row-sub">Last changed 122 days ago</div></div>
+    <div class="media-row-end">{btn("Change", variant="ghost", size="xs")}</div></li>
+  <li class="media-row"><i class="bi bi-check-circle-fill text-success nav-icon"></i>
+    <div class="media-row-main"><div class="media-row-title">Recovery codes</div>
+      <div class="media-row-sub">8 of 10 unused</div></div>
+    <div class="media-row-end">{status("Ready", "success")}</div></li>
+  <li class="media-row"><i class="bi bi-check-circle-fill text-success nav-icon"></i>
+    <div class="media-row-main"><div class="media-row-title">Single sign-on</div>
+      <div class="media-row-sub">Okta SAML, enforced</div></div>
+    <div class="media-row-end">{status("On", "success")}</div></li>
+</ul>''', title="Checks")
+
+    history = card(f'''<div class="table-wrap"><table class="table table-hover">
+  <caption class="sr-only">Recent sign-in history</caption>
+  <thead><tr><th scope="col">When</th><th scope="col" class="p-2">Location</th>
+    <th scope="col" class="p-3">Device</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    <tr><td class="u-muted">Today, 09:02</td><td class="p-2">Dublin, IE</td>
+      <td class="p-3">Chrome on macOS</td><td>{status("Success", "success")}</td></tr>
+    <tr><td class="u-muted">Yesterday, 18:41</td><td class="p-2">Dublin, IE</td>
+      <td class="p-3">Safari on iOS</td><td>{status("Success", "success")}</td></tr>
+    <tr><td class="u-muted">3 Sep, 22:14</td><td class="p-2">Kyiv, UA</td>
+      <td class="p-3">Unknown</td><td>{status("Blocked", "danger")}</td></tr>
+    <tr><td class="u-muted">1 Sep, 08:30</td><td class="p-2">London, UK</td>
+      <td class="p-3">Edge on Windows</td><td>{status("Success", "success")}</td></tr>
+  </tbody></table></div>''', title="Sign-in history")
+
+    return f'''{head("Security", "Account protection and recent access.")}
+{row([score, checks], ["col-12 col-xl-4", "col-12 col-xl-8"])}
+<div class="mt-3 mt-xl-4">{row([history], ["col-12"])}</div>'''
