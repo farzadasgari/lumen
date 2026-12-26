@@ -408,3 +408,76 @@ def invoice(head):
     </div>
   </div>
 </div>'''
+
+
+def settings_general(head):
+    general = f'''<form data-validate class="row g-3" data-success-title="Settings saved">
+  {field("Workspace name", '<input class="form-control" type="text" value="Northwind Labs" required data-label="Workspace name"><div class="invalid-feedback"></div>', col="col-12 col-md-6", required=True)}
+  {field("Workspace URL", '<div class="input-group"><span class="input-group-text">nexus.dev/</span><input class="form-control" type="text" value="northwind-labs"></div>', col="col-12 col-md-6")}
+  {field("Description", '<textarea class="form-control" rows="3">Internal tooling for the Acme platform team.</textarea>', hint="Shown to anyone you invite.")}
+  {field("Default region", '<select class="form-select"><option>eu-west-1 · Ireland</option><option>us-east-1 · Virginia</option><option>ap-southeast-1 · Singapore</option></select>', col="col-12 col-md-6")}
+  {field("Time zone", '<select class="form-select"><option>Europe/Dublin</option><option>UTC</option><option>America/New_York</option></select>', col="col-12 col-md-6")}
+  <div class="col-12 d-flex gap-2"><button class="btn btn-primary" type="submit">Save changes</button>
+    <button class="btn btn-outline-secondary" type="reset">Discard</button></div>
+</form>'''
+
+    appearance = f'''<p class="u-muted">Appearance is set per person, not per workspace. Open the customizer
+  to change the palette, mode, style, layout, density and direction — 40 combinations in all.</p>
+<div class="d-flex flex-wrap gap-2 mb-4">
+  {btn("Open the customizer", icon="bi-sliders2", attrs='data-bs-toggle="offcanvas" data-bs-target="#customizer"')}
+  {btn("Toggle neon", variant="outline-secondary", icon="bi-lightning-charge", attrs="data-style-toggle")}
+  {btn("Toggle mode", variant="outline-secondary", icon="bi-circle-half", attrs="data-mode-toggle")}
+</div>
+<p class="form-label">Quick palette</p>
+<div class="swatch-grid">{theme_swatches()}</div>'''
+
+    notifications = f'''<div class="table-wrap"><table class="table">
+  <caption class="sr-only">Notification preferences</caption>
+  <thead><tr><th scope="col">Event</th><th scope="col" class="text-center">Email</th>
+    <th scope="col" class="text-center">In-app</th><th scope="col" class="text-center">Slack</th></tr></thead>
+  <tbody>''' + "".join(f'''<tr><td>{n}</td>
+    <td class="text-center"><input class="form-check-input" type="checkbox" {"checked" if a else ""} aria-label="Email for {n}"></td>
+    <td class="text-center"><input class="form-check-input" type="checkbox" {"checked" if b else ""} aria-label="In-app for {n}"></td>
+    <td class="text-center"><input class="form-check-input" type="checkbox" {"checked" if c else ""} aria-label="Slack for {n}"></td></tr>'''
+                       for n, a, b, c in [
+                                                   ("Deploys and releases", True, True, True),
+                                                   ("Failed payments", True, True, False),
+                                                   ("New team members", False, True, False),
+                                                   ("Weekly summary", True, False, False),
+                                                   ("Incidents and alerts", True, True, True),
+                                               ]) + '''</tbody></table></div>'''
+
+    integrations = f'''<ul class="stack-list">
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-slack"></i></span>
+    <div class="media-row-main"><div class="media-row-title">Slack</div>
+      <div class="media-row-sub">Posts alerts to #platform-ops</div></div>
+    <div class="media-row-end">{status("Connected", "success")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-github"></i></span>
+    <div class="media-row-main"><div class="media-row-title">GitHub</div>
+      <div class="media-row-sub">Links deploys to commits</div></div>
+    <div class="media-row-end">{status("Connected", "success")}</div></li>
+  <li class="media-row"><span class="avatar avatar-square"><i class="bi bi-stripe"></i></span>
+    <div class="media-row-main"><div class="media-row-title">Stripe</div>
+      <div class="media-row-sub">Not connected</div></div>
+    <div class="media-row-end">{btn("Connect", variant="outline-secondary", size="xs")}</div></li>
+</ul>'''
+
+    advanced = f'''<div class="alert alert-warning" role="alert">
+  <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+  <div><p class="alert-heading mb-1">These actions cannot be undone</p>
+  <p class="mb-0">Transferring or deleting a workspace removes access for all 248 members immediately.</p></div>
+</div>
+<div class="d-flex flex-wrap gap-2">
+  {btn("Export all data", variant="outline-secondary", icon="bi-download")}
+  {btn("Transfer ownership", variant="outline-secondary", icon="bi-arrow-left-right")}
+  {btn("Delete workspace", variant="outline-danger", icon="bi-trash")}
+</div>'''
+
+    return f'''{head("Settings", "Workspace configuration.")}
+{tabs("settings", [
+        ("general", "General", card(general, title="Workspace"), True),
+        ("appearance", "Appearance", card(appearance, title="Appearance"), False),
+        ("notifications", "Notifications", card(notifications, title="What we tell you about"), False),
+        ("integrations", "Integrations", card(integrations, title="Connected services"), False),
+        ("advanced", "Advanced", card(advanced, title="Danger zone"), False),
+    ], pills=True)}'''
