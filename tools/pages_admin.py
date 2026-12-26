@@ -789,3 +789,33 @@ def spacing(head):
    biggest reason the interface reads as software rather than as a deck of marketing cards — and it is
    why dark mode needed four distinct surface levels instead of one surface and a lot of drop shadow.</p>''',
                         title="Why cards have borders, not shadows")}</div>'''
+
+
+def icons(head):
+    groups = [
+        ("Navigation", ["house", "grid-1x2", "list", "chevron-right", "chevron-down", "arrow-left",
+                        "arrow-right", "box-arrow-right", "three-dots", "layout-sidebar"]),
+        ("Actions", ["plus-lg", "pencil", "trash", "files", "download", "upload", "arrow-clockwise",
+                     "check-lg", "x-lg", "clipboard"]),
+        ("Status", ["check-circle-fill", "exclamation-triangle-fill", "x-circle-fill", "info-circle-fill",
+                    "shield-check", "activity", "hourglass-split", "flag"]),
+        ("Communication", ["envelope", "chat-dots", "bell", "send", "telephone", "megaphone",
+                           "chat-left-text", "reply"]),
+        ("Files", ["folder2-open", "file-earmark", "file-earmark-pdf", "file-earmark-image",
+                   "file-earmark-code", "file-earmark-zip", "cloud-arrow-up", "paperclip"]),
+        ("Commerce", ["bag", "bag-check", "cart", "credit-card", "receipt", "tags", "box-seam", "truck"]),
+        ("Analytics", ["graph-up-arrow", "bar-chart", "pie-chart", "speedometer2", "funnel",
+                       "percent", "calculator", "clipboard-data"]),
+        ("Technology", ["cpu", "gpu-card", "hdd-network", "database", "terminal", "code-slash",
+                        "diagram-3", "git"]),
+    ]
+    out = ""
+    for name, ic in groups:
+        cells = "".join(f'''<div class="icon-cell">
+  <i class="bi bi-{i}" aria-hidden="true"></i>
+  <span class="u-mono">{i}</span>
+</div>''' for i in ic)
+        out += card(f'<div class="icon-grid">{cells}</div>', title=name) + '<div class="mb-3"></div>'
+
+    return f'''{head("Icons", "Bootstrap Icons, used consistently. Every icon has a text label or an aria-label.")}
+{out}'''
