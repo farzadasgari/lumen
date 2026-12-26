@@ -857,3 +857,55 @@ def charts_page(head):
   the strokes and arcs pick up a canvas glow.</p></div></div>
 {spark}
 <div class="mt-3">{row(cards_, ["col-12 col-md-6 col-xl-4"] * len(cards_))}</div>'''
+
+
+def maps(head):
+    def schematic(pins, cls=""):
+        pin_html = "".join(
+            f'<span class="map-pin {p[3]}" style="left:{p[0]}%;top:{p[1]}%" title="{p[2]}">'
+            f'<span class="sr-only">{p[2]}</span></span>' for p in pins)
+        return f'''<div class="map-shell {cls}">
+  <svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
+    <rect class="map-land" x="18" y="30" width="120" height="86" rx="14"></rect>
+    <rect class="map-land" x="152" y="18" width="96" height="64" rx="12"></rect>
+    <rect class="map-land" x="196" y="96" width="150" height="104" rx="18"></rect>
+    <rect class="map-land" x="40" y="132" width="112" height="76" rx="16"></rect>
+    ''' + "".join(f'<line class="map-grid-line" x1="{x}" y1="0" x2="{x}" y2="240"></line>'
+                  for x in range(0, 401, 40)) + "".join(
+            f'<line class="map-grid-line" x1="0" y1="{y}" x2="400" y2="{y}"></line>'
+            for y in range(0, 241, 40)) + '''
+  </svg>
+  ''' + pin_html + '''
+</div>'''
+
+    basic = schematic([(30, 40, "Dublin", ""), (58, 30, "London", ""), (72, 62, "Berlin", "")])
+    markers = schematic([(22, 52, "Lisbon", ""), (38, 36, "Dublin", "map-pulse"),
+                         (60, 28, "London", ""), (74, 58, "Berlin", ""), (48, 74, "Madrid", "")])
+    heat = schematic([(28, 44, "High demand", "map-pulse"), (56, 34, "High demand", "map-pulse"),
+                      (70, 60, "Medium demand", ""), (40, 70, "Low demand", "")])
+
+    controls = '''<div class="map-controls">
+  <button type="button" class="btn btn-ghost btn-icon" aria-label="Zoom in"><i class="bi bi-plus-lg"></i></button>
+  <button type="button" class="btn btn-ghost btn-icon" aria-label="Zoom out"><i class="bi bi-dash-lg"></i></button>
+  <button type="button" class="btn btn-ghost btn-icon" aria-label="Recentre"><i class="bi bi-crosshair"></i></button>
+</div>'''
+
+    locations = card(ranked([
+        ("Ireland", 4820, "4,820"), ("United Kingdom", 3910, "3,910"),
+        ("Germany", 2640, "2,640"), ("Portugal", 1880, "1,880"), ("Spain", 1420, "1,420"),
+    ]), title="Sessions by country")
+
+    return f'''{head("Maps", "Schematic maps drawn in CSS and SVG — no tiles, no API key, no network call.")}
+<div class="alert alert-info" role="alert"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+  <div><p class="alert-heading mb-1">Why these are schematic</p>
+  <p class="mb-0">A real tile layer needs an API key and a network connection, which would break the
+  promise that this template runs from a folder. These are honest placeholders: swap in Leaflet or
+  Mapbox and keep the surrounding chrome.</p></div></div>
+{row([
+        card(basic, title="Basic map", flush=False),
+        card(markers + controls, title="Marker map", sub="With controls and a live pin"),
+    ], ["col-12 col-xl-6", "col-12 col-xl-6"])}
+<div class="mt-3">{row([
+        card(heat, title="Demand overlay", sub="Pulse marks the busiest regions"),
+        locations,
+    ], ["col-12 col-xl-7", "col-12 col-xl-5"])}</div>'''
