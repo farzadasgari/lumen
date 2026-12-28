@@ -263,3 +263,52 @@ def lock_screen(head):
   <p class="auth-foot">Not you? <a href="login.html">Sign in as someone else</a></p>
 </form>'''
     return _centred(form)
+
+
+def _error(code, title, text, actions, icon):
+    return f'''<div class="error-page">
+  <div class="error-body">
+    {BRAND}
+    <p class="error-code" aria-hidden="true">{code}</p>
+    <h1 class="h3 mb-2">{title}</h1>
+    <p class="u-muted mb-4">{text}</p>
+    <div class="error-actions">{actions}</div>
+  </div>
+</div>'''
+
+
+def error_404(head):
+    return _error("404", "We cannot find that page",
+                  "The link may be out of date, or the page may have been renamed. "
+                  "Search is usually faster than guessing the URL.",
+                  btn("Back to dashboard", href="../../index.html", icon="bi-house") + " "
+                  + btn("Search", variant="outline-secondary", icon="bi-search",
+                        attrs='data-action="open-palette"'),
+                  "bi-compass")
+
+
+def error_403(head):
+    return _error("403", "You do not have access",
+                  "This page needs the Billing role. A workspace owner can grant it in "
+                  "Settings, under Roles and permissions.",
+                  f'{btn("Back to dashboard", href="../../index.html", icon="bi-house")} '
+                  f'{btn("Request access", variant="outline-secondary", icon="bi-envelope")}',
+                  "bi-shield-lock")
+
+
+def error_500(head):
+    return _error("500", "Something broke on our side",
+                  "The error has been logged and the on-call engineer has been paged. "
+                  "Nothing you were working on was lost.",
+                  f'{btn("Try again", icon="bi-arrow-clockwise")} '
+                  f'{btn("System status", variant="outline-secondary", icon="bi-activity", href="../utilities/status.html")}',
+                  "bi-bug")
+
+
+def error_503(head):
+    return _error("503", "Down for scheduled maintenance",
+                  "We are upgrading the database. This window closes at 04:00 UTC and "
+                  "no data is affected.",
+                  f'{btn("System status", icon="bi-activity", href="../utilities/status.html")} '
+                  f'{btn("Back to dashboard", variant="outline-secondary", href="../../index.html")}',
+                  "bi-cone-striped")
