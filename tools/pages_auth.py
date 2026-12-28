@@ -164,3 +164,33 @@ def forgot_password(head):
   <p class="auth-foot"><a href="login.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to sign in</a></p>
 </form>'''
     return _centred(form)
+
+
+def reset_password(head):
+    form = f'''<div class="auth-head text-center">
+  <h1 class="h4 mb-1">Choose a new password</h1>
+  <p class="u-muted mb-0">Signing in again everywhere is not required.</p>
+</div>
+
+<form data-validate data-success-title="Password changed">
+  <div class="mb-3">
+    <label class="form-label" for="rp-pw">New password</label>
+    <input class="form-control form-control-lg" id="rp-pw" type="password" required minlength="8"
+           data-label="New password" autocomplete="new-password">
+    <div class="invalid-feedback"></div>
+    <div class="mt-2" data-strength-for="#rp-pw" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+         aria-label="Password strength">
+      <div class="progress"><div class="progress-bar" style="width:0"></div></div>
+      <p class="form-hint mb-0"><span data-strength-label></span></p>
+    </div>
+  </div>
+  <div class="mb-4">
+    <label class="form-label" for="rp-pw2">Confirm new password</label>
+    <input class="form-control form-control-lg" id="rp-pw2" type="password" required
+           data-match="#rp-pw" data-label="Confirmation" autocomplete="new-password">
+    <div class="invalid-feedback"></div>
+  </div>
+  <button class="btn btn-primary btn-lg w-100" type="submit">Save new password</button>
+  <p class="auth-foot"><a href="login.html">Back to sign in</a></p>
+</form>'''
+    return _centred(form)
