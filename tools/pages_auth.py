@@ -144,3 +144,23 @@ def register(head):
   <p class="auth-foot">Already have an account? <a href="login.html">Sign in</a></p>
 </form>'''
     return _split(form)
+
+
+def forgot_password(head):
+    form = f'''<div class="auth-head text-center">
+  <h1 class="h4 mb-1">Reset your password</h1>
+  <p class="u-muted mb-0">Enter your email and we will send you a link.</p>
+</div>
+
+<form data-validate data-success-title="Check your inbox"
+      data-success-text="If that address has an account, a reset link is on its way.">
+  <div class="mb-4">
+    <label class="form-label" for="fp-email">Email</label>
+    <input class="form-control form-control-lg" id="fp-email" type="email" required
+           placeholder="name@company.com" data-label="Email" autocomplete="username">
+    <div class="invalid-feedback"></div>
+  </div>
+  <button class="btn btn-primary btn-lg w-100" type="submit">Send reset link</button>
+  <p class="auth-foot"><a href="login.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to sign in</a></p>
+</form>'''
+    return _centred(form)
