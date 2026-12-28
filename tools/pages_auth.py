@@ -215,3 +215,27 @@ def verify_email(head):
   <p class="auth-foot">Nothing arrived? <a href="#">Send it again</a> · <a href="login.html">Use another account</a></p>
 </form>'''
     return _centred(form)
+
+
+def two_factor(head):
+    form = f'''<div class="auth-head text-center">
+  <div class="empty-art mx-auto mb-3"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
+  <h1 class="h4 mb-1">Two-factor authentication</h1>
+  <p class="u-muted mb-0">Enter the code from your authenticator app.</p>
+</div>
+
+<form data-validate data-success-title="Verified">
+  <label class="form-label" for="tf-1">Authentication code</label>
+  <div class="otp-group mb-2">
+    <input class="otp-input" type="text" id="tf-1"><input class="otp-input" type="text">
+    <input class="otp-input" type="text"><input class="otp-input" type="text">
+    <input class="otp-input" type="text"><input class="otp-input" type="text">
+  </div>
+  <div class="form-check mb-4">
+    <input class="form-check-input" type="checkbox" id="tf-trust">
+    <label class="form-check-label" for="tf-trust">Trust this device for 30 days</label>
+  </div>
+  <button class="btn btn-primary btn-lg w-100" type="submit">Verify</button>
+  <p class="auth-foot">Lost your device? <a href="#">Use a recovery code</a></p>
+</form>'''
+    return _centred(form)
