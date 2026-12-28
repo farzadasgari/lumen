@@ -239,3 +239,27 @@ def two_factor(head):
   <p class="auth-foot">Lost your device? <a href="#">Use a recovery code</a></p>
 </form>'''
     return _centred(form)
+
+
+def lock_screen(head):
+    form = f'''<div class="auth-head text-center">
+  {avatar("FA", cls="avatar-2xl avatar-primary avatar-ring mb-3")}
+  <h1 class="h4 mb-1">Farah Adler</h1>
+  <p class="u-muted mb-0">Your session is locked. Enter your password to carry on.</p>
+</div>
+
+<form data-validate data-success-title="Unlocked">
+  <div class="mb-4">
+    <label class="form-label sr-only" for="lk-pw">Password</label>
+    <div class="input-group">
+      <input class="form-control form-control-lg" id="lk-pw" type="password" required
+             placeholder="Password" data-label="Password" autocomplete="current-password">
+      <button class="btn btn-outline-secondary" type="button" data-toggle-password="#lk-pw"
+              aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+    </div>
+    <div class="invalid-feedback"></div>
+  </div>
+  <button class="btn btn-primary btn-lg w-100" type="submit">Unlock</button>
+  <p class="auth-foot">Not you? <a href="login.html">Sign in as someone else</a></p>
+</form>'''
+    return _centred(form)
