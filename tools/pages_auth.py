@@ -194,3 +194,24 @@ def reset_password(head):
   <p class="auth-foot"><a href="login.html">Back to sign in</a></p>
 </form>'''
     return _centred(form)
+
+
+def verify_email(head):
+    form = f'''<div class="auth-head text-center">
+  <div class="empty-art mx-auto mb-3"><i class="bi bi-envelope-check" aria-hidden="true"></i></div>
+  <h1 class="h4 mb-1">Check your email</h1>
+  <p class="u-muted mb-0">We sent a six-digit code to <strong>farah@lumen.dev</strong>.</p>
+</div>
+
+<form data-validate data-success-title="Email verified">
+  <label class="form-label" for="ve-1">Verification code</label>
+  <div class="otp-group mb-2">
+    <input class="otp-input" type="text" id="ve-1"><input class="otp-input" type="text">
+    <input class="otp-input" type="text"><input class="otp-input" type="text">
+    <input class="otp-input" type="text"><input class="otp-input" type="text">
+  </div>
+  <p class="form-hint mb-4">Paste the whole code into any box and it fills the row.</p>
+  <button class="btn btn-primary btn-lg w-100" type="submit">Verify email</button>
+  <p class="auth-foot">Nothing arrived? <a href="#">Send it again</a> · <a href="login.html">Use another account</a></p>
+</form>'''
+    return _centred(form)
