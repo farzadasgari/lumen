@@ -89,3 +89,58 @@ def login(head):
   <p class="auth-foot">New here? <a href="register.html">Create an account</a></p>
 </form>'''
     return _split(form)
+
+
+def register(head):
+    form = f'''<div class="auth-head">
+  <h1 class="h4 mb-1">Create your account</h1>
+  <p class="u-muted mb-0">Free for 14 days. No card needed.</p>
+</div>
+
+<form data-validate data-success-title="Account created">
+  <div class="row g-3">
+    <div class="col-12 col-sm-6">
+      <label class="form-label" for="rg-first">First name</label>
+      <input class="form-control" id="rg-first" type="text" required data-label="First name" autocomplete="given-name">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="col-12 col-sm-6">
+      <label class="form-label" for="rg-last">Last name</label>
+      <input class="form-control" id="rg-last" type="text" required data-label="Last name" autocomplete="family-name">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="rg-email">Work email</label>
+      <input class="form-control" id="rg-email" type="email" required data-label="Work email" autocomplete="username">
+      <div class="invalid-feedback"></div>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="rg-pw">Password</label>
+      <div class="input-group">
+        <input class="form-control" id="rg-pw" type="password" required minlength="8"
+               data-label="Password" autocomplete="new-password">
+        <button class="btn btn-outline-secondary" type="button" data-toggle-password="#rg-pw"
+                aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+      </div>
+      <div class="invalid-feedback"></div>
+      <div class="mt-2" data-strength-for="#rg-pw" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+           aria-label="Password strength">
+        <div class="progress"><div class="progress-bar" style="width:0"></div></div>
+        <p class="form-hint mb-0"><span data-strength-label></span></p>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="rg-terms" required>
+        <label class="form-check-label" for="rg-terms">I accept the terms of service and privacy policy</label>
+        <div class="invalid-feedback"></div>
+      </div>
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary btn-lg w-100" type="submit">Create account</button>
+    </div>
+  </div>
+
+  <p class="auth-foot">Already have an account? <a href="login.html">Sign in</a></p>
+</form>'''
+    return _split(form)
