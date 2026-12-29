@@ -466,3 +466,72 @@ def wizard(head):
 
     return f'''{head("Multi-step wizard", "A sequential form, one decision at a time.")}
 {row([card(body), notes], ["col-12 col-xl-8", "col-12 col-xl-4"])}'''
+
+
+def appearance(head):
+    return f'''{head("Appearance", "How this interface looks, for you.")}
+<div class="alert alert-info" role="alert"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+  <div><p class="alert-heading mb-1">These settings are yours alone</p>
+  <p class="mb-0">Appearance is stored per person in this browser, not per workspace. Nobody else
+  sees your choices, and switching them changes nothing for your team.</p></div></div>
+
+{row([
+        card(f'''<p class="u-muted mb-3">Ten palettes, each with a full contrast-checked ramp. Pick one and
+      the whole system follows — including the charts.</p>
+    <div class="swatch-grid">{theme_swatches()}</div>''', title="Colour theme"),
+        card(f'''<p class="form-label">Mode</p>
+    <div class="seg mb-4" role="group" aria-label="Mode">
+      <button type="button" class="seg-btn" data-set="mode" data-value="light">Light</button>
+      <button type="button" class="seg-btn" data-set="mode" data-value="dark">Dark</button>
+      <button type="button" class="seg-btn" data-set="mode" data-value="system">System</button>
+    </div>
+    <p class="form-label">Visual style</p>
+    <div class="seg mb-2" role="group" aria-label="Visual style">
+      <button type="button" class="seg-btn" data-set="style" data-value="standard">Standard</button>
+      <button type="button" class="seg-btn" data-set="style" data-value="neon">Neon</button>
+    </div>
+    <p class="form-hint mb-0">Neon adds luminous edges and lit active states. It keeps the same
+       spacing and type, so nothing moves when you switch.</p>''', title="Mode & style"),
+    ], ["col-12 col-xl-6", "col-12 col-xl-6"])}
+
+<div class="mt-3">{row([
+        card('''<p class="form-label">Sidebar</p>
+    <div class="seg mb-4" role="group" aria-label="Sidebar">
+      <button type="button" class="seg-btn" data-set="sidebar" data-value="fixed">Fixed</button>
+      <button type="button" class="seg-btn" data-set="sidebar" data-value="collapsed">Collapsed</button>
+      <button type="button" class="seg-btn" data-set="sidebar" data-value="mini">Mini</button>
+      <button type="button" class="seg-btn" data-set="sidebar" data-value="hover">Hover</button>
+    </div>
+    <p class="form-label">Navbar</p>
+    <div class="seg" role="group" aria-label="Navbar">
+      <button type="button" class="seg-btn" data-set="navbar" data-value="fixed">Fixed</button>
+      <button type="button" class="seg-btn" data-set="navbar" data-value="static">Static</button>
+      <button type="button" class="seg-btn" data-set="navbar" data-value="floating">Floating</button>
+    </div>''', title="Layout chrome"),
+        card('''<p class="form-label">Content width</p>
+    <div class="seg mb-4" role="group" aria-label="Content width">
+      <button type="button" class="seg-btn" data-set="layout" data-value="fluid">Fluid</button>
+      <button type="button" class="seg-btn" data-set="layout" data-value="boxed">Boxed</button>
+      <button type="button" class="seg-btn" data-set="layout" data-value="compact">Compact</button>
+    </div>
+    <p class="form-label">Density</p>
+    <div class="seg mb-2" role="group" aria-label="Density">
+      <button type="button" class="seg-btn" data-set="density" data-value="comfortable">Comfortable</button>
+      <button type="button" class="seg-btn" data-set="density" data-value="compact">Compact</button>
+      <button type="button" class="seg-btn" data-set="density" data-value="spacious">Spacious</button>
+    </div>
+    <p class="form-hint mb-0">Density changes spacing and row height. It never shrinks type, because
+       that is how dashboards become unreadable.</p>''', title="Density & width"),
+    ], ["col-12 col-xl-6", "col-12 col-xl-6"])}</div>
+
+<div class="mt-3">{card(f'''<p class="form-label">Text direction</p>
+<div class="seg mb-3" role="group" aria-label="Text direction">
+  <button type="button" class="seg-btn" data-set="dir" data-value="ltr">Left to right</button>
+  <button type="button" class="seg-btn" data-set="dir" data-value="rtl">Right to left</button>
+</div>
+<p class="u-muted mb-3">RTL mirrors the entire layout — sidebar, icons, tables, charts and the
+   customizer itself — not just the text alignment.</p>
+<div class="d-flex flex-wrap gap-2">
+  {btn("Reset to defaults", variant="outline-secondary", icon="bi-arrow-counterclockwise", attrs="data-theme-reset")}
+  {btn("Copy this configuration", icon="bi-clipboard", attrs="data-theme-copy")}
+</div>''', title="Direction & reset")}</div>'''
