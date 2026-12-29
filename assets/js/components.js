@@ -71,7 +71,7 @@ window.LUMEN = window.LUMEN || {};
     }
 
     FA.util = {debounce, throttle, copy, fmt, money, escapeHtml};
-})(window.LUMEN)
+})(window.LUMEN);
 
 (function (FA) {
     'use strict';
