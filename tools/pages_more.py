@@ -743,3 +743,34 @@ def search_results(head):
 <div class="mt-3">{card(empty("bi-search", "No results in Files",
                               "Nothing in Files matches “atlas”. Try a shorter term, or search everything instead.",
                               btn("Search everything", variant="outline-secondary", size="sm")), title="Files")}</div>'''
+
+
+def maintenance(head):
+    return '''<div class="error-page">
+  <div class="error-body">
+    <a class="auth-brand" href="../../index.html">
+      <span class="brand-mark">N</span><span class="brand-name">LUMEN</span>
+    </a>
+    <div class="empty-art mx-auto mb-3" style="width:96px;height:96px">
+      <i class="bi bi-cone-striped" style="font-size:2.5rem" aria-hidden="true"></i>
+    </div>
+    <h1 class="h3 mb-2">Back in about an hour</h1>
+    <p class="u-muted mb-4">We are upgrading the database. Nothing you have saved is affected, and
+       the window closes at 04:00 UTC.</p>
+    <div class="mb-4" style="max-width:360px;margin-inline:auto">
+      <div class="d-flex justify-content-between mb-1" style="font-size:var(--fs-sm)">
+        <span class="u-muted">Migration progress</span><span class="u-num">68%</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"
+           aria-label="Migration progress">
+        <div class="progress-bar" style="width:68%"></div>
+      </div>
+    </div>
+    <div class="error-actions">
+      <a class="btn btn-primary" href="../utilities/status.html">
+        <i class="bi bi-activity" aria-hidden="true"></i>System status</a>
+      <a class="btn btn-outline-secondary" href="#">
+        <i class="bi bi-bell" aria-hidden="true"></i>Notify me when it is back</a>
+    </div>
+  </div>
+</div>'''
