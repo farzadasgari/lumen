@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 
 import json
+import os
 import pathlib
 import sys
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CHROME = "/tmp/chromium"
+CHROME = os.environ.get("CHROME_PATH") or None
 
 PAGES = sorted(
-    [p for p in ROOT.rglob("*.html")],
+    [p for p in ROOT.rglob("*.html")
+     if p.name != "scaffold.html"
+     and not {"venv", ".git"} & set(p.relative_to(ROOT).parts)],
     key=lambda p: (len(p.relative_to(ROOT).parts), str(p)),
 )
 
@@ -43,9 +46,6 @@ def main():
                 overflow = page.evaluate("""() => {
                     const d = document.documentElement;
                     if (d.scrollWidth <= d.clientWidth + 1) return null;
-                    // Blame only elements that actually leak: a fixed panel
-                    // sits off-viewport by design, and an element inside its
-                    // own scroll container is contained, not overflowing.
                     let worst = null, max = d.clientWidth;
                     document.querySelectorAll('body *').forEach((el) => {
                         if (getComputedStyle(el).position === 'fixed') return;

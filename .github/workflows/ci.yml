@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PLAYWRIGHT_VERSION: "1.66.1"
+  AXE_VERSION: "4.10.2"
+
+jobs:
+  build-check:
+    name: Generated pages are up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Rebuild every page
+        run: python3 tools/build.py
+
+      - name: Pages match the generator
+        run: |
+          if ! git diff --quiet -- index.html pages/; then
+            echo "::error::Committed HTML differs from tools/build.py output. Run 'python3 tools/build.py' and commit the result."
+            git --no-pager diff --stat -- index.html pages/
+            git --no-pager diff -- index.html pages/ | head -100
+            exit 1
+          fi
+
+      - name: Theme generator passes WCAG AA
+        run: |
+          python3 tools/gen_themes.py | tee gen_themes.log
+          grep -q "(PASS AA" gen_themes.log
+
+  smoke:
+    name: Smoke test (JS errors, 404s, overflow)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install Playwright and Chromium
+        run: |
+          pip install "playwright==${PLAYWRIGHT_VERSION}"
+          python -m playwright install --with-deps chromium
+
+      - name: Load every page at four widths
+        run: python3 tools/smoke.py 1440 768 375 320
+
+  a11y:
+    name: Accessibility (axe-core, WCAG 2.1 AA)
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install Playwright and Chromium
+        run: |
+          pip install "playwright==${PLAYWRIGHT_VERSION}"
+          python -m playwright install --with-deps chromium
+
+      - name: Fetch axe-core
+        run: curl -fsSL "https://cdn.jsdelivr.net/npm/axe-core@${AXE_VERSION}/axe.min.js" -o "$RUNNER_TEMP/axe.min.js"
+
+      - name: Run the sweep
+        env:
+          AXE_PATH: ${{ runner.temp }}/axe.min.js
+        run: python3 tools/a11y.py

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 
 import json
+import os
 import pathlib
 import sys
 from collections import defaultdict
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-AXE = pathlib.Path("/tmp/axe.min.js")
+AXE = pathlib.Path(os.environ.get("AXE_PATH", "/tmp/axe.min.js"))
+CHROME = os.environ.get("CHROME_PATH") or None
 KEY = "lumen.settings.v1"
 
 BASE = dict(theme="purple", mode="light", style="standard", sidebar="fixed",
@@ -51,7 +53,7 @@ def main():
     findings = defaultdict(list)
 
     with sync_playwright() as pw:
-        b = pw.chromium.launch(executable_path="/tmp/chromium",
+        b = pw.chromium.launch(executable_path=CHROME,
                                args=["--no-sandbox", "--disable-gpu"])
         p = b.new_page(viewport={"width": 1440, "height": 900})
 
