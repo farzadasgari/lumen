@@ -413,3 +413,56 @@ def teams(head):
                              f'{btn("New team", icon="bi-plus-lg")}')}
 {cards}
 <div class="mt-3 mt-xl-4">{row([invites, activity], ["col-12 col-xl-6", "col-12 col-xl-6"])}</div>'''
+
+
+def wizard(head):
+    step_nav = '''<ol class="steps mb-4">
+  <li class="step is-done"><span class="step-label">Account</span></li>
+  <li class="step is-active"><span class="step-label">Workspace</span></li>
+  <li class="step"><span class="step-label">Invite team</span></li>
+  <li class="step"><span class="step-label">Finish</span></li>
+</ol>'''
+
+    body = f'''{step_nav}
+<div class="mb-4">
+  <h2 class="h5 mb-1">Set up your workspace</h2>
+  <p class="u-muted mb-0">You can change any of this later in Settings.</p>
+</div>
+<form data-validate data-success-title="Workspace created" class="row g-3">
+  {field("Workspace name", '<input class="form-control form-control-lg" type="text" value="Acme Cloud" required data-label="Workspace name"><div class="invalid-feedback"></div>', required=True)}
+  {field("Workspace URL", '<div class="input-group"><span class="input-group-text">lumen.dev/</span><input class="form-control" type="text" value="acme-cloud" pattern="[a-z0-9-]{3,}" data-pattern-message="Use lower-case letters, numbers and hyphens only."></div><div class="invalid-feedback"></div>', hint="This appears in every link you share.")}
+  {field("What will you use this for?", '''<div class="row g-2 mt-1">
+      <div class="col-12 col-md-4"><label class="option-card"><input class="form-check-input" type="radio" name="wz-use" checked>
+        <span class="option-card-text"><span class="option-card-title">Engineering</span>
+        <span class="u-muted">Deploys and incidents</span></span></label></div>
+      <div class="col-12 col-md-4"><label class="option-card"><input class="form-check-input" type="radio" name="wz-use">
+        <span class="option-card-text"><span class="option-card-title">Commerce</span>
+        <span class="u-muted">Orders and stock</span></span></label></div>
+      <div class="col-12 col-md-4"><label class="option-card"><input class="form-check-input" type="radio" name="wz-use">
+        <span class="option-card-text"><span class="option-card-title">Finance</span>
+        <span class="u-muted">Invoices and cash flow</span></span></label></div>
+    </div>''')}
+  {field("Region", '<select class="form-select"><option>eu-west-1 · Ireland</option><option>us-east-1 · Virginia</option><option>ap-southeast-1 · Singapore</option></select>', col="col-12 col-md-6", hint="Where your data is stored. This cannot be changed later.")}
+  {field("Time zone", '<select class="form-select"><option>Europe/Dublin</option><option>UTC</option><option>America/New_York</option></select>', col="col-12 col-md-6")}
+  <div class="col-12 d-flex gap-2 mt-4">
+    <button class="btn btn-outline-secondary" type="button"><i class="bi bi-arrow-left" aria-hidden="true"></i>Back</button>
+    <button class="btn btn-primary ms-auto" type="submit">Continue<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+  </div>
+</form>'''
+
+    notes = card('''<p class="u-muted">A wizard is the right pattern when the steps are genuinely
+   sequential and each one narrows what the next asks. It is the wrong pattern for a settings page,
+   where people arrive knowing which single field they came to change.</p>
+<ul class="stack-list" style="font-size:var(--fs-sm)">
+  <li class="media-row"><i class="bi bi-check2 text-success nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main">Completed steps stay clickable, so going back costs nothing.</div></li>
+  <li class="media-row"><i class="bi bi-check2 text-success nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main">Each step validates on its own, so a mistake surfaces immediately
+      rather than at the end.</div></li>
+  <li class="media-row"><i class="bi bi-check2 text-success nav-icon" aria-hidden="true"></i>
+    <div class="media-row-main">The irreversible choice is labelled as irreversible, at the moment
+      it is made.</div></li>
+</ul>''', title="When to use a wizard")
+
+    return f'''{head("Multi-step wizard", "A sequential form, one decision at a time.")}
+{row([card(body), notes], ["col-12 col-xl-8", "col-12 col-xl-4"])}'''
