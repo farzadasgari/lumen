@@ -120,3 +120,59 @@ def product_edit(head):
   <a class="btn btn-outline-secondary" href="products.html">Cancel</a>
 </div>
 </form>'''
+
+
+def inventory(head):
+    items = [
+        ("Atlas Mechanical Keyboard", "ATL-884", 4, 15, "DUB1", 189),
+        ("Meridian Desk Lamp", "MRD-210", 68, 20, "DUB1", 129),
+        ("Cadence Studio Monitor", "CAD-540", 22, 10, "RTM2", 399),
+        ("Nimbus USB-C Dock", "NIM-201", 11, 15, "DUB1", 89),
+        ("Vertex Laptop Stand", "VTX-045", 0, 12, "RTM2", 59),
+        ("Halcyon Noise Filter", "HAL-330", 34, 10, "DUB1", 249),
+        ("Orbit Cable Tray", "ORB-118", 120, 30, "RTM2", 39),
+        ("Lumen Key Switch Set", "LUM-006", 240, 50, "DUB1", 24),
+    ]
+    body = ""
+    for name, sku, qty, low, wh, price in items:
+        state = "out" if qty == 0 else ("low" if qty < low else "in")
+        pill = (status("Out of stock", "danger") if state == "out"
+                else status("Low stock", "warning") if state == "low"
+        else status("In stock", "success"))
+        pct = min(100, round(qty / max(low * 3, 1) * 100))
+        tone = "danger" if state == "out" else ("warning" if state == "low" else "")
+        body += f'''<tr data-status="{state}">
+  {row_check(name)}
+  <td data-sort="{name}"><span class="fw-medium">{name}</span></td>
+  <td class="p-2 u-mono">{sku}</td>
+  <td class="p-3">{badge(wh, "")}</td>
+  <td class="u-num" data-sort="{qty}">{qty}</td>
+  <td class="p-2 u-num u-muted">{low}</td>
+  <td style="min-width:120px">{progress(pct, tone=tone, label="")}</td>
+  <td>{pill}</td>
+</tr>'''
+
+    return f'''{head("Inventory", "Stock on hand, by warehouse.",
+                     actions=f'{btn("Export", variant="outline-secondary", icon="bi-download")} '
+                             f'{btn("Receive stock", icon="bi-box-arrow-in-down")}')}
+{grid([
+        metric("Units in stock", "0", note="Across 2 warehouses", icon="bi-boxes", count_to="499"),
+        metric("Below reorder point", "0", delta="2 since Monday", dir_="down", note="Needs a purchase order",
+               icon="bi-exclamation-triangle", count_to="3"),
+        metric("Out of stock", "0", note="Losing sales now", icon="bi-x-octagon", count_to="1"),
+        metric("Stock value", "$0", note="At cost", icon="bi-safe", count_to="128400", prefix="$", compact=True),
+    ], 4)}
+<div class="mt-3 mt-xl-4">
+{datatable(
+        tid="inv", page_size=8,
+        headers=[("Product", True, ""), ("SKU", True, "p-2"), ("Warehouse", True, "p-3"),
+                 ("On hand", True, ""), ("Reorder at", True, "p-2"),
+                 ("Level", False, ""), ("Status", True, "")],
+        body=body,
+        filters=[("status", "All stock levels",
+                  [("in", "In stock"), ("low", "Low stock"), ("out", "Out of stock")])],
+        bulk=[("order", "Create purchase order", "outline-secondary"),
+              ("export", "Export", "outline-secondary")],
+        empty_html=empty("bi-boxes", "Nothing matches", "Try a different search or filter."),
+        caption="Stock on hand by product and warehouse")}
+</div>'''
