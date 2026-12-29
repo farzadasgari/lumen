@@ -774,3 +774,32 @@ def maintenance(head):
     </div>
   </div>
 </div>'''
+
+
+def coming_soon(head):
+    return '''<div class="error-page">
+  <div class="error-body">
+    <a class="auth-brand" href="../../index.html">
+      <span class="brand-mark">N</span><span class="brand-name">LUMEN</span>
+    </a>
+    <p class="u-subtle u-mono mb-2" style="letter-spacing:0.08em">SHIPPING OCTOBER 2026</p>
+    <h1 class="h3 mb-2">Workflow automation</h1>
+    <p class="u-muted mb-4">Rules that act on your data without you watching it: reorder stock when
+       it drops, escalate an invoice the day it goes overdue, page someone when latency moves.</p>
+
+    <form class="d-flex gap-2 mb-3" style="max-width:420px;margin-inline:auto" data-validate
+          data-success-title="You are on the list"
+          data-success-text="We will email you the day it ships.">
+      <label class="sr-only" for="cs-email">Email address</label>
+      <input class="form-control" id="cs-email" type="email" required
+             placeholder="name@company.com" data-label="Email">
+      <button class="btn btn-primary" type="submit">Notify me</button>
+    </form>
+    <p class="u-subtle mb-4" style="font-size:var(--fs-xs)">One email, on launch day. Nothing else.</p>
+
+    <div class="error-actions">
+      <a class="btn btn-outline-secondary" href="../../index.html">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>Back to dashboard</a>
+    </div>
+  </div>
+</div>'''
