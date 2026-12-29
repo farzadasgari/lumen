@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="purple" data-mode="light" data-style="standard"
+      data-sidebar="fixed" data-navbar="fixed" data-layout="fluid" data-density="comfortable"
+      data-bs-theme="light" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Typography · LUMEN</title>
+<meta name="description" content="The type scale and the two families.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Typography · LUMEN">
+<meta property="og:description" content="The type scale and the two families.">
+<meta property="og:image" content="../../assets/images/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+
+<!-- Applied before first paint so a saved dark or neon theme never flashes light. -->
+<script>
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem('lumen.settings.v1') || '{}');
+    var d = document.documentElement;
+    var mode = s.mode === 'system' || !s.mode
+      ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : s.mode;
+    d.setAttribute('data-theme', s.theme || 'purple');
+    d.setAttribute('data-mode', mode);
+    d.setAttribute('data-bs-theme', mode);
+    d.setAttribute('data-style', s.style || 'standard');
+    d.setAttribute('data-sidebar', s.sidebar || 'fixed');
+    d.setAttribute('data-navbar', s.navbar || 'fixed');
+    d.setAttribute('data-layout', s.layout || 'fluid');
+    d.setAttribute('data-density', s.density || 'comfortable');
+    d.setAttribute('dir', s.dir || 'ltr');
+    if (s.dir === 'rtl') {
+      document.write('<link id="bs-css" rel="stylesheet" href="../../assets/css/bootstrap.rtl.min.css" data-ltr="../../assets/css/bootstrap.min.css" data-rtl="../../assets/css/bootstrap.rtl.min.css">');
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+if (!document.getElementById('bs-css')) {
+  document.write('<link id="bs-css" rel="stylesheet" href="../../assets/css/bootstrap.min.css" data-ltr="../../assets/css/bootstrap.min.css" data-rtl="../../assets/css/bootstrap.rtl.min.css">');
+}
+</script>
+<noscript><link rel="stylesheet" href="../../assets/css/bootstrap.min.css"></noscript>
+
+<link rel="stylesheet" href="../../assets/css/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../../assets/css/variables.css">
+<link rel="stylesheet" href="../../assets/css/themes.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/neon.css">
+<link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="page-loader" id="page-loader" aria-hidden="true"><span class="spinner spinner-lg"></span></div><div class="app">
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <a class="sidebar-brand" href="../../index.html">
+    <span class="brand-mark" aria-hidden="true">LU</span>
+    <span class="brand-text">
+      <span class="brand-name">LUMEN</span>
+      <span class="brand-sub">control</span>
+    </span>
+  </a>
+
+  <div class="workspace dropdown">
+    <button class="workspace-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <span class="workspace-avatar" aria-hidden="true">NL</span>
+      <span class="workspace-meta">
+        <span class="workspace-name u-truncate">Northwind Labs</span>
+        <span class="workspace-plan">Enterprise plan</span>
+      </span>
+      <i class="bi bi-chevron-expand nav-caret" aria-hidden="true"></i>
+    </button>
+    <ul class="dropdown-menu" style="width:100%">
+      <li><h6 class="dropdown-header">Switch workspace</h6></li>
+      <li><a class="dropdown-item active" href="#"><i class="bi bi-check2 me-2"></i>Northwind Labs</a></li>
+      <li><a class="dropdown-item" href="#"><span class="me-2" style="width:16px;display:inline-block"></span>Harbour Analytics</a></li>
+      <li><a class="dropdown-item" href="#"><span class="me-2" style="width:16px;display:inline-block"></span>Meridian Retail</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" href="../../pages/settings/general.html"><i class="bi bi-plus-lg me-2"></i>New workspace</a></li>
+    </ul>
+  </div>
+
+  <nav class="sidebar-nav"><div class="nav-section"><div class="nav-section-title">Overview</div><ul class="nav-list"><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-0-0" role="button" aria-expanded="false" aria-controls="sub-0-0"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span class="nav-label">Dashboards</span><span class="nav-badge">6</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-0-0"><li><a class="nav-sub-link" href="../../index.html">Analytics</a></li><li><a class="nav-sub-link" href="../../pages/dashboards/ecommerce.html">E-Commerce</a></li><li><a class="nav-sub-link" href="../../pages/dashboards/crm.html">CRM</a></li><li><a class="nav-sub-link" href="../../pages/dashboards/finance.html">Finance</a></li><li><a class="nav-sub-link" href="../../pages/dashboards/projects.html">Projects</a></li><li><a class="nav-sub-link" href="../../pages/dashboards/ai.html">AI Platform</a></li></ul></li><li><a class="nav-item-link" href="../../pages/utilities/status.html"><i class="bi bi-activity" aria-hidden="true"></i><span class="nav-label">System status</span></a></li></ul></div><div class="nav-section"><div class="nav-section-title">Workspace</div><ul class="nav-list"><li><a class="nav-item-link" href="../../pages/applications/mail.html"><i class="bi bi-envelope" aria-hidden="true"></i><span class="nav-label">Mail</span><span class="nav-badge is-accent">12</span></a></li><li><a class="nav-item-link" href="../../pages/applications/chat.html"><i class="bi bi-chat-dots" aria-hidden="true"></i><span class="nav-label">Chat</span><span class="nav-badge is-accent">3</span></a></li><li><a class="nav-item-link" href="../../pages/applications/calendar.html"><i class="bi bi-calendar3" aria-hidden="true"></i><span class="nav-label">Calendar</span></a></li><li><a class="nav-item-link" href="../../pages/applications/file-manager.html"><i class="bi bi-folder2-open" aria-hidden="true"></i><span class="nav-label">Files</span></a></li><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-1-4" role="button" aria-expanded="false" aria-controls="sub-1-4"><i class="bi bi-check2-square" aria-hidden="true"></i><span class="nav-label">Tasks</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-1-4"><li><a class="nav-sub-link" href="../../pages/applications/tasks.html">Task list</a></li><li><a class="nav-sub-link" href="../../pages/applications/kanban.html">Kanban board</a></li></ul></li></ul></div><div class="nav-section"><div class="nav-section-title">Commerce</div><ul class="nav-list"><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-2-0" role="button" aria-expanded="false" aria-controls="sub-2-0"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="nav-label">Products</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-2-0"><li><a class="nav-sub-link" href="../../pages/e-commerce/products.html">All products</a></li><li><a class="nav-sub-link" href="../../pages/e-commerce/product-detail.html">Product detail</a></li><li><a class="nav-sub-link" href="../../pages/e-commerce/product-edit.html">Add product</a></li><li><a class="nav-sub-link" href="../../pages/e-commerce/inventory.html">Inventory</a></li></ul></li><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-2-1" role="button" aria-expanded="false" aria-controls="sub-2-1"><i class="bi bi-receipt" aria-hidden="true"></i><span class="nav-label">Orders</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-2-1"><li><a class="nav-sub-link" href="../../pages/e-commerce/orders.html">All orders</a></li><li><a class="nav-sub-link" href="../../pages/e-commerce/order-detail.html">Order detail</a></li><li><a class="nav-sub-link" href="../../pages/e-commerce/customers.html">Customers</a></li></ul></li><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-2-2" role="button" aria-expanded="false" aria-controls="sub-2-2"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span class="nav-label">Invoices</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-2-2"><li><a class="nav-sub-link" href="../../pages/e-commerce/invoices.html">Invoice list</a></li><li><a class="nav-sub-link" href="../../pages/e-commerce/invoice-detail.html">Invoice detail</a></li></ul></li><li><a class="nav-item-link" href="../../pages/utilities/pricing.html"><i class="bi bi-tags" aria-hidden="true"></i><span class="nav-label">Plans & pricing</span></a></li></ul></div><div class="nav-section"><div class="nav-section-title">People</div><ul class="nav-list"><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-3-0" role="button" aria-expanded="false" aria-controls="sub-3-0"><i class="bi bi-people" aria-hidden="true"></i><span class="nav-label">Users</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-3-0"><li><a class="nav-sub-link" href="../../pages/users/list.html">All users</a></li><li><a class="nav-sub-link" href="../../pages/users/profile.html">Profile</a></li><li><a class="nav-sub-link" href="../../pages/users/roles.html">Roles & permissions</a></li><li><a class="nav-sub-link" href="../../pages/users/teams.html">Teams</a></li></ul></li></ul></div><div class="nav-section"><div class="nav-section-title">Design system</div><ul class="nav-list"><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-4-0" role="button" aria-expanded="false" aria-controls="sub-4-0"><i class="bi bi-boxes" aria-hidden="true"></i><span class="nav-label">Components</span><span class="nav-badge">9</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-4-0"><li><a class="nav-sub-link" href="../../pages/components/buttons.html">Buttons</a></li><li><a class="nav-sub-link" href="../../pages/components/cards.html">Cards</a></li><li><a class="nav-sub-link" href="../../pages/components/alerts.html">Alerts & toasts</a></li><li><a class="nav-sub-link" href="../../pages/components/navigation.html">Navigation</a></li><li><a class="nav-sub-link" href="../../pages/components/overlays.html">Overlays</a></li><li><a class="nav-sub-link" href="../../pages/components/feedback.html">Feedback & loading</a></li><li><a class="nav-sub-link" href="../../pages/components/data-display.html">Data display</a></li><li><a class="nav-sub-link" href="../../pages/components/empty-states.html">Empty & error states</a></li><li><a class="nav-sub-link" href="../../pages/components/icons.html">Icons</a></li></ul></li><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-4-1" role="button" aria-expanded="false" aria-controls="sub-4-1"><i class="bi bi-input-cursor-text" aria-hidden="true"></i><span class="nav-label">Forms</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-4-1"><li><a class="nav-sub-link" href="../../pages/forms/elements.html">Controls</a></li><li><a class="nav-sub-link" href="../../pages/forms/layouts.html">Layouts</a></li><li><a class="nav-sub-link" href="../../pages/forms/validation.html">Validation</a></li><li><a class="nav-sub-link" href="../../pages/forms/wizard.html">Multi-step wizard</a></li></ul></li><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-4-2" role="button" aria-expanded="false" aria-controls="sub-4-2"><i class="bi bi-table" aria-hidden="true"></i><span class="nav-label">Tables</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-4-2"><li><a class="nav-sub-link" href="../../pages/tables/basic.html">Table styles</a></li><li><a class="nav-sub-link" href="../../pages/tables/data-table.html">Advanced data table</a></li><li><a class="nav-sub-link" href="../../pages/tables/responsive.html">Mobile strategies</a></li></ul></li><li><a class="nav-item-link" href="../../pages/utilities/charts.html"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span class="nav-label">Charts</span></a></li><li><a class="nav-item-link" href="../../pages/utilities/maps.html"><i class="bi bi-geo-alt" aria-hidden="true"></i><span class="nav-label">Maps</span></a></li><li><a class="nav-item-link" data-bs-toggle="collapse" href="#sub-4-5" role="button" aria-expanded="true" aria-controls="sub-4-5"><i class="bi bi-palette" aria-hidden="true"></i><span class="nav-label">Foundations</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse show" id="sub-4-5"><li><a class="nav-sub-link" href="../../pages/utilities/colors.html">Colour</a></li><li><a class="nav-sub-link active" href="../../pages/utilities/typography.html">Typography</a></li><li><a class="nav-sub-link" href="../../pages/utilities/spacing.html">Spacing & radius</a></li><li><a class="nav-sub-link" href="../../pages/utilities/responsive-lab.html">Responsive lab</a></li></ul></li></ul></div><div class="nav-section"><div class="nav-section-title">Account</div><ul class="nav-list"><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-5-0" role="button" aria-expanded="false" aria-controls="sub-5-0"><i class="bi bi-sliders" aria-hidden="true"></i><span class="nav-label">Settings</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-5-0"><li><a class="nav-sub-link" href="../../pages/settings/general.html">General</a></li><li><a class="nav-sub-link" href="../../pages/settings/appearance.html">Appearance</a></li><li><a class="nav-sub-link" href="../../pages/settings/security.html">Security</a></li><li><a class="nav-sub-link" href="../../pages/settings/notifications.html">Notifications</a></li><li><a class="nav-sub-link" href="../../pages/settings/billing.html">Billing</a></li><li><a class="nav-sub-link" href="../../pages/settings/api-keys.html">API keys</a></li></ul></li><li><a class="nav-item-link" href="../../pages/utilities/notifications.html"><i class="bi bi-bell" aria-hidden="true"></i><span class="nav-label">Notifications</span></a></li><li><a class="nav-item-link" href="../../pages/utilities/search.html"><i class="bi bi-search" aria-hidden="true"></i><span class="nav-label">Search results</span></a></li><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-5-3" role="button" aria-expanded="false" aria-controls="sub-5-3"><i class="bi bi-shield-lock" aria-hidden="true"></i><span class="nav-label">Authentication</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-5-3"><li><a class="nav-sub-link" href="../../pages/authentication/login.html">Sign in</a></li><li><a class="nav-sub-link" href="../../pages/authentication/register.html">Create account</a></li><li><a class="nav-sub-link" href="../../pages/authentication/forgot-password.html">Forgot password</a></li><li><a class="nav-sub-link" href="../../pages/authentication/reset-password.html">Reset password</a></li><li><a class="nav-sub-link" href="../../pages/authentication/verify-email.html">Verify email</a></li><li><a class="nav-sub-link" href="../../pages/authentication/two-factor.html">Two-factor</a></li><li><a class="nav-sub-link" href="../../pages/authentication/lock-screen.html">Lock screen</a></li></ul></li><li><a class="nav-item-link collapsed" data-bs-toggle="collapse" href="#sub-5-4" role="button" aria-expanded="false" aria-controls="sub-5-4"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i><span class="nav-label">Error pages</span><i class="bi bi-chevron-right nav-caret" aria-hidden="true"></i></a><ul class="nav-sub collapse" id="sub-5-4"><li><a class="nav-sub-link" href="../../pages/errors/404.html">404 — Not found</a></li><li><a class="nav-sub-link" href="../../pages/errors/403.html">403 — Forbidden</a></li><li><a class="nav-sub-link" href="../../pages/errors/500.html">500 — Server error</a></li><li><a class="nav-sub-link" href="../../pages/errors/503.html">503 — Unavailable</a></li><li><a class="nav-sub-link" href="../../pages/errors/maintenance.html">Maintenance</a></li><li><a class="nav-sub-link" href="../../pages/errors/coming-soon.html">Coming soon</a></li></ul></li></ul></div></nav>
+
+  <div class="sidebar-footer">
+    <ul class="nav-list mb-2">
+      <li><a class="nav-item-link" href="../../pages/utilities/status.html"><i class="bi bi-life-preserver" aria-hidden="true"></i><span class="nav-label">Help &amp; support</span></a></li>
+    </ul>
+    <div class="dropdown">
+      <button class="sidebar-user" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <span class="avatar avatar-sm avatar-primary" aria-hidden="true">FA</span>
+        <span class="sidebar-user-meta">
+          <span class="sidebar-user-name">Farzad Asgari</span>
+          <span class="sidebar-user-role">Platform administrator</span>
+        </span>
+        <i class="bi bi-three-dots" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown-menu w-100">
+        <li><a class="dropdown-item" href="../../pages/users/profile.html"><i class="bi bi-person me-2"></i>My profile</a></li>
+        <li><a class="dropdown-item" href="../../pages/settings/general.html"><i class="bi bi-sliders me-2"></i>Settings</a></li>
+        <li><a class="dropdown-item" href="../../pages/settings/api-keys.html"><i class="bi bi-key me-2"></i>API keys</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="../../pages/authentication/lock-screen.html"><i class="bi bi-lock me-2"></i>Lock screen</a></li>
+        <li><a class="dropdown-item text-danger" href="../../pages/authentication/login.html"><i class="bi bi-box-arrow-right me-2"></i>Sign out</a></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+
+<header class="navbar-top">
+  <button class="nav-icon-btn" type="button" data-action="toggle-sidebar" aria-label="Toggle navigation">
+    <i class="bi bi-list" aria-hidden="true"></i>
+  </button>
+
+  <nav class="app-breadcrumb nav-hide-sm" aria-label="Breadcrumb"><a href="#" class="crumb">Foundations</a><i class="bi bi-chevron-right sep" aria-hidden="true"></i><span class="current">Typography</span></nav>
+
+  <div class="ms-auto d-flex align-items-center gap-1">
+    <button class="search-trigger" type="button" data-bs-toggle="modal" data-bs-target="#command-palette">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <span>Search or jump to…</span>
+      <span class="kbd">Ctrl K</span>
+    </button>
+    <button class="nav-icon-btn d-md-none" type="button" data-bs-toggle="modal" data-bs-target="#command-palette" aria-label="Search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+    </button>
+
+    <div class="dropdown nav-hide-sm">
+      <button class="nav-icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Messages, 3 unread">
+        <i class="bi bi-chat-dots" aria-hidden="true"></i><span class="nav-count">3</span>
+      </button>
+      <div class="dropdown-menu dropdown-menu-end panel-menu" data-mobile-sheet>
+        <div class="panel-head">
+          <h6>Messages</h6>
+          <a href="../../pages/applications/chat.html" class="btn btn-link btn-sm">Open chat</a>
+        </div>
+        <div class="panel-body">
+          <a class="panel-item is-unread" href="../../pages/applications/chat.html">
+            <span class="avatar avatar-sm avatar-primary" aria-hidden="true">RK</span>
+            <span class="flex-grow-1 min-w-0">
+              <span class="panel-item-title d-block">Rita Kowalski</span>
+              <span class="panel-item-text d-block u-truncate">The revised pricing table is ready for review.</span>
+            </span>
+            <span class="panel-item-time">4m</span>
+          </a>
+          <a class="panel-item is-unread" href="../../pages/applications/chat.html">
+            <span class="avatar avatar-sm" aria-hidden="true">DM</span>
+            <span class="flex-grow-1 min-w-0">
+              <span class="panel-item-title d-block">Dana Mbeki</span>
+              <span class="panel-item-text d-block u-truncate">Can you approve the Q3 budget line?</span>
+            </span>
+            <span class="panel-item-time">1h</span>
+          </a>
+          <a class="panel-item" href="../../pages/applications/chat.html">
+            <span class="avatar avatar-sm" aria-hidden="true">TS</span>
+            <span class="flex-grow-1 min-w-0">
+              <span class="panel-item-title d-block">Tomás Silva</span>
+              <span class="panel-item-text d-block u-truncate">Deploy finished. All checks green.</span>
+            </span>
+            <span class="panel-item-time">3h</span>
+          </a>
+        </div>
+        <div class="panel-foot"><a href="../../pages/applications/chat.html" class="btn btn-link btn-sm">See all messages</a></div>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="nav-icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 5 unread">
+        <i class="bi bi-bell" aria-hidden="true"></i><span class="nav-count">5</span>
+      </button>
+      <div class="dropdown-menu dropdown-menu-end panel-menu" data-mobile-sheet>
+        <div class="panel-head">
+          <h6>Notifications</h6>
+          <button class="btn btn-link btn-sm" type="button" data-demo-toast="success">Mark all read</button>
+        </div>
+        <div class="panel-body">
+          <a class="panel-item is-unread" href="../../pages/utilities/notifications.html">
+            <i class="bi bi-exclamation-triangle-fill text-warning mt-1" aria-hidden="true"></i>
+            <span class="flex-grow-1 min-w-0">
+              <span class="panel-item-title d-block">Storage at 92%</span>
+              <span class="panel-item-text d-block">Archive old exports or add capacity.</span>
+            </span>
+            <span class="panel-item-time">9m</span>
+          </a>
+          <a class="panel-item is-unread" href="../../pages/e-commerce/orders.html">
+            <i class="bi bi-bag-check-fill text-success mt-1" aria-hidden="true"></i>
+            <span class="flex-grow-1 min-w-0">
+              <span class="panel-item-title d-block">142 orders today</span>
+              <span class="panel-item-text d-block">Your best Tuesday this quarter.</span>
+            </span>
+            <span class="panel-item-time">1h</span>
+          </a>
+          <a class="panel-item" href="../../pages/settings/security.html">
+            <i class="bi bi-shield-check mt-1" aria-hidden="true"></i>
+            <span class="flex-grow-1 min-w-0">
+              <span class="panel-item-title d-block">New sign-in from Lisbon</span>
+              <span class="panel-item-text d-block">Chrome on macOS · 84.12.9.201</span>
+            </span>
+            <span class="panel-item-time">5h</span>
+          </a>
+        </div>
+        <div class="panel-foot"><a href="../../pages/utilities/notifications.html" class="btn btn-link btn-sm">See all notifications</a></div>
+      </div>
+    </div>
+
+    <button class="nav-icon-btn" type="button" data-action="toggle-mode" aria-label="Switch between light and dark">
+      <i class="bi bi-circle-half" aria-hidden="true"></i>
+    </button>
+    <button class="nav-icon-btn nav-hide-sm" type="button" data-action="fullscreen" aria-label="Enter fullscreen">
+      <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+    </button>
+
+    <div class="dropdown nav-hide-sm">
+      <button class="nav-icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language">
+        <i class="bi bi-translate" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end" data-mobile-sheet>
+        <li><h6 class="dropdown-header">Language</h6></li>
+        <li><button class="dropdown-item active" type="button">English</button></li>
+        <li><button class="dropdown-item" type="button">Deutsch</button></li>
+        <li><button class="dropdown-item" type="button">Español</button></li>
+        <li><button class="dropdown-item" type="button">فارسی</button></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><h6 class="dropdown-header">Text direction</h6></li>
+        <li><button class="dropdown-item" type="button" data-set="dir" data-value="ltr">Left to right</button></li>
+        <li><button class="dropdown-item" type="button" data-set="dir" data-value="rtl">Right to left</button></li>
+      </ul>
+    </div>
+
+    <div class="dropdown">
+      <button class="nav-icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+        <span class="avatar avatar-sm avatar-primary" aria-hidden="true">FA</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end" style="min-width:230px" data-mobile-sheet>
+        <li class="px-3 py-2">
+          <div class="fw-semibold">Farzad Asgari</div>
+          <div class="u-subtle" style="font-size:var(--fs-sm)">farzad@northwind.example</div>
+        </li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="../../pages/users/profile.html"><i class="bi bi-person me-2"></i>My profile</a></li>
+        <li><a class="dropdown-item" href="../../pages/settings/general.html"><i class="bi bi-sliders me-2"></i>Settings</a></li>
+        <li><a class="dropdown-item" href="../../pages/settings/billing.html"><i class="bi bi-credit-card me-2"></i>Billing</a></li>
+        <li><button class="dropdown-item d-md-none" type="button" data-action="toggle-style"><i class="bi bi-lightning-charge me-2"></i>Toggle neon</button></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-danger" href="../../pages/authentication/login.html"><i class="bi bi-box-arrow-right me-2"></i>Sign out</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+<div class="app-main"><main class="app-content" id="main-content"><div class="page-head">
+  <div class="page-head-main">
+    <h1 class="page-title">Typography</h1>
+    <p class="page-sub">One family for the interface, one for anything machine-readable.</p>
+  </div>
+  
+</div>
+<div class="row g-3 g-xl-4"><div class="col-12 col-xl-5"><section class="card "><div class="card-header">
+  <div>
+    <h2 class="h6 mb-0">Type scale</h2>
+    <p class="card-title-sub mb-0">Nine steps, fluid where it earns it</p>
+  </div>
+  
+</div><div class="card-body "><div class="token-row">
+  <span class="token-name u-mono">--fs-4xl</span>
+  <span style="font-size:var(--fs-4xl);line-height:1.2;font-weight:700">Display</span>
+</div><div class="token-row">
+  <span class="token-name u-mono">--fs-3xl</span>
+  <span style="font-size:var(--fs-3xl);line-height:1.2;font-weight:700">Heading 1</span>
+</div><div class="token-row">
+  <span class="token-name u-mono">--fs-2xl</span>
+  <span style="font-size:var(--fs-2xl);line-height:1.2;font-weight:600">Heading 2</span>
+</div><div class="token-row">
+  <span class="token-name u-mono">--fs-xl</span>
+  <span style="font-size:var(--fs-xl);line-height:1.2;font-weight:600">Heading 3</span>
+</div><div class="token-row">
+  <span class="token-name u-mono">--fs-lg</span>
+  <span style="font-size:var(--fs-lg);line-height:1.2;font-weight:600">Heading 4</span>
+</div><div class="token-row">
+  <span class="token-name u-mono">--fs-md</span>
+  <span style="font-size:var(--fs-md);line-height:1.2;font-weight:400">Body text</span>
+</div><div class="token-row">
+  <span class="token-name u-mono">--fs-sm</span>
+  <span style="font-size:var(--fs-sm);line-height:1.2;font-weight:400">Small text</span>
+</div><div class="token-row">
+  <span class="token-name u-mono">--fs-xs</span>
+  <span style="font-size:var(--fs-xs);line-height:1.2;font-weight:400">Caption</span>
+</div><div class="token-row">
+  <span class="token-name u-mono">--fs-2xs</span>
+  <span style="font-size:var(--fs-2xs);line-height:1.2;font-weight:500">Micro label</span>
+</div></div></section></div><div class="col-12 col-xl-7"><section class="card "><div class="card-header">
+  <div>
+    <h2 class="h6 mb-0">In use</h2>
+    
+  </div>
+  
+</div><div class="card-body "><h1>The quick brown fox</h1>
+<h2>Jumps over the lazy dog</h2>
+<h3>Pack my box with five dozen jugs</h3>
+<p>Body copy is set in IBM Plex Sans at a measure of roughly 70 characters, which is where prose stays
+   comfortable to read. Line height is looser than a heading needs because the eye has further to travel
+   back to the start of the next line.</p>
+<p><small class="u-muted">Small text carries captions, hints and metadata.</small></p>
+<blockquote class="blockquote"><p>A dashboard is read at a glance, so its type has to work at a
+   glance too.</p></blockquote>
+<p>Inline <code>code</code> and <a href="#">links</a> sit inside body copy without disturbing the line.</p>
+<p class="u-num">Tabular figures: 1,284,300 · 09/27 · $318.82 · 148ms</p></div></section></div></div>
+<div class="mt-3"><section class="card "><div class="card-header">
+  <div>
+    <h2 class="h6 mb-0">The two families</h2>
+    
+  </div>
+  
+</div><div class="card-body ">
+<div class="row g-4">
+  <div class="col-12 col-md-6">
+    <p class="form-label">IBM Plex Sans — the interface</p>
+    <p style="font-size:var(--fs-lg)">Sidebar labels, headings, body copy, buttons, form fields.</p>
+    <p class="u-muted mb-0">Chosen because it was drawn for screens and for data-heavy software, and
+       because its numerals stay distinct at 12px where most grotesques blur.</p>
+  </div>
+  <div class="col-12 col-md-6">
+    <p class="form-label">IBM Plex Mono — machine-readable content</p>
+    <p class="u-mono" style="font-size:var(--fs-lg)">SKU ATL-884 · nx_live_8f2a…4c91</p>
+    <p class="u-muted mb-0">Reserved for figures in tables, identifiers, keys, timings and code —
+       anywhere character alignment does real work. Never used decoratively.</p>
+  </div>
+</div></div></section></div></main></div></div>
+<button class="customizer-fab" type="button" data-bs-toggle="offcanvas" data-bs-target="#customizer"
+        aria-controls="customizer">
+  <i class="bi bi-sliders2" aria-hidden="true"></i> Customize
+</button>
+
+<div class="offcanvas offcanvas-end customizer" tabindex="-1" id="customizer" aria-labelledby="customizer-title">
+  <div class="offcanvas-header">
+    <div>
+      <h2 class="offcanvas-title h6 mb-0" id="customizer-title">Appearance</h2>
+      <p class="u-subtle mb-0" style="font-size:var(--fs-xs)">10 palettes &times; 2 modes &times; 2 styles</p>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <div class="cz-section">
+      <h3 class="cz-title">Palette <span class="cz-value" data-shows="theme"></span></h3>
+      <p class="cz-desc">Sets the accent used across navigation, charts and controls.</p>
+      <div class="swatch-grid" id="cz-swatches" role="radiogroup" aria-label="Colour palette"></div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Mode</h3>
+      <p class="cz-desc">System follows your operating system setting.</p>
+      <div class="seg" role="radiogroup" aria-label="Colour mode">
+        <button class="seg-btn" type="button" role="radio" data-set="mode" data-value="light"><i class="bi bi-sun"></i>Light</button>
+        <button class="seg-btn" type="button" role="radio" data-set="mode" data-value="dark"><i class="bi bi-moon-stars"></i>Dark</button>
+        <button class="seg-btn" type="button" role="radio" data-set="mode" data-value="system"><i class="bi bi-display"></i>System</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Visual style</h3>
+      <p class="cz-desc">Neon adds luminous edges and an ambient field. Same layout, different atmosphere.</p>
+      <div class="seg" role="radiogroup" aria-label="Visual style">
+        <button class="seg-btn" type="button" role="radio" data-set="style" data-value="standard"><i class="bi bi-square"></i>Standard</button>
+        <button class="seg-btn" type="button" role="radio" data-set="style" data-value="neon"><i class="bi bi-lightning-charge"></i>Neon</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Sidebar</h3>
+      <p class="cz-desc">Below 992px the sidebar always becomes an overlay.</p>
+      <div class="seg seg-stack" role="radiogroup" aria-label="Sidebar mode">
+        <button class="seg-btn" type="button" role="radio" data-set="sidebar" data-value="fixed">Fixed</button>
+        <button class="seg-btn" type="button" role="radio" data-set="sidebar" data-value="collapsed">Collapsed</button>
+        <button class="seg-btn" type="button" role="radio" data-set="sidebar" data-value="mini">Mini rail</button>
+        <button class="seg-btn" type="button" role="radio" data-set="sidebar" data-value="hover">Hover expand</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Navbar</h3>
+      <div class="seg" role="radiogroup" aria-label="Navbar mode">
+        <button class="seg-btn" type="button" role="radio" data-set="navbar" data-value="fixed">Fixed</button>
+        <button class="seg-btn" type="button" role="radio" data-set="navbar" data-value="static">Static</button>
+        <button class="seg-btn" type="button" role="radio" data-set="navbar" data-value="floating">Floating</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Content width</h3>
+      <div class="seg" role="radiogroup" aria-label="Layout width">
+        <button class="seg-btn" type="button" role="radio" data-set="layout" data-value="fluid">Fluid</button>
+        <button class="seg-btn" type="button" role="radio" data-set="layout" data-value="boxed">Boxed</button>
+        <button class="seg-btn" type="button" role="radio" data-set="layout" data-value="compact">Compact</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Text direction</h3>
+      <p class="cz-desc">RTL mirrors the whole layout, not just the text.</p>
+      <div class="seg" role="radiogroup" aria-label="Text direction">
+        <button class="seg-btn" type="button" role="radio" data-set="dir" data-value="ltr">LTR</button>
+        <button class="seg-btn" type="button" role="radio" data-set="dir" data-value="rtl">RTL</button>
+      </div>
+    </div>
+
+    <div class="cz-section">
+      <h3 class="cz-title">Density</h3>
+      <p class="cz-desc">Changes row heights and padding. Text size stays put.</p>
+      <div class="seg" role="radiogroup" aria-label="Density">
+        <button class="seg-btn" type="button" role="radio" data-set="density" data-value="compact">Compact</button>
+        <button class="seg-btn" type="button" role="radio" data-set="density" data-value="comfortable">Comfortable</button>
+        <button class="seg-btn" type="button" role="radio" data-set="density" data-value="spacious">Spacious</button>
+      </div>
+    </div>
+
+    <div class="cz-section border-0">
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary" type="button" data-action="copy-settings">
+          <i class="bi bi-clipboard"></i> Copy configuration
+        </button>
+        <button class="btn btn-secondary" type="button" data-action="reset-settings">
+          <i class="bi bi-arrow-counterclockwise"></i> Reset to defaults
+        </button>
+      </div>
+      <p class="cz-desc mt-3 mb-0">Your choices are saved in this browser and applied before the next page paints.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="command-palette" tabindex="-1" aria-labelledby="palette-title" aria-hidden="true">
+  <div class="modal-dialog palette-dialog modal-dialog-scrollable">
+    <div class="modal-content palette border-0">
+      <h2 class="visually-hidden" id="palette-title">Command palette</h2>
+      <div class="palette-input-row">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input class="palette-input" type="text" placeholder="Search pages, records and actions…"
+               aria-label="Search pages, records and actions" autocomplete="off" spellcheck="false">
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="palette-results" role="listbox" aria-label="Results"></div>
+      <div class="palette-foot">
+        <span><span class="kbd">&uarr;</span><span class="kbd">&darr;</span> navigate</span>
+        <span><span class="kbd">&crarr;</span> open</span>
+        <span><span class="kbd">Esc</span> close</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/chart.umd.js"></script>
+<script src="../../assets/js/components.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/layout.js"></script>
+<script src="../../assets/js/responsive.js"></script>
+<script src="../../assets/js/charts.js"></script>
+<script src="../../assets/js/applications.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>
