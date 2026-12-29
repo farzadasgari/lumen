@@ -1,3 +1,9 @@
+from parts import (avatar, badge, btn, card, chart, datatable, demo, empty,
+                   field, gauge, grid, icon_btn, media_rows, metric, progress,
+                   ranked, row, row_check, section, status, table, tabs,
+                   theme_swatches, timeline)
+
+
 def task_list(head):
     tasks = [
         ("Ship the 4.2 canary to 100%", "ATL-120", "DR", "High", "danger", "Today", "In progress", "info", True),
