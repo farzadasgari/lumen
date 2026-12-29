@@ -176,3 +176,80 @@ def inventory(head):
         empty_html=empty("bi-boxes", "Nothing matches", "Try a different search or filter."),
         caption="Stock on hand by product and warehouse")}
 </div>'''
+
+
+def order_detail(head):
+    lines = [
+        ("Atlas Mechanical Keyboard", "ATL-884", 1, "189.00"),
+        ("Lumen Key Switch Set", "LUM-006", 2, "48.00"),
+        ("Orbit Cable Tray", "ORB-118", 1, "39.00"),
+    ]
+    trs = "".join(f'''<tr>
+  <td data-label="Item"><span class="fw-medium">{n}</span><br>
+    <span class="u-mono u-subtle" style="font-size:var(--fs-xs)">{s}</span></td>
+  <td data-label="Qty" class="text-center u-num">{q}</td>
+  <td data-label="Amount" class="text-end u-num">${a}</td>
+</tr>''' for n, s, q, a in lines)
+
+    items = card(f'''<div class="table-wrap"><table class="table t-stack">
+  <caption class="sr-only">Items in this order</caption>
+  <thead><tr><th scope="col">Item</th><th scope="col" class="text-center">Qty</th>
+    <th scope="col" class="text-end">Amount</th></tr></thead>
+  <tbody>{trs}</tbody></table></div>
+<div class="invoice-totals mt-3">
+  <div class="invoice-total-row"><span>Subtotal</span><span class="u-num">$276.00</span></div>
+  <div class="invoice-total-row"><span>Shipping</span><span class="u-num">$8.00</span></div>
+  <div class="invoice-total-row is-grand"><span>Total paid</span><span class="u-num">$284.00</span></div>
+</div>''', title="Items", sub="3 items · 4 units")
+
+    progress_card = card(f'''<ol class="steps mb-0">
+  <li class="step is-done"><span class="step-label">Placed</span></li>
+  <li class="step is-done"><span class="step-label">Paid</span></li>
+  <li class="step is-active"><span class="step-label">Packed</span></li>
+  <li class="step"><span class="step-label">Shipped</span></li>
+  <li class="step"><span class="step-label">Delivered</span></li>
+</ol>''', title="Fulfilment")
+
+    customer = card(f'''<div class="d-flex align-items-center gap-3 mb-3">
+  {avatar("PR", cls="avatar-lg avatar-primary")}
+  <div><div class="fw-semibold">Priya Raman</div>
+    <div class="u-muted" style="font-size:var(--fs-sm)">priya@example.com</div></div>
+</div>
+<div class="detail-grid">
+  <div class="detail-item"><div class="k">Customer since</div><div class="v">March 2024</div></div>
+  <div class="detail-item"><div class="k">Orders</div><div class="v u-num">14</div></div>
+  <div class="detail-item"><div class="k">Lifetime value</div><div class="v u-num">$2,940</div></div>
+</div>
+<hr class="my-3">
+<p class="invoice-party-label">Shipping address</p>
+<p class="u-muted mb-3" style="font-size:var(--fs-sm)">12 Pearse Street<br>Dublin 2, D02 KX88<br>Ireland</p>
+<p class="invoice-party-label">Billing address</p>
+<p class="u-muted mb-0" style="font-size:var(--fs-sm)">Same as shipping</p>''', title="Customer")
+
+    payment = card(f'''<div class="detail-grid">
+  <div class="detail-item"><div class="k">Method</div><div class="v">Visa ending 4242</div></div>
+  <div class="detail-item"><div class="k">Authorised</div><div class="v">04 Sep, 09:24</div></div>
+  <div class="detail-item"><div class="k">Captured</div><div class="v">04 Sep, 09:24</div></div>
+  <div class="detail-item"><span class="u-muted">Reference</span><span class="u-mono">ch_3PqL2x</span></div>
+</div>
+<div class="d-flex gap-2 mt-3">
+  {btn("Refund", variant="outline-danger", size="sm", icon="bi-arrow-counterclockwise")}
+  {btn("Receipt", variant="outline-secondary", size="sm", icon="bi-receipt")}
+</div>''', title="Payment")
+
+    history = card(timeline([
+        ("bi-box-seam", "info", "Order packed", "Picked at DUB1 by Lars Kohl.", "Today, 11:02"),
+        ("bi-credit-card", "success", "Payment captured", "$284.00 on Visa ending 4242.", "Today, 09:24"),
+        ("bi-bag-check", "primary", "Order placed", "Through the storefront checkout.", "Today, 09:24"),
+    ]), title="History")
+
+    return f'''{head("Order #48210", "Placed 4 September 2026 by Priya Raman",
+                     actions=f'{btn("Back to orders", variant="outline-secondary", icon="bi-arrow-left", href="orders.html")} '
+                             f'{btn("Print packing slip", variant="outline-secondary", icon="bi-printer", attrs='data-action="print"')} '
+                             f'{btn("Mark shipped", icon="bi-truck")}')}
+<div class="d-flex flex-wrap gap-2 mb-3">
+  {status("Paid", "success")}{status("Packed", "info")}{badge("Express shipping", "")}
+</div>
+{row([progress_card + '<div class="mb-3"></div>' + items + '<div class="mb-3"></div>' + history,
+      customer + '<div class="mb-3"></div>' + payment],
+     ["col-12 col-xl-8", "col-12 col-xl-4"])}'''
