@@ -669,3 +669,77 @@ def pricing(head):
     <th scope="col" class="text-center">Enterprise</th></tr></thead>
   <tbody>{crows}</tbody></table></div>''', title="Compare plans")}</div>
 <div class="mt-3 mt-xl-4">{row([card(faq, title="Common questions")], ["col-12 col-xl-8"])}</div>'''
+
+
+def search_results(head):
+    results = [
+        ("bi-box-seam", "Atlas Mechanical Keyboard", "Product · ATL-884",
+         "A 75% mechanical board with hot-swappable switches and a machined aluminium case.",
+         "../e-commerce/product-detail.html"),
+        ("bi-receipt", "Order #48210", "Order · Priya Raman · $284.00",
+         "Paid on 4 September 2026, packed at DUB1, awaiting collection.",
+         "../e-commerce/order-detail.html"),
+        ("bi-people", "Dana Reyes", "Person · Platform lead",
+         "Owner on Acme Cloud. Two-factor enabled. Last seen two minutes ago.",
+         "../users/profile.html"),
+        ("bi-file-earmark-text", "INV-2214", "Invoice · Northwind Labs · $142,000.00",
+         "Issued 29 August 2026, due 12 September 2026. Currently sent, not yet paid.",
+         "../e-commerce/invoice-detail.html"),
+        ("bi-boxes", "Inventory — low stock", "Report",
+         "Three products are below their reorder point, one is out of stock entirely.",
+         "../e-commerce/inventory.html"),
+        ("bi-activity", "Search latency incident", "Incident · resolved",
+         "A replica reindex pushed p99 above 400ms for six minutes on 3 September.",
+         "status.html"),
+    ]
+    items = "".join(f'''<li class="media-row">
+  <span class="metric-icon"><i class="bi {i}" aria-hidden="true"></i></span>
+  <div class="media-row-main">
+    <a href="{href}" class="media-row-title">{t}</a>
+    <div class="u-subtle" style="font-size:var(--fs-xs)">{meta}</div>
+    <p class="u-muted mb-0" style="font-size:var(--fs-sm)">{d}</p>
+  </div>
+</li>''' for i, t, meta, d, href in results)
+
+    return f'''{head("Search results", "6 results for “atlas”")}
+<section class="card mb-3">
+  <div class="card-body">
+    <div class="field-affix">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input class="form-control form-control-lg" type="search" value="atlas"
+             aria-label="Search everything">
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      <span class="chip chip-active">Everything</span>
+      <span class="chip">Products</span><span class="chip">Orders</span>
+      <span class="chip">People</span><span class="chip">Invoices</span>
+      <span class="chip">Files</span>
+    </div>
+  </div>
+</section>
+
+{row([
+        card(f'<ul class="stack-list mb-0">{items}</ul>', title="Results", flush=False),
+        card(f'''<p class="form-label">Recent searches</p>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <span class="chip">northwind</span><span class="chip">refund 48207</span>
+      <span class="chip">low stock</span><span class="chip">api key</span>
+    </div>
+    <p class="form-label">Search tips</p>
+    <ul class="stack-list" style="font-size:var(--fs-sm)">
+      <li class="media-row"><code class="u-mono">order:48210</code>
+        <div class="media-row-main u-muted">Jump straight to a record</div></li>
+      <li class="media-row"><code class="u-mono">status:overdue</code>
+        <div class="media-row-main u-muted">Filter by any status field</div></li>
+      <li class="media-row"><code class="u-mono">"exact phrase"</code>
+        <div class="media-row-main u-muted">Match the whole phrase</div></li>
+    </ul>
+    <hr class="my-3">
+    <p class="u-muted mb-0" style="font-size:var(--fs-sm)">Press
+      <kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd> anywhere to search without leaving the page.</p>''',
+             title="Refine"),
+    ], ["col-12 col-xl-8", "col-12 col-xl-4"])}
+
+<div class="mt-3">{card(empty("bi-search", "No results in Files",
+                              "Nothing in Files matches “atlas”. Try a shorter term, or search everything instead.",
+                              btn("Search everything", variant="outline-secondary", size="sm")), title="Files")}</div>'''
