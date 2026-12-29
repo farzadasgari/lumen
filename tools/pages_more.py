@@ -1,9 +1,11 @@
 def task_list(head):
     tasks = [
         ("Ship the 4.2 canary to 100%", "ATL-120", "DR", "High", "danger", "Today", "In progress", "info", True),
-        ("Rewrite the invoice totals calculation", "ATL-118", "IC", "High", "danger", "Tomorrow", "In progress", "info", False),
+        ("Rewrite the invoice totals calculation", "ATL-118", "IC", "High", "danger", "Tomorrow", "In progress", "info",
+         False),
         ("Search latency postmortem", "OPS-19", "TV", "Medium", "warning", "Friday", "In review", "warning", False),
-        ("Mobile table strategy for orders", "DS-38", "AB", "Medium", "warning", "12 Sep", "In progress", "info", False),
+        ("Mobile table strategy for orders", "DS-38", "AB", "Medium", "warning", "12 Sep", "In progress", "info",
+         False),
         ("Audit colour contrast in neon light", "DS-42", "AB", "Low", "", "18 Sep", "Backlog", "", False),
         ("Replace the legacy CSV export", "ATL-101", "TV", "Low", "", "24 Sep", "Backlog", "", False),
         ("Helix pricing proposal", "CRM-77", "MB", "Medium", "warning", "10 Sep", "In review", "warning", False),
@@ -30,27 +32,91 @@ def task_list(head):
 </tr>'''
 
     return f'''{head("Task list", "The same board, as a list you can sort and filter.",
-        actions=f'{btn("Board view", variant="outline-secondary", icon="bi-kanban", href="kanban.html")} '
-                f'{btn("New task", icon="bi-plus-lg")}')}
+                     actions=f'{btn("Board view", variant="outline-secondary", icon="bi-kanban", href="kanban.html")} '
+                             f'{btn("New task", icon="bi-plus-lg")}')}
 {grid([
-    metric("Open", "0", note="Assigned across the team", icon="bi-check2-square", count_to="342"),
-    metric("Due this week", "0", delta="3 overdue", dir_="down", note="Needs attention",
-           icon="bi-calendar-event", count_to="27"),
-    metric("In review", "0", note="Waiting on a second pair of eyes", icon="bi-eye", count_to="15"),
-    metric("Closed this sprint", "0", delta="18%", dir_="up", note="Ahead of last sprint",
-           icon="bi-check-circle", count_to="112"),
-], 4)}
+        metric("Open", "0", note="Assigned across the team", icon="bi-check2-square", count_to="342"),
+        metric("Due this week", "0", delta="3 overdue", dir_="down", note="Needs attention",
+               icon="bi-calendar-event", count_to="27"),
+        metric("In review", "0", note="Waiting on a second pair of eyes", icon="bi-eye", count_to="15"),
+        metric("Closed this sprint", "0", delta="18%", dir_="up", note="Ahead of last sprint",
+               icon="bi-check-circle", count_to="112"),
+    ], 4)}
 <div class="mt-3 mt-xl-4">
 {datatable(
-    tid="tl", page_size=8, table_cls="table-hover t-priority",
-    headers=[("Task", True, ""), ("Ref", True, "p-2"), ("Owner", False, "p-3"),
-             ("Priority", True, ""), ("Due", True, "p-2"), ("Status", True, "")],
-    body=body,
-    filters=[("status", "All statuses",
-              [("backlog", "Backlog"), ("in-progress", "In progress"),
-               ("in-review", "In review"), ("done", "Done")])],
-    bulk=[("assign", "Reassign", "outline-secondary"), ("delete", "Delete", "outline-danger")],
-    empty_html=empty("bi-check2-circle", "No tasks match",
-                     "Try a different filter, or clear the search."),
-    caption="Tasks assigned across the team")}
+        tid="tl", page_size=8, table_cls="table-hover t-priority",
+        headers=[("Task", True, ""), ("Ref", True, "p-2"), ("Owner", False, "p-3"),
+                 ("Priority", True, ""), ("Due", True, "p-2"), ("Status", True, "")],
+        body=body,
+        filters=[("status", "All statuses",
+                  [("backlog", "Backlog"), ("in-progress", "In progress"),
+                   ("in-review", "In review"), ("done", "Done")])],
+        bulk=[("assign", "Reassign", "outline-secondary"), ("delete", "Delete", "outline-danger")],
+        empty_html=empty("bi-check2-circle", "No tasks match",
+                         "Try a different filter, or clear the search."),
+        caption="Tasks assigned across the team")}
 </div>'''
+
+
+def product_edit(head):
+    basics = f'''<div class="row g-3">
+  {field("Product name", '<input class="form-control" type="text" value="Atlas Mechanical Keyboard" required data-label="Product name"><div class="invalid-feedback"></div>', required=True)}
+  {field("SKU", '<input class="form-control u-mono" type="text" value="ATL-884" required data-label="SKU"><div class="invalid-feedback"></div>', col="col-12 col-md-6", required=True)}
+  {field("Barcode", '<input class="form-control u-mono" type="text" value="5391520447112">', col="col-12 col-md-6")}
+  {field("Description", '<textarea class="form-control" rows="4">A 75% mechanical board with hot-swappable switches, a machined aluminium case and USB-C passthrough.</textarea>', hint="Shown on the product page and in search results.")}
+</div>'''
+
+    pricing = f'''<div class="row g-3">
+  {field("Price", '<div class="input-group"><span class="input-group-text">$</span><input class="form-control" type="number" value="189.00" step="0.01" min="0" required data-label="Price"><span class="input-group-text">USD</span></div><div class="invalid-feedback"></div>', col="col-12 col-md-4", required=True)}
+  {field("Compare at", '<div class="input-group"><span class="input-group-text">$</span><input class="form-control" type="number" value="219.00" step="0.01"></div>', col="col-12 col-md-4", hint="Shown struck through.")}
+  {field("Cost", '<div class="input-group"><span class="input-group-text">$</span><input class="form-control" type="number" value="104.50" step="0.01"></div>', col="col-12 col-md-4", hint="Margin 44.7%.")}
+  {field("Tax class", '<select class="form-select"><option>Standard rate (23%)</option><option>Reduced rate (13.5%)</option><option>Zero rated</option></select>', col="col-12 col-md-6")}
+  {field("Charge tax", '<div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" id="pe-tax" role="switch" checked><label class="form-check-label" for="pe-tax">Collect tax on this product</label></div>', col="col-12 col-md-6")}
+</div>'''
+
+    inventory = f'''<div class="row g-3">
+  {field("Stock on hand", '<input class="form-control" type="number" value="4" min="0">', col="col-12 col-md-4")}
+  {field("Low stock alert at", '<input class="form-control" type="number" value="15" min="0">', col="col-12 col-md-4", hint="Below this we flag it.")}
+  {field("Warehouse", '<select class="form-select"><option>Dublin — DUB1</option><option>Rotterdam — RTM2</option></select>', col="col-12 col-md-4")}
+  {field("Weight", '<div class="input-group"><input class="form-control" type="number" value="1.1" step="0.01"><span class="input-group-text">kg</span></div>', col="col-12 col-md-4")}
+  {field("Track inventory", '<div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" id="pe-track" role="switch" checked><label class="form-check-label" for="pe-track">Reduce stock on each sale</label></div>', col="col-12 col-md-8")}
+</div>'''
+
+    organise = f'''<div class="row g-3">
+  {field("Category", '<select class="form-select"><option>Peripherals</option><option>Audio</option><option>Lighting</option><option>Desk</option></select>')}
+  {field("Tags", '''<div class="tag-field">
+      <span class="tag-pill">mechanical<button type="button" aria-label="Remove mechanical"><i class="bi bi-x"></i></button></span>
+      <span class="tag-pill">hot-swap<button type="button" aria-label="Remove hot-swap"><i class="bi bi-x"></i></button></span>
+      <input type="text" placeholder="Add a tag…" aria-label="Add a tag"></div>''')}
+  {field("Status", '''<div class="d-flex flex-wrap gap-3 mt-1">
+      <div class="form-check"><input class="form-check-input" type="radio" name="pe-st" id="pe-pub" checked><label class="form-check-label" for="pe-pub">Published</label></div>
+      <div class="form-check"><input class="form-check-input" type="radio" name="pe-st" id="pe-draft"><label class="form-check-label" for="pe-draft">Draft</label></div>
+      <div class="form-check"><input class="form-check-input" type="radio" name="pe-st" id="pe-arch"><label class="form-check-label" for="pe-arch">Archived</label></div>
+    </div>''')}
+</div>'''
+
+    media = f'''<label class="dropzone" for="pe-img">
+  <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+  <span class="fw-semibold">Drop product images here</span>
+  <span class="u-muted" style="font-size:var(--fs-sm)">PNG or JPG, at least 1200px on the long edge</span>
+  <input class="sr-only" type="file" id="pe-img" multiple accept="image/*">
+</label>
+<ul class="stack-list mt-3" data-file-list></ul>'''
+
+    return f'''{head("Add product", "Create a new item in the catalogue.",
+                     actions=f'{btn("Discard", variant="outline-secondary", href="products.html")} '
+                             f'{btn("Save product", icon="bi-check-lg", attrs='form="product-form" type="submit"')}')}
+<form id="product-form" data-validate data-success-title="Product saved"
+      data-success-text="This is a front-end demo, so nothing was sent to a server.">
+{row([
+        card(basics, title="Basics") + '<div class="mb-3"></div>'
+        + card(pricing, title="Pricing") + '<div class="mb-3"></div>'
+        + card(inventory, title="Inventory"),
+        card(media, title="Images") + '<div class="mb-3"></div>'
+        + card(organise, title="Organisation"),
+    ], ["col-12 col-xl-7", "col-12 col-xl-5"])}
+<div class="d-flex gap-2 mt-3">
+  <button class="btn btn-primary" type="submit">Save product</button>
+  <a class="btn btn-outline-secondary" href="products.html">Cancel</a>
+</div>
+</form>'''
