@@ -535,3 +535,58 @@ def appearance(head):
   {btn("Reset to defaults", variant="outline-secondary", icon="bi-arrow-counterclockwise", attrs="data-theme-reset")}
   {btn("Copy this configuration", icon="bi-clipboard", attrs="data-theme-copy")}
 </div>''', title="Direction & reset")}</div>'''
+
+
+def settings_notifications(head):
+    events = [
+        ("Deploys and releases", True, True, True),
+        ("Failed payments", True, True, False),
+        ("New team members", False, True, False),
+        ("Mentions and comments", True, True, True),
+        ("Weekly summary", True, False, False),
+        ("Incidents and alerts", True, True, True),
+        ("Product announcements", False, True, False),
+    ]
+    rows_ = "".join(f'''<tr>
+  <td data-label="Event">{n}</td>
+  <td data-label="Email" class="text-center"><input class="form-check-input" type="checkbox"
+      {"checked" if a else ""} aria-label="Email for {n}"></td>
+  <td data-label="In-app" class="text-center"><input class="form-check-input" type="checkbox"
+      {"checked" if b else ""} aria-label="In-app for {n}"></td>
+  <td data-label="Slack" class="text-center"><input class="form-check-input" type="checkbox"
+      {"checked" if c else ""} aria-label="Slack for {n}"></td>
+</tr>''' for n, a, b, c in events)
+
+    matrix = card(f'''<div class="table-wrap"><table class="table t-stack">
+  <caption class="sr-only">Notification preferences by channel</caption>
+  <thead><tr><th scope="col">Event</th><th scope="col" class="text-center">Email</th>
+    <th scope="col" class="text-center">In-app</th><th scope="col" class="text-center">Slack</th></tr></thead>
+  <tbody>{rows_}</tbody></table></div>''', title="What we tell you about",
+                  sub="Choose a channel per event")
+
+    quiet = card(f'''<div class="form-check form-switch mb-3">
+  <input class="form-check-input" type="checkbox" id="qh" role="switch" checked>
+  <label class="form-check-label" for="qh">Pause notifications outside working hours</label>
+</div>
+<div class="row g-3">
+  {field("From", '<input class="form-control" type="time" value="19:00">', col="col-6")}
+  {field("Until", '<input class="form-control" type="time" value="08:00">', col="col-6")}
+</div>
+<p class="form-hint">Incidents and alerts always come through, regardless of this setting —
+   an on-call notification that respects quiet hours is not an on-call notification.</p>''',
+                 title="Quiet hours")
+
+    digest = card(f'''<p class="form-label">Email digest</p>
+<div class="seg mb-3" role="group" aria-label="Digest frequency">
+  <button type="button" class="seg-btn">Off</button>
+  <button type="button" class="seg-btn active" aria-pressed="true">Daily</button>
+  <button type="button" class="seg-btn">Weekly</button>
+</div>
+<p class="u-muted mb-0" style="font-size:var(--fs-sm)">A digest batches everything that is not urgent
+   into one message, which is usually the difference between reading your notifications and
+   filtering them into a folder you never open.</p>''', title="Digest")
+
+    return f'''{head("Notification settings", "Which events reach you, and how.",
+                     actions=btn("Save changes", icon="bi-check-lg"))}
+{row([matrix, quiet + '<div class="mb-3"></div>' + digest],
+     ["col-12 col-xl-7", "col-12 col-xl-5"])}'''
