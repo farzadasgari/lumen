@@ -355,3 +355,61 @@ def invoices(head):
                          "Try a different status filter."),
         caption="Invoices by customer and status")}
 </div>'''
+
+
+def teams(head):
+    def team_card(name, purpose, members, lead, count, tone):
+        stack = ('<div class="avatar-stack">' + "".join(avatar(m, cls="avatar-sm") for m in members)
+                 + (f'<span class="avatar avatar-sm avatar-more">+{count - len(members)}</span>'
+                    if count > len(members) else "") + '</div>')
+        return card(f'''<div class="d-flex align-items-start gap-3 mb-3">
+  <span class="metric-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+  <div class="flex-fill">
+    <h3 class="h6 mb-1">{name}</h3>
+    <p class="u-muted mb-0" style="font-size:var(--fs-sm)">{purpose}</p>
+  </div>
+  {badge(f"{count} people", tone)}
+</div>
+{stack}
+<div class="detail-item mt-3"><div class="k">Lead</div><div class="v">{lead}</div></div>
+<div class="d-flex gap-2 mt-3">
+  {btn("View team", variant="outline-secondary", size="sm")}
+  {btn("Invite", variant="ghost", size="sm", icon="bi-person-plus")}
+</div>''')
+
+    cards = grid([
+        team_card("Platform", "Billing infrastructure and anything that pages people at night.",
+                  ["FA", "DR", "TV", "IC"], "Farah Adler", 12, "primary"),
+        team_card("Design", "The design system, and every surface a customer touches.",
+                  ["AB", "MK", "SN"], "Aoife Byrne", 7, ""),
+        team_card("Revenue", "Sales, renewals and the pipeline behind them.",
+                  ["MB", "PR", "LK"], "Marcus Bell", 18, ""),
+        team_card("Support", "First response, escalations and the status page.",
+                  ["OB", "EL", "RH"], "Omar Baraka", 9, ""),
+    ], 2)
+
+    invites = card(f'''<ul class="stack-list">
+  <li class="media-row">{avatar("JW", cls="avatar-sm")}
+    <div class="media-row-main"><div class="media-row-title">jonas@acme.dev</div>
+      <div class="media-row-sub">Platform · Member · sent 2 days ago</div></div>
+    <div class="media-row-end d-flex gap-1">
+      {btn("Resend", variant="ghost", size="xs")}{icon_btn("bi-x", "Cancel this invitation")}</div></li>
+  <li class="media-row">{avatar("CN", cls="avatar-sm")}
+    <div class="media-row-main"><div class="media-row-title">clara@acme.dev</div>
+      <div class="media-row-sub">Design · Admin · sent 5 days ago</div></div>
+    <div class="media-row-end d-flex gap-1">
+      {btn("Resend", variant="ghost", size="xs")}{icon_btn("bi-x", "Cancel this invitation")}</div></li>
+</ul>''', title="Pending invitations", sub="Invitations expire after seven days")
+
+    activity = card(timeline([
+        ("bi-person-plus", "success", "Mei Kwan joined Design", "Invited by Aoife Byrne.", "2 hours ago"),
+        ("bi-arrow-left-right", "info", "Tomás Vidal moved to Platform", "From Support.", "Yesterday"),
+        ("bi-shield-check", "primary", "Revenue team granted Billing access",
+         "Approved by Farah Adler.", "3 days ago"),
+    ]), title="Team activity")
+
+    return f'''{head("Teams", "How the workspace is organised.",
+                     actions=f'{btn("Invite people", variant="outline-secondary", icon="bi-person-plus")} '
+                             f'{btn("New team", icon="bi-plus-lg")}')}
+{cards}
+<div class="mt-3 mt-xl-4">{row([invites, activity], ["col-12 col-xl-6", "col-12 col-xl-6"])}</div>'''
