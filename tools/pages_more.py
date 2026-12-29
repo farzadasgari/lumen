@@ -590,3 +590,82 @@ def settings_notifications(head):
                      actions=btn("Save changes", icon="bi-check-lg"))}
 {row([matrix, quiet + '<div class="mb-3"></div>' + digest],
      ["col-12 col-xl-7", "col-12 col-xl-5"])}'''
+
+
+def pricing(head):
+    def plan(name, price, unit, blurb, features, cta, accent=False, tag=""):
+        feats = "".join(f'''<li class="media-row"><i class="bi bi-check2 text-success" aria-hidden="true"></i>
+      <div class="media-row-main">{f}</div></li>''' for f in features)
+        return card(f'''<div class="d-flex justify-content-between align-items-start mb-2">
+  <p class="metric-label mb-0">{name}</p>{tag}</div>
+<p class="metric-value mb-1">{price}<small class="u-muted" style="font-size:var(--fs-md)">{unit}</small></p>
+<p class="u-muted mb-3">{blurb}</p>
+<ul class="stack-list mb-3" style="font-size:var(--fs-sm)">{feats}</ul>
+{cta}''', cls="card-accent" if accent else "")
+
+    plans = grid([
+        plan("Starter", "$9", "/user/mo", "For small teams finding their feet.",
+             ["Up to 10 members", "20 GB storage", "Community support", "1 workspace"],
+             btn("Choose Starter", variant="outline-secondary", cls="w-100")),
+        plan("Team", "$29", "/user/mo", "For teams that ship together.",
+             ["Unlimited members", "200 GB storage", "Priority support",
+              "Unlimited workspaces", "Role-based access"],
+             btn("Choose Team", cls="w-100"), accent=True, tag=badge("Most popular", "primary")),
+        plan("Enterprise", "Custom", "", "SSO, audit logs and a signed DPA.",
+             ["Everything in Team", "SAML single sign-on", "Audit logs",
+              "99.95% uptime SLA", "Named support engineer"],
+             btn("Talk to sales", variant="outline-secondary", cls="w-100")),
+    ], 3)
+
+    compare_rows = [
+        ("Members", "10", "Unlimited", "Unlimited"),
+        ("Storage", "20 GB", "200 GB", "Unlimited"),
+        ("Workspaces", "1", "Unlimited", "Unlimited"),
+        ("Role-based access", "—", "✓", "✓"),
+        ("SAML single sign-on", "—", "—", "✓"),
+        ("Audit logs", "—", "—", "✓"),
+        ("Uptime SLA", "—", "99.9%", "99.95%"),
+        ("Support", "Community", "Priority", "Named engineer"),
+    ]
+    crows = "".join(f'''<tr><td data-label="Feature">{f}</td>
+  <td data-label="Starter" class="text-center">{a}</td>
+  <td data-label="Team" class="text-center">{b}</td>
+  <td data-label="Enterprise" class="text-center">{c}</td></tr>'''
+                    for f, a, b, c in compare_rows)
+
+    faq = '''<div class="accordion" id="pricing-faq">
+  <div class="accordion-item"><h3 class="accordion-header">
+    <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#pf1"
+            aria-expanded="true" aria-controls="pf1">Can I change plan mid-cycle?</button></h3>
+    <div class="accordion-collapse collapse show" id="pf1" data-bs-parent="#pricing-faq">
+      <div class="accordion-body">Yes. Upgrades take effect immediately and we bill the difference
+        pro rata. Downgrades take effect at the end of the current period.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#pf2"
+            aria-expanded="false" aria-controls="pf2">What counts as a member?</button></h3>
+    <div class="accordion-collapse collapse" id="pf2" data-bs-parent="#pricing-faq">
+      <div class="accordion-body">Anyone who can sign in. Viewers count; pending invitations do not
+        until they are accepted.</div></div></div>
+  <div class="accordion-item"><h3 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#pf3"
+            aria-expanded="false" aria-controls="pf3">Do you offer annual billing?</button></h3>
+    <div class="accordion-collapse collapse" id="pf3" data-bs-parent="#pricing-faq">
+      <div class="accordion-body">Annual billing saves two months on Starter and Team. Enterprise is
+        annual by default.</div></div></div>
+</div>'''
+
+    return f'''{head("Plans & pricing", "Three plans. No usage surprises.")}
+<div class="d-flex justify-content-center mb-4">
+  <div class="seg" role="group" aria-label="Billing period">
+    <button type="button" class="seg-btn">Monthly</button>
+    <button type="button" class="seg-btn active" aria-pressed="true">Annual — save 2 months</button>
+  </div>
+</div>
+{plans}
+<div class="mt-3 mt-xl-4">{card(f'''<div class="table-wrap"><table class="table t-stack">
+  <caption class="sr-only">Feature comparison across plans</caption>
+  <thead><tr><th scope="col">Feature</th><th scope="col" class="text-center">Starter</th>
+    <th scope="col" class="text-center">Team</th>
+    <th scope="col" class="text-center">Enterprise</th></tr></thead>
+  <tbody>{crows}</tbody></table></div>''', title="Compare plans")}</div>
+<div class="mt-3 mt-xl-4">{row([card(faq, title="Common questions")], ["col-12 col-xl-8"])}</div>'''
