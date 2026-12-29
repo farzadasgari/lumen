@@ -2297,6 +2297,13 @@ textarea.form-control {
     min-width: 0;
 }
 
+.table {
+    margin: 0;
+    font-size: var(--fs-md);
+    border-color: var(--border);
+    vertical-align: middle;
+}
+
 .table > :not(caption) > * > * {
     padding: 0 var(--sp-4);
     height: var(--row-h);
