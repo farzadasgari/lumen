@@ -253,3 +253,105 @@ def order_detail(head):
 {row([progress_card + '<div class="mb-3"></div>' + items + '<div class="mb-3"></div>' + history,
       customer + '<div class="mb-3"></div>' + payment],
      ["col-12 col-xl-8", "col-12 col-xl-4"])}'''
+
+
+def customers(head):
+    people = [
+        ("PR", "Priya Raman", "priya@example.com", "Dublin, IE", 14, "2,940", "active"),
+        ("MB", "Marcus Bell", "marcus@example.com", "London, UK", 8, "1,180", "active"),
+        ("IC", "Ines Costa", "ines@example.com", "Lisbon, PT", 22, "6,410", "vip"),
+        ("TV", "Tomás Vidal", "tomas@example.com", "Madrid, ES", 3, "412", "active"),
+        ("AB", "Aoife Byrne", "aoife@example.com", "Cork, IE", 11, "2,120", "active"),
+        ("MK", "Mei Kwan", "mei@example.com", "Singapore, SG", 31, "9,840", "vip"),
+        ("LK", "Lars Kohl", "lars@example.com", "Berlin, DE", 1, "118", "new"),
+        ("SN", "Sofia Nunes", "sofia@example.com", "Porto, PT", 6, "884", "active"),
+    ]
+    tone = {"active": "success", "vip": "primary", "new": "info"}
+    body = ""
+    for init, name, email, loc, orders, ltv, seg in people:
+        body += f'''<tr data-status="{seg}">
+  {row_check(name)}
+  <td data-sort="{name}"><div class="d-flex align-items-center gap-2">{avatar(init, cls="avatar-sm")}
+    <span><span class="fw-medium d-block">{name}</span>
+    <span class="u-subtle" style="font-size:var(--fs-xs)">{loc}</span></span></div></td>
+  <td class="p-2"><a href="mailto:{email}">{email}</a></td>
+  <td class="u-num p-3" data-sort="{orders}">{orders}</td>
+  <td class="u-num" data-sort="{ltv.replace(',', '')}">${ltv}</td>
+  <td>{badge(seg.upper() if seg == "vip" else seg.capitalize(), tone[seg])}</td>
+</tr>'''
+
+    return f'''{head("Customers", "Everyone who has bought something.",
+                     actions=f'{btn("Export", variant="outline-secondary", icon="bi-download")} '
+                             f'{btn("Add customer", icon="bi-person-plus")}')}
+{grid([
+        metric("Customers", "0", delta="4.4%", dir_="up", note="All time", icon="bi-people", count_to="1642"),
+        metric("New this month", "0", delta="12%", dir_="up", note="First purchase", icon="bi-person-plus",
+               count_to="184"),
+        metric("Repeat rate", "0", delta="1.8pt", dir_="up", note="Bought more than once",
+               icon="bi-arrow-repeat", count_to="38", suffix="%"),
+        metric("Avg. lifetime value", "$0", delta="6.1%", dir_="up", note="Per customer",
+               icon="bi-gem", count_to="412", prefix="$"),
+    ], 4)}
+<div class="mt-3 mt-xl-4">
+{datatable(
+        tid="cust", page_size=8,
+        headers=[("Customer", True, ""), ("Email", True, "p-2"), ("Orders", True, "p-3"),
+                 ("Lifetime value", True, ""), ("Segment", True, "")],
+        body=body,
+        filters=[("status", "All segments",
+                  [("vip", "VIP"), ("active", "Active"), ("new", "New")])],
+        bulk=[("email", "Email selected", "outline-secondary"), ("export", "Export", "outline-secondary")],
+        empty_html=empty("bi-people", "No customers match", "Try a shorter search term."),
+        caption="Customers by order count and lifetime value")}
+</div>'''
+
+
+def invoices(head):
+    data = [
+        ("INV-2214", "Northwind Labs", "29 Aug 2026", "12 Sep 2026", "142,000.00", "Sent", "info"),
+        ("INV-2211", "Helix Systems", "22 Aug 2026", "06 Sep 2026", "88,500.00", "Overdue", "danger"),
+        ("INV-2208", "Corvus Data", "18 Aug 2026", "01 Sep 2026", "64,000.00", "Paid", "success"),
+        ("INV-2204", "Brightline", "11 Aug 2026", "25 Aug 2026", "21,400.00", "Paid", "success"),
+        ("INV-2198", "Northwind Labs", "29 Jul 2026", "12 Aug 2026", "7,192.00", "Paid", "success"),
+        ("INV-2192", "Meridian Co", "24 Jul 2026", "07 Aug 2026", "12,800.00", "Paid", "success"),
+        ("INV-2187", "Helix Systems", "18 Jul 2026", "01 Aug 2026", "88,500.00", "Paid", "success"),
+        ("INV-2181", "Corvus Data", "29 Jun 2026", "13 Jul 2026", "6,844.00", "Draft", ""),
+    ]
+    body = ""
+    for ref, who, issued, due, amt, st, tone in data:
+        body += f'''<tr data-status="{st.lower()}">
+  {row_check("invoice " + ref)}
+  <td><a href="invoice-detail.html" class="u-mono fw-medium">{ref}</a></td>
+  <td class="p-1">{who}</td>
+  <td class="p-3 u-muted">{issued}</td>
+  <td class="p-2 u-muted">{due}</td>
+  <td class="u-num" data-sort="{amt.replace(',', '')}">${amt}</td>
+  <td>{status(st, tone)}</td>
+</tr>'''
+
+    return f'''{head("Invoices", "Everything billed, paid and outstanding.",
+                     actions=f'{btn("Export", variant="outline-secondary", icon="bi-download")} '
+                             f'{btn("New invoice", icon="bi-plus-lg", href="invoice-detail.html")}')}
+{grid([
+        metric("Outstanding", "$0", note="Not yet paid", icon="bi-hourglass-split",
+               count_to="230500", prefix="$", compact=True),
+        metric("Overdue", "$0", delta="1 invoice", dir_="down", note="Past the due date",
+               icon="bi-exclamation-triangle", count_to="88500", prefix="$", compact=True),
+        metric("Paid this quarter", "$0", delta="11.2%", dir_="up", note="Collected",
+               icon="bi-check-circle", count_to="642400", prefix="$", compact=True),
+        metric("Avg. days to pay", "0", delta="2 days", dir_="down", note="Faster than last quarter",
+               icon="bi-calendar-check", count_to="19"),
+    ], 4)}
+<div class="mt-3 mt-xl-4">
+{datatable(
+        tid="inv2", page_size=8, table_cls="table-hover t-priority",
+        headers=[("Invoice", True, ""), ("Customer", True, "p-1"), ("Issued", True, "p-3"),
+                 ("Due", True, "p-2"), ("Amount", True, ""), ("Status", True, "")],
+        body=body,
+        filters=[("status", "All statuses",
+                  [("paid", "Paid"), ("sent", "Sent"), ("overdue", "Overdue"), ("draft", "Draft")])],
+        bulk=[("remind", "Send reminder", "outline-secondary"), ("export", "Export", "outline-secondary")],
+        empty_html=empty("bi-file-earmark-text", "No invoices match",
+                         "Try a different status filter."),
+        caption="Invoices by customer and status")}
+</div>'''
